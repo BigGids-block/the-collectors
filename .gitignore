@@ -1,0 +1,32 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+coverage/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets and environment files (commit .env.example only)
+.admin-secret-do-not-share
+.env
+.env.*
+!.env.example
+
+# Local / generated data that should not be in git
+shots/
+scratch-logos/
+data/ingest/
+data/research-import-progress.json
+data/submissions.json
+
+# Researcher working backups
+batch*/
+batch*-work/
+
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]

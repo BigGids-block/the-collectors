@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "underdog",
+    "name": "Underdog",
+    "plain": "You are small, late or second, and you say so. People root for the one who is outnumbered.",
+    "template": "We are [small/second/new] in [market]. The big players [what they have]. We have [your edge], so we [what you do differently]."
+  },
+  {
+    "slug": "community-lore",
+    "name": "Community lore",
+    "plain": "A shared inside story, joke or ritual that members retell. It turns customers into a tribe.",
+    "template": "In [year], [a small real event] happened. Now every [date/season], our community [ritual]. If you know, you know: [the phrase]."
+  },
+  {
+    "slug": "customer-as-hero",
+    "name": "Customer as hero",
+    "plain": "The customer is the star and you are the guide. People share stories they are proud to be in.",
+    "template": "[Person] was stuck with [problem]. They [what they did] using [your product in one line]. Now they [result in their words]."
+  },
+  {
+    "slug": "pattern-break",
+    "name": "Pattern break",
+    "plain": "Do the opposite of what everyone in your category does, so you stand out.",
+    "template": "Every [competitor/industry] does [common move]. We [opposite move], because [real reason]."
+  },
+  {
+    "slug": "proof-by-demo",
+    "name": "Proof by demo",
+    "plain": "Show the thing working instead of describing it. Seeing beats believing.",
+    "template": "Watch this: we [take a surprising test] with [product] and [what happened on camera]."
+  },
+  {
+    "slug": "stunt-spectacle",
+    "name": "Stunt or spectacle",
+    "plain": "A big visible event that people talk about and the media covers for you.",
+    "template": "We will [extreme or surprising act] at [place/time], live, to prove [your claim]."
+  },
+  {
+    "slug": "before-after",
+    "name": "Before and after",
+    "plain": "Two pictures of the same thing, with your product between them. The gap is the story.",
+    "template": "Before: [painful situation in specific detail]. After: [the same situation, fixed]. What changed: [one thing]."
+  },
+  {
+    "slug": "simple-memorable-line",
+    "name": "Simple, memorable line",
+    "plain": "A short phrase people can repeat word for word. If they can say it, they can spread it.",
+    "template": "[Product/brand] is [short phrase of 3-6 words]."
+  },
+  {
+    "slug": "make-it-personal",
+    "name": "Make it personal",
+    "plain": "Put the customer's own name, data or story into the product so it feels made for them.",
+    "template": "Your [year/name/city] in [numbers or words]: [one flattering personal fact]. Share yours."
+  },
+  {
+    "slug": "open-the-books",
+    "name": "Open the books",
+    "plain": "Show your plan, numbers or costs openly. Transparency makes people trust you.",
+    "template": "Here is exactly [what we do / where the money goes / our plan]: 1) [step] 2) [step] 3) [step]. We will report back on [date]."
+  },
+  {
+    "slug": "scarcity",
+    "name": "Scarcity",
+    "plain": "Only a few places, copies or chances. Limits make people value the thing.",
+    "template": "Only [number] [spots/copies] for [time period]. We got [bigger number] [applications/requests] for them."
+  },
+  {
+    "slug": "common-enemy",
+    "name": "Common enemy",
+    "plain": "Name something your audience also dislikes (an unfair fee, a boring habit, a bad system). Being against the same thing creates closeness.",
+    "template": "Tired of [thing everyone hates]? So were we. That is why we [what you built]."
+  },
+  {
+    "slug": "give-it-away",
+    "name": "Give it away",
+    "plain": "Generosity first: free value, rewards, or a gift that people did not expect.",
+    "template": "We are giving [valuable thing] to [specific people] because they [earlier action]. No catch: [one honest line]."
+  },
+  {
+    "slug": "real-time-moment",
+    "name": "Real-time moment",
+    "plain": "Join a conversation the world is already having, within minutes, in your own voice.",
+    "template": "While everyone is talking about [live event], here is how [your product] fits: [one witty line]."
+  },
+  {
+    "slug": "tangible-origin-object",
+    "name": "Tangible origin object",
+    "plain": "A physical thing that carries your origin: a waffle iron, a cereal box, a pizza. Objects are easier to remember than missions.",
+    "template": "It started with [a real object] in [place], when [founder] [did what]."
+  },
+  {
+    "slug": "founder-vulnerability",
+    "name": "Founder vulnerability",
+    "plain": "The founder admits a struggle or a small beginning. People trust people who show the hard part.",
+    "template": "When we started, [honest low point]. We almost [failure]. Then [what changed]."
+  },
+  {
+    "slug": "demystify-the-complex",
+    "name": "Demystify the complex",
+    "plain": "Take something confusing (money, code, rules) and explain it in plain words with one picture.",
+    "template": "[Complex thing] in plain words: it is like [everyday comparison]. You only need to know [one thing]."
+  },
+  {
+    "slug": "audience-first",
+    "name": "Audience first",
+    "plain": "Build a following that trusts you before you sell anything, then launch to them.",
+    "template": "For [time], we have been writing about [topic] for [audience]. Based on what you asked for, we are launching [product]."
+  },
+  {
+    "slug": "repeatable-format",
+    "name": "Repeatable format",
+    "plain": "One simple template you can produce again and again, so the audience learns what to expect.",
+    "template": "Every [day/week], we post [format]: [photo/clip] + [one human line] + [one fact]. This week: [name]."
+  },
+  {
+    "slug": "pass-it-on",
+    "name": "Pass it on",
+    "plain": "The story has a built-in step that asks others to join, like a nomination or a referral.",
+    "template": "Do [easy action], then nominate [number] friends within [time]. Here is how to do it: [step]."
+  },
+  {
+    "slug": "radical-honesty",
+    "name": "Radical honesty",
+    "plain": "Say the thing other brands hide, such as your weakness. Honesty makes your claims believable.",
+    "template": "We are not [the thing people expect]. We are [honest description]. And that is why [benefit]."
+  },
+  {
+    "slug": "costly-signal",
+    "name": "Costly signal",
+    "plain": "Do something that costs you real money or comfort so your words are believable.",
+    "template": "We are [giving up a valuable thing] on [important day], because we believe [value]. Total: [number]."
+  },
+  {
+    "slug": "countdown",
+    "name": "Countdown or ritual date",
+    "plain": "A recurring date or a clock that people look forward to or fear missing.",
+    "template": "Every [month/year], on [date], we release [thing]. Mark your calendar; it arrives in [days]."
+  },
+  {
+    "slug": "turn-users-into-storytellers",
+    "name": "Turn users into storytellers",
+    "plain": "Give customers something worth posting, so their posts become your marketing.",
+    "template": "Find [your name/number/result] and show it. Post it with [hashtag] and tell us [question]."
+  },
+  {
+    "slug": "curiosity-gap",
+    "name": "Curiosity gap",
+    "plain": "Show just enough to make people want the rest, then reward the click.",
+    "template": "[Surprising claim or image]. Here is the part nobody tells you: [teaser of answer]."
+  },
+  {
+    "slug": "borrowed-credibility",
+    "name": "Borrowed credibility",
+    "plain": "Let a respected name, institution or result vouch for you, then tell that part of the story.",
+    "template": "We were [selected/backed/featured] by [trusted name] after [what you did]."
+  },
+  {
+    "slug": "observed-behavior",
+    "name": "Observed behaviour",
+    "plain": "Notice how people already work around a problem and build the proper version.",
+    "template": "We noticed that [people] already [workaround]. So we made [product] to do that properly."
+  },
+  {
+    "slug": "show-the-pain",
+    "name": "Show the pain",
+    "plain": "Dramatise the moment your product is missing, in a way people recognise.",
+    "template": "You know that moment when [specific annoying situation]? That is what [product] ends."
+  },
+  {
+    "slug": "content-as-marketing",
+    "name": "Content as marketing",
+    "plain": "Create something useful in its own right, and the brand earns trust by being the one who made it.",
+    "template": "We made [guide/tool/report] for [audience] to [help with task]. It is free. Here is [first useful tip]."
+  },
+  {
+    "slug": "reframe",
+    "name": "Reframe",
+    "plain": "Flip the meaning of a common phrase or belief, so people see it differently.",
+    "template": "When did [common phrase] become [negative meaning]? Here is what it can mean: [new meaning]."
+  }
+]

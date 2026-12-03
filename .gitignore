@@ -30,3 +30,6 @@ batch*-work/
 # Python
 __pycache__/
 *.py[cod]
+
+# Next.js generated agent instructions
+AGENTS.md

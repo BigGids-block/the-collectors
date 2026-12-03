@@ -1,5 +1,4 @@
 import { logoFor } from "@/lib/logos";
-import { yearDisplay } from "@/lib/taxonomy";
 
 export type CoverStory = {
   company: string;
@@ -10,6 +9,10 @@ export type CoverStory = {
   monogram?: string;
 };
 
+/**
+ * The logo specimen. A real brand mark when the catalogue has one, otherwise a
+ * monogram — never a wrong logo.
+ */
 export default function Cover({
   s, size = "card",
 }: {
@@ -21,15 +24,13 @@ export default function Cover({
   const monogram = s.monogram || fallback.monogram;
   return (
     <div className={`cover cover-${size}`} aria-hidden="true">
-      <span className="cover-year">{yearDisplay(s)}</span>
       <div className="cover-well">
         {src ? (
-          <img className="cover-logo" src={src} alt="" />
+          <img className="cover-logo" src={src} alt="" loading="lazy" decoding="async" />
         ) : (
           <span className="cover-mono">{monogram}</span>
         )}
       </div>
-      <span className="cover-co">{s.company}</span>
     </div>
   );
 }

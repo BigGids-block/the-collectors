@@ -1,14 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import AppChrome from "@/components/AppChrome";
 import SiteFooter from "@/components/SiteFooter";
 import ProgressBar from "@/components/ProgressBar";
 
-const sans = Poppins({
+const sans = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
   fallback: ["system-ui", "Segoe UI", "sans-serif"],
@@ -28,7 +27,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#e2dedb",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

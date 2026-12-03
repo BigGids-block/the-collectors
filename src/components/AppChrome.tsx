@@ -2,11 +2,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Wordmark from "./Wordmark";
+import HeaderSearch from "./HeaderSearch";
 
 const links = [
   { href: "/browse", label: "Browse" },
   { href: "/steal", label: "Steal" },
-  { href: "/submit", label: "Submit" },
+  { href: "/about", label: "About" },
 ];
 
 const tabs = [
@@ -41,6 +42,8 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
               <Link key={l.href} href={l.href} className={active(pathname, l.href) ? "on" : undefined}>{l.label}</Link>
             ))}
           </nav>
+          <HeaderSearch />
+          <Link href="/submit" className="btn btn-sm hide-sm">Submit a story</Link>
         </div>
       </header>
       <main>{children}</main>

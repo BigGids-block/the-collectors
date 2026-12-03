@@ -4,14 +4,14 @@ import type { Metadata } from "next";
 import { getStory, getListed, getMechanisms } from "@/lib/store";
 import { relatedStories } from "@/lib/query";
 import { sectorName, yearDisplay } from "@/lib/taxonomy";
-import { neighbors, proofStat, hasSourcedFigure } from "@/lib/visual";
+import { neighbors } from "@/lib/visual";
 import { isPublicStory, sourceNote } from "@/lib/quality";
+import { publicResult, sourceCount, sourceHost } from "@/lib/evidence";
 import StoryCard from "@/components/StoryCard";
 import Cover from "@/components/Cover";
 import StealCard from "@/components/StealCard";
 import BookmarkButton from "@/components/BookmarkButton";
-import CountUp from "@/components/CountUp";
-
+import Figures from "@/components/Figures";
 
 function StealTemplate({ text }: { text: string }) {
   const parts = text.split(/(\[[^\]]+\])/g);
@@ -24,6 +24,15 @@ function StealTemplate({ text }: { text: string }) {
             : <span key={i}>{part}</span>
         )}
       </p>
+    </div>
+  );
+}
+
+function Fact({ label, wide, children }: { label: string; wide?: boolean; children: React.ReactNode }) {
+  return (
+    <div className={wide ? "fact fact-wide" : "fact"}>
+      <dt>{label}</dt>
+      <dd>{children}</dd>
     </div>
   );
 }
@@ -48,21 +57,20 @@ export default async function StoryPage({ params }: P) {
   if (!s || !isPublicStory(s)) notFound();
   const mine = s.mechanisms.map((m) => mechs.find((x) => x.slug === m)).filter((m): m is NonNullable<typeof m> => !!m);
   const related = relatedStories(all, s);
-  const showProof = hasSourcedFigure(s);
-  const stat = showProof ? proofStat(s) : null;
   const { prev, next } = neighbors(all, s.id);
   const why = (s.why ?? "").trim();
   const lesson = (s.lesson ?? "").trim();
-  const story = (s.story ?? "").trim();
+  const story = publicResult(s.story);
   const sources = s.sources ?? [];
   const belief = (s.beliefSold ?? "").trim();
   const who = (s.whoItWasFor ?? "").trim();
   const stealThis = (s.stealThis ?? "").trim();
-  const resultText = (s.result ?? "").trim();
+  const resultText = publicResult(s.result ?? s.proof?.text ?? "");
   const toldIn = (s.toldIn ?? "").trim();
   const feeling = (s.feeling ?? "").trim();
   const showLesson = lesson && lesson !== stealThis;
   const note = sourceNote(s);
+  const nSources = sourceCount(s);
 
   return (
     <article id="article" className="story-page">
@@ -72,30 +80,55 @@ export default async function StoryPage({ params }: P) {
           <BookmarkButton id={s.id} compact />
         </div>
 
-        <div className="story-cover">
-          <Cover s={s} size="hero" />
+        <div className="story-head">
+          <div className="story-cover">
+            <Cover s={s} size="hero" />
+          </div>
+          <div className="story-head-text">
+            <div className="byline">
+              <span className="byline-co">{s.company}</span>
+              <span className="pill-tag">{yearDisplay(s)}</span>
+              {s.confidence === "high" ? (
+                <span className="pill-tag is-verified">Verified</span>
+              ) : s.confidence === "medium" ? (
+                <span className="pill-tag is-reported">Reported</span>
+              ) : null}
+            </div>
+            <h1 className="dek">{s.hook}</h1>
+            {feeling ? <p className="feeling-line">{feeling}</p> : null}
+          </div>
         </div>
 
-        <div className="byline">
-          <span>{s.company}</span>
-          <span>{yearDisplay(s)}</span>
-          <span>{sectorName(s.sector)}</span>
-          <span>{s.storyType}</span>
-        </div>
+        {/* Fact sheet: the checkable spine of the entry, above the prose. */}
+        <dl className="factsheet">
+          {toldIn ? <Fact label="Told in" wide>{toldIn}</Fact> : null}
+          <Fact label="Year of telling">{yearDisplay(s)}</Fact>
+          <Fact label="Sector">
+            <Link href={`/sector/${s.sector}`}>{sectorName(s.sector)}</Link>
+          </Fact>
+          <Fact label="Story type">{s.storyType}</Fact>
+          <Fact label="Sources">
+            {nSources > 0 ? <a href="#sources">{nSources} cited</a> : "None cited"}
+          </Fact>
+          <Fact label="Confidence">
+            {s.confidence === "high"
+              ? "High — primary or corroborated sources"
+              : s.confidence === "medium"
+                ? "Medium — based on company or campaign accounts"
+                : "Not rated"}
+          </Fact>
+        </dl>
 
-        {toldIn ? (
-          <p className="told-in"><span className="block-label">Told in</span> {toldIn}</p>
-        ) : null}
-
-        <h1 className="dek">{s.hook}</h1>
-
-        {feeling ? (
-          <p className="feeling-line"><span className="block-label">The feeling</span> {feeling}</p>
+        {resultText ? (
+          <div className="evidence-block">
+            <p className="block-label">The evidence people bought in</p>
+            <p className="evidence-text"><Figures text={resultText} /></p>
+          </div>
         ) : null}
 
         {story ? (
           <div className="prose">
-            <p className="block-label">The story</p>
+            <p className="block-label">The story as it was told</p>
             <p className="story-lead">{story}</p>
           </div>
         ) : null}
@@ -121,20 +154,6 @@ export default async function StoryPage({ params }: P) {
           </div>
         ) : null}
 
-        {showProof && s.proof ? (
-          <div className="proof-block reveal-on-scroll">
-            <p className="block-label">The result</p>
-            {stat && <div className="stat"><CountUp text={stat.short} /></div>}
-            {stat?.label && <p style={{ marginBottom: 8 }}>{stat.label}</p>}
-            <p>{s.proof.text} {s.proof.url ? <a href={s.proof.url} target="_blank" rel="noopener noreferrer">Source</a> : null}</p>
-          </div>
-        ) : resultText ? (
-          <div className="prose reveal-on-scroll">
-            <p className="block-label">The result</p>
-            <p>{resultText}</p>
-          </div>
-        ) : null}
-
         {showLesson ? (
           <div className="prose">
             <p className="block-label">The lesson you can reuse</p>
@@ -151,10 +170,17 @@ export default async function StoryPage({ params }: P) {
         ) : null}
 
         {sources.length > 0 ? (
-          <div className="prose">
+          <div className="prose" id="sources">
             <p className="block-label">Sources</p>
             {note ? <p className="source-note">{note}</p> : null}
-            <ul className="sources">{sources.map((x) => <li key={x.url}><a href={x.url} target="_blank" rel="noopener noreferrer">{x.label}</a></li>)}</ul>
+            <ol className="sources">
+              {sources.map((x) => (
+                <li key={x.url}>
+                  <a href={x.url} target="_blank" rel="noopener noreferrer">{x.label}</a>
+                  {sourceHost(x.url) ? <span className="source-host">{sourceHost(x.url)}</span> : null}
+                </li>
+              ))}
+            </ol>
             <p className="hint">Summary is in our own words. Read the original for the full account.</p>
           </div>
         ) : null}

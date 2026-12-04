@@ -22,10 +22,11 @@ function confidenceOf(s: CardStory): "high" | "medium" | null {
   return (s as { confidence?: "high" | "medium" | null }).confidence ?? null;
 }
 
-function Pills({ s }: { s: CardStory }) {
+function Pills({ s, category }: { s: CardStory; category?: string }) {
   const conf = confidenceOf(s);
   return (
     <div className="scard-pills">
+      {category ? <span className="pill-tag is-category">{category}</span> : null}
       <span className="pill-tag">{yearDisplay(s)}</span>
       {conf === "high" ? (
         <span className="pill-tag is-verified">Verified</span>
@@ -36,7 +37,7 @@ function Pills({ s }: { s: CardStory }) {
   );
 }
 
-function Meta({ s }: { s: CardStory }) {
+function Meta({ s, go = false }: { s: CardStory; go?: boolean }) {
   const n = sourcesOf(s);
   return (
     <div className="scard-meta">
@@ -46,7 +47,27 @@ function Meta({ s }: { s: CardStory }) {
           {n} {n === 1 ? "source" : "sources"}
         </span>
       )}
+      {go && <span className="scard-go" aria-hidden="true">&#8599;</span>}
     </div>
+  );
+}
+
+/**
+ * The "Told in" line, with the named campaign/ad/text picked out in the accent
+ * colour. Many toldIn values quote the name; when none is quoted the line just
+ * renders plain rather than guessing where the name ends.
+ */
+function ToldIn({ text }: { text: string }) {
+  const m = text.match(/['\u2018\u201c]([^'\u2019\u201d]{2,60})['\u2019\u201d]/);
+  if (!m || m.index === undefined) return <>Told in {text}</>;
+  const start = m.index;
+  const end = start + m[0].length;
+  return (
+    <>
+      Told in {text.slice(0, start)}
+      <span className="told-name">{m[0]}</span>
+      {text.slice(end)}
+    </>
   );
 }
 
@@ -95,19 +116,20 @@ export default function StoryCard({
       <Link href={`/story/${s.id}`} className="scard-link">
         <div className="scard-specimen">
           <Cover s={s} size="card" />
-          <Pills s={s} />
+          <Pills s={s} category={mech?.name} />
         </div>
         <div className="scard-body">
           <div className="scard-co">{s.company}</div>
           <h3 className="scard-hook">{s.hook}</h3>
-          {toldIn ? <p className="scard-told">Told in {toldIn}</p> : null}
+          {toldIn ? (
+            <p className="scard-told"><ToldIn text={toldIn} /></p>
+          ) : null}
           {evidence ? (
             <p className="scard-result">
               <Figures text={evidence} />
             </p>
           ) : null}
-          <Meta s={s} />
-          {mech && <div className="scard-mech">{mech.name}</div>}
+          <Meta s={s} go />
         </div>
       </Link>
       <div className="scard-save"><BookmarkButton id={s.id} compact /></div>

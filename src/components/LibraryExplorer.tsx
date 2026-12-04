@@ -19,11 +19,75 @@ function Chip({ on, children, onClick }: { on: boolean; children: ReactNode; onC
   );
 }
 
-function ChipRow({ label, children }: { label: string; children: ReactNode }) {
+function Caret() {
   return (
-    <div className="chip-block">
-      <p className="chip-label">{label}</p>
-      <div className="chip-row" role="group" aria-label={label}>{children}</div>
+    <svg className="fmenu-caret" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+      <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/**
+ * One filter in the bar. Opens on hover for pointers, and on click or Enter
+ * for everything else — hover alone would leave the whole filter set
+ * unreachable by touch and by keyboard.
+ */
+function FilterMenu({
+  label, value, children,
+}: { label: string; value?: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const hoverable = useRef(false);
+
+  useEffect(() => {
+    hoverable.current = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (!box.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const enter = () => {
+    if (!hoverable.current) return;
+    window.clearTimeout(timer.current);
+    setOpen(true);
+  };
+  const leave = () => {
+    if (!hoverable.current) return;
+    window.clearTimeout(timer.current);
+    // a short grace period, so crossing the gap to the panel doesn't close it
+    timer.current = window.setTimeout(() => setOpen(false), 140);
+  };
+
+  return (
+    <div className="fmenu" ref={box} onMouseEnter={enter} onMouseLeave={leave}>
+      <button
+        type="button"
+        className={value ? "fmenu-btn is-set" : "fmenu-btn"}
+        aria-expanded={open}
+        aria-haspopup="true"
+        onClick={() => setOpen((o) => !o)}
+      >
+        <span className="fmenu-label">{label}</span>
+        <span className="fmenu-value">{value ?? "All"}</span>
+        <Caret />
+      </button>
+      <div className="fmenu-pop" hidden={!open} role="group" aria-label={label}>
+        <div className="fmenu-grid" onClick={() => setOpen(false)}>{children}</div>
+      </div>
     </div>
   );
 }
@@ -75,10 +139,10 @@ export default function LibraryExplorer({
 
   return (
     <div className="library">
-      <div className="lib-toolbar">
-        <div className="wrap">
+      <div className="lib-bar">
+        <div className="wrap lib-bar-inner">
           <div className="lib-search">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.6" />
               <path d="M16 16l5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             </svg>
@@ -93,43 +157,48 @@ export default function LibraryExplorer({
               enterKeyHint="search"
               spellCheck={false}
             />
-            {active && <button type="button" className="lib-clear" onClick={clear}>Clear</button>}
           </div>
 
-          <ChipRow label="Sector">
-            <Chip on={!f.sector} onClick={() => setF((p) => ({ ...p, sector: undefined }))}>All</Chip>
-            {SECTORS.map((s) => (
-              <Chip key={s.id} on={f.sector === s.id} onClick={() => toggle("sector", s.id)}>{s.name}</Chip>
-            ))}
-          </ChipRow>
-          <ChipRow label="Era">
-            <Chip on={!f.era} onClick={() => setF((p) => ({ ...p, era: undefined }))}>All</Chip>
-            {ERAS.map((e) => (
-              <Chip key={e.id} on={f.era === e.id} onClick={() => toggle("era", e.id)}>{e.name}</Chip>
-            ))}
-          </ChipRow>
-          <ChipRow label="Story type">
-            <Chip on={!f.storyType} onClick={() => setF((p) => ({ ...p, storyType: undefined }))}>All</Chip>
-            {storyTypes.map((v) => (
-              <Chip key={v} on={f.storyType === v} onClick={() => toggle("storyType", v)}>{v}</Chip>
-            ))}
-          </ChipRow>
-
-          <div className="lib-results-row">
-            <p className="lib-results" aria-live="polite">
-              {n} {n === 1 ? "story" : "stories"}{active ? " match" : ""}
-            </p>
-            {pills.length > 0 && (
-              <div className="active-pills">
-                {pills.map((p) => (
-                  <button key={p.key} type="button" className="pill" onClick={() => clearKey(p.key)}>
-                    {p.label} ×
-                  </button>
-                ))}
-              </div>
-            )}
+          <div className="lib-menus">
+            <FilterMenu label="Sector" value={f.sector ? sectorName(f.sector) : undefined}>
+              <Chip on={!f.sector} onClick={() => setF((p) => ({ ...p, sector: undefined }))}>All</Chip>
+              {SECTORS.map((s) => (
+                <Chip key={s.id} on={f.sector === s.id} onClick={() => toggle("sector", s.id)}>{s.name}</Chip>
+              ))}
+            </FilterMenu>
+            <FilterMenu label="Era" value={f.era ? eraName(f.era) : undefined}>
+              <Chip on={!f.era} onClick={() => setF((p) => ({ ...p, era: undefined }))}>All</Chip>
+              {ERAS.map((e) => (
+                <Chip key={e.id} on={f.era === e.id} onClick={() => toggle("era", e.id)}>{e.name}</Chip>
+              ))}
+            </FilterMenu>
+            <FilterMenu label="Story type" value={f.storyType}>
+              <Chip on={!f.storyType} onClick={() => setF((p) => ({ ...p, storyType: undefined }))}>All</Chip>
+              {storyTypes.map((v) => (
+                <Chip key={v} on={f.storyType === v} onClick={() => toggle("storyType", v)}>{v}</Chip>
+              ))}
+            </FilterMenu>
           </div>
+
+          <p className="lib-count" aria-live="polite">
+            {n} {n === 1 ? "story" : "stories"}{active ? " match" : ""}
+          </p>
+          {active && (
+            <button type="button" className="lib-clear" onClick={clear}>Clear</button>
+          )}
         </div>
+
+        {pills.length > 0 && (
+          <div className="wrap">
+            <div className="active-pills">
+              {pills.map((p) => (
+                <button key={p.key} type="button" className="pill" onClick={() => clearKey(p.key)}>
+                  {p.label} ×
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {n ? (

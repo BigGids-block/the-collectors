@@ -220,38 +220,80 @@ nav.main a.on { color: var(--text); background: var(--bg); font-weight: 600; }
 }
 .stat-label { font-size: 0.78rem; color: var(--muted); letter-spacing: -0.005em; }
 
-/* ---------- library toolbar ---------- */
+/* ---------- library bar ----------
+   The filters used to be three wrapped chip rows taking ~250px of the page
+   above the grid. They now dock under the site header as one sticky rail:
+   search, three menus, the count. Each menu opens on hover for pointers and
+   on click or Enter for everything else. */
 .library { background: var(--bg); }
-.lib-toolbar {
-  background: var(--bg);
-  border-bottom: 1px solid var(--line); padding: 18px 0 14px;
+.lib-bar {
+  position: sticky; top: var(--header-h); z-index: 25;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(1.6) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.lib-bar-inner {
+  display: flex; align-items: center; gap: 10px; height: 54px;
 }
 .lib-search {
-  display: flex; align-items: center; gap: 10px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
-  padding: 0 16px; height: 46px; color: var(--muted); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 9px; flex: 1 1 260px; min-width: 0; max-width: 420px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
+  padding: 0 12px; height: 36px; color: var(--muted);
 }
-.lib-search:focus-within { border-color: var(--line-strong); box-shadow: var(--shadow); }
+.lib-search:focus-within { border-color: var(--line-strong); }
+.lib-search svg { flex: 0 0 auto; }
 .lib-search input {
   border: 0; outline: none; background: transparent; width: 100%; height: 100%;
-  font: inherit; font-size: 0.95rem; color: var(--text); min-width: 0;
+  font: inherit; font-size: 0.88rem; color: var(--text); min-width: 0;
 }
 .lib-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
-.lib-clear { border: 0; background: transparent; color: var(--accent); font: inherit; font-size: 0.86rem; font-weight: 550; cursor: pointer; padding: 6px; }
 
-.chip-block { margin-bottom: 8px; }
-.chip-label {
-  font-size: 0.68rem; font-weight: 650; letter-spacing: 0.07em; text-transform: uppercase;
-  color: var(--muted); margin: 0 0 6px;
+.lib-menus { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.lib-count {
+  margin: 0 0 0 auto; flex: 0 0 auto;
+  font-size: 0.68rem; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--muted); font-variant-numeric: tabular-nums;
 }
-.chip-row {
-  display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px;
-  scrollbar-width: none; -ms-overflow-style: none;
+.lib-clear {
+  flex: 0 0 auto; border: 0; background: transparent; color: var(--accent);
+  font: inherit; font-size: 0.68rem; letter-spacing: .05em; text-transform: uppercase;
+  font-weight: 600; cursor: pointer; padding: 6px 2px;
 }
-.chip-row::-webkit-scrollbar { display: none; }
-.lib-results-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
-.lib-results { margin: 0; font-size: 0.86rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.active-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* a filter menu */
+.fmenu { position: relative; }
+.fmenu-btn {
+  display: inline-flex; align-items: baseline; gap: 6px; height: 36px;
+  border: 1px solid var(--line); background: var(--surface); border-radius: 4px;
+  padding: 0 11px; font: inherit; cursor: pointer; color: var(--text-2);
+  white-space: nowrap; transition: border-color .14s;
+}
+.fmenu-btn:hover, .fmenu-btn[aria-expanded="true"] { border-color: var(--line-strong); }
+.fmenu-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fmenu-label {
+  font-size: 0.64rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+.fmenu-value {
+  font-size: 0.84rem; font-weight: 500; color: var(--text);
+  max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.fmenu-btn.is-set { border-color: var(--text); }
+.fmenu-btn.is-set .fmenu-value { color: var(--accent); }
+.fmenu-caret { align-self: center; color: var(--muted); flex: 0 0 auto; }
+.fmenu-btn[aria-expanded="true"] .fmenu-caret { transform: rotate(180deg); }
+
+.fmenu-pop {
+  position: absolute; top: calc(100% + 7px); left: 0; z-index: 40;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 4px;
+  box-shadow: var(--shadow); padding: 12px; min-width: 240px;
+}
+.fmenu-pop[hidden] { display: none; }
+/* bridges the gap to the button so the pointer can cross without closing */
+.fmenu-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
+.fmenu-grid { display: flex; flex-wrap: wrap; gap: 6px; max-width: 460px; }
+.fmenu-grid .chip { font-size: 0.8rem; padding: 6px 11px; min-height: 30px; border-radius: 4px; }
+
+.active-pills { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 0 10px; }
 
 /* ---------- cards ----------
    fontinlogo's model, which is the one this archive wants: the card is a
@@ -641,6 +683,14 @@ footer.site a:hover { color: var(--accent); }
   .hsearch { height: 38px; padding: 0 12px; }
   .hsearch input { font-size: 0.86rem; }
   .cards { grid-template-columns: 1fr; gap: 14px; }
+  /* the bar wraps rather than scrolling: a scroll container would clip the
+     open menu panel */
+  .lib-bar-inner { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 10px; gap: 8px; }
+  .lib-search { flex: 1 1 100%; max-width: none; }
+  .lib-menus { flex: 1 1 auto; }
+  .lib-count { margin-left: auto; }
+  .fmenu-pop { max-width: calc(100vw - 28px); min-width: 0; }
+  .fmenu:last-child .fmenu-pop { left: auto; right: 0; }
   .scard-body { padding: 15px 18px 12px; }
   .scard-hook { font-size: 1.4rem; }
   .story-head { gap: 14px; }

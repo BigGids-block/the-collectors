@@ -33,3 +33,5 @@ __pycache__/
 
 # Next.js generated agent instructions
 AGENTS.md
+.vercel
+.env*

@@ -103,6 +103,7 @@ filed -> <story id>  |  skipped -> <which test it failed, in one line>
 | Source | About | Verdict |
 |---|---|---|
 | [Moonb, Brand Story Examples](refs/sources/moonb-brand-story-examples.md) | Nike, Patagonia, Dove, Airbnb, Ben & Jerry's, Jaguar | skipped as source; yielded 2 upgrades, both filed (`nike-1988`, `dove-2013`) |
+| [Prowly, 15 Brand Story Examples](refs/sources/prowly-brand-story-examples.md) | 15 brands, mostly founding histories | skipped as source (history, not tellings); 10 new entries researched alongside it |
 
 ---
 

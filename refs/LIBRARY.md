@@ -69,6 +69,8 @@ cards" — it was "the specimen is the hero, the text is a thin strip."
 | Site | File | Thesis | Status |
 |---|---|---|---|
 | fontinlogo.com | `refs/sites/fontinlogo.md` | Specimen-first cards; the artefact is the hero | current design base |
+| handsomefrank.com | `refs/sites/handsome-frank.md` | Curator's atelier; museum-label restraint | candidate — closest structural match |
+| oddritualgolf.com | `refs/sites/odd-ritual.md` | Heritage in the imagery, modern in the chrome | candidate — premium vintage |
 | Miranda (broadsheet) | `refs/miranda-style.md` | Warm parchment, woodblock display type | retired — previous design |
 
 ---

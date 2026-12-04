@@ -67463,7 +67463,7 @@
     "year": 1988,
     "yearLabel": null,
     "category": "classic",
-    "storyType": "Hope/Optimism",
+    "storyType": "Hope/optimism",
     "region": "Global",
     "industry": "Nonprofit & political",
     "sector": "nonprofit-political",
@@ -72228,6 +72228,106 @@
     "feeling": "Recognition and relief: that irritable, not-quite-me version of you is a known thing, and it is fixable in one bite.",
     "confidence": "medium",
     "notes": "Every figure here comes from one document, the agency's own award submission to the Account Planning Group (Gold, 2019), so it is self-reported and not audited. Its footnotes attribute the sales figures to an IRI brand ranking read-out and the Super Bowl figures to a 2010 ad media tracker; neither was opened. A '15.9%' growth figure that circulates widely in trade write-ups does not appear in this paper and is deliberately not used. 'Value sales growth was up 9.4 times' is the paper's own phrasing and it does not define the baseline.",
+    "researchSource": "head-of-research"
+  },
+  {
+    "id": "nike-1988",
+    "title": "Nike told ordinary people the hardest part was starting, and sold them the decision instead of the shoe",
+    "company": "Nike",
+    "year": 1988,
+    "yearLabel": null,
+    "category": "classic",
+    "storyType": "Identity",
+    "region": "Global",
+    "industry": "Sports",
+    "sector": "sports",
+    "hook": "Nike told ordinary people the hardest part was starting, and sold them the decision instead of the shoe",
+    "story": "In 1988 Nike put its first serious national television money behind Wieden+Kennedy, and Dan Wieden wrote three words to carry it: Just Do It. The line never described a shoe. It addressed the person who had already decided to run and then talked themselves out of it, and it treated starting as the whole contest. Wieden said he took the shape of the line from the last words of a man facing execution, who said 'let's do it', because he was struck by how anyone pushes through that much uncertainty. Nike's own newsroom still describes the 1988 launch as a call to action rather than a tagline, a challenge to start, to try, to move forward even when it is hard.",
+    "why": "It cast the customer as the one doing something hard, rather than the product as the thing that made it easy, so anyone from a beginner to a professional could fit themselves inside three words. Because it named the moment of deciding instead of any feature, it never dated, which is why it survived thirty-seven years of product cycles.",
+    "proof": null,
+    "lesson": "Write the sentence your customer says to themselves at the moment they almost quit, not the sentence you would say about your product.",
+    "mechanisms": [],
+    "tags": [
+      "identity",
+      "sports",
+      "high"
+    ],
+    "sources": [
+      {
+        "label": "Wieden wrote the line in 1988 for Nike, W+K's first major client; his own account of the Gary Gilmore origin",
+        "url": "https://www.npr.org/2022/10/06/1127032721/nike-just-do-it-slogan-success-dan-wieden-kennedy-dies"
+      },
+      {
+        "label": "Ad Age names Nike among the ten greatest advertising campaigns of the century",
+        "url": "https://adage.com/article/special-report-the-advertising-century/ad-age-advertising-century-top-100-campaigns/140918/"
+      },
+      {
+        "label": "Nike's own account of the 1988 launch as a call to action, and that it is still running nearly four decades on",
+        "url": "https://about.nike.com/en/newsroom/releases/nike-why-do-it-campaign"
+      }
+    ],
+    "featured": false,
+    "premium": false,
+    "status": "published",
+    "submittedAt": null,
+    "beliefSold": "That the gap between who you are and who you could be closes the moment you begin, and that beginning is available to anyone, not only to athletes.",
+    "whoItWasFor": "The ordinary person with a good excuse not to go, rather than the competitive athlete Nike had been speaking to until then.",
+    "result": "Ad Age placed the campaign among what it called the ten greatest advertising campaigns of the century in its 1999 Advertising Century list. Nike has never retired the line: its own newsroom marked nearly four decades of Just Do It in September 2025, when it launched 'Why Do It?' to hand the same rallying cry to a younger generation.",
+    "stealThis": "Write the sentence your customer says to themselves at the moment they almost quit, not the sentence you would say about your product.",
+    "toldIn": "the 'Just Do It' campaign by Wieden+Kennedy, launched 1988",
+    "feeling": "I am not waiting until I become the kind of person who does this. I can start now.",
+    "confidence": "high",
+    "notes": "The much-repeated claim that Nike's North American share rose from 18% to 43% between 1988 and 1998 is deliberately not used: it traces to secondary retellings, and a decade of revenue growth cannot be pinned on one campaign. Ad Age's numbered rank of 4 appears only in second-hand copies of the list; the live Ad Age page supports only 'top ten'. The debut spot is widely said to have starred the runner Walt Stack, but no primary source confirms it and secondary sources contradict each other on his daily mileage, so it is left out.",
+    "researchSource": "head-of-research"
+  },
+  {
+    "id": "dove-2013",
+    "title": "Dove had women describe themselves to a forensic artist, then showed them how a stranger saw them",
+    "company": "Dove",
+    "year": 2013,
+    "yearLabel": null,
+    "category": "campaign-brand",
+    "storyType": "Before and after",
+    "region": "Global",
+    "industry": "Consumer goods",
+    "sector": "consumer-goods",
+    "hook": "Dove had women describe themselves to a forensic artist, then showed them how a stranger saw them",
+    "story": "In April 2013 Dove and Ogilvy Brazil sat women one at a time behind a curtain and had a forensic artist draw each of them from her own description, without ever seeing her. He then drew the same woman again from the description of a stranger who had just met her. The two sketches were hung side by side. The stranger's version was consistently warmer, softer and closer to the woman standing in the room. The film never argued that women are beautiful. It let them watch the evidence that they had been describing someone harsher than anyone else saw.",
+    "why": "The tension was already in the room before Dove said anything, so the brand never had to manufacture it or argue for it. It built an experiment that made a private feeling visible and then took the woman's side against it. Two drawings side by side also need no translation, which is why it travelled.",
+    "proof": {
+      "text": "Adweek, reporting from Cannes, called it the runaway viral advertising success of 2013, and the work took the Titanium Grand Prix, the festival's top honour, along with an Integrated Gold Lion. Ogilvy says the wider Real Beauty platform the film belongs to turned Dove into a $7.5 billion brand, citing Kantar, and that platform won a further Grand Prix in Creative Strategy at Cannes in 2025 for a run of more than two decades.",
+      "url": "https://www.adweek.com/brand-marketing/doves-real-beauty-sketches-earns-ogilvy-brazil-titanium-grand-prix-150587/",
+      "verify": "$7"
+    },
+    "lesson": "Find the belief your audience already holds against themselves, then build a demonstration that lets them see it from the outside, instead of telling them they are wrong.",
+    "mechanisms": [],
+    "tags": [
+      "before-and-after",
+      "consumer-goods",
+      "high"
+    ],
+    "sources": [
+      {
+        "label": "Titanium Grand Prix and Integrated Gold Lion at Cannes 2013 for Ogilvy Brazil; the 'runaway viral advertising success of 2013' description",
+        "url": "https://www.adweek.com/brand-marketing/doves-real-beauty-sketches-earns-ogilvy-brazil-titanium-grand-prix-150587/"
+      },
+      {
+        "label": "Real Beauty began from a 2004 finding that only 2% of women called themselves beautiful; Real Beauty Sketches dated 2013; $7.5bn brand pe…",
+        "url": "https://www.ogilvy.com/ideas/dove-ogilvys-decades-long-real-beauty-campaign-wins-creative-strategy-grand-prix"
+      }
+    ],
+    "featured": false,
+    "premium": false,
+    "status": "published",
+    "submittedAt": null,
+    "beliefSold": "That the harshest critic of a woman's appearance is the woman herself, and that the gap between her account and everyone else's is measurable rather than a matter of opinion.",
+    "whoItWasFor": "Women who had absorbed a standard they could not meet, and had stopped noticing they were the only ones still applying it.",
+    "result": "Adweek, reporting from Cannes, called it the runaway viral advertising success of 2013, and the work took the Titanium Grand Prix, the festival's top honour, along with an Integrated Gold Lion. Ogilvy says the wider Real Beauty platform the film belongs to turned Dove into a $7.5 billion brand, citing Kantar, and that platform won a further Grand Prix in Creative Strategy at Cannes in 2025 for a run of more than two decades.",
+    "stealThis": "Find the belief your audience already holds against themselves, then build a demonstration that lets them see it from the outside, instead of telling them they are wrong.",
+    "toldIn": "the 'Real Beauty Sketches' film by Ogilvy Brazil, April 2013, within Dove's Campaign for Real Beauty",
+    "feeling": "I have been carrying a picture of myself that nobody else recognises.",
+    "confidence": "high",
+    "notes": "No view count is used. Reported figures range from about 135 million to 165 million depending on source and date, and the Think with Google case study carrying the 163 million figure now redirects to a hub page, so it could not be opened and checked. The $7.5 billion brand value is Ogilvy's claim citing Kantar; Ogilvy is the agency, so it is attributed rather than stated flatly.",
     "researchSource": "head-of-research"
   }
 ]

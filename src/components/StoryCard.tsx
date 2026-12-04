@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Story, Mechanism } from "@/lib/types";
 import type { CompactStory } from "@/lib/compact";
-import { resultLead, sourceCount } from "@/lib/evidence";
+import { resultLead, sourceCount, clampWords } from "@/lib/evidence";
 import Cover from "./Cover";
 import Figures from "./Figures";
 import { yearDisplay, sectorName } from "@/lib/taxonomy";
@@ -37,38 +37,39 @@ function Pills({ s, category }: { s: CardStory; category?: string }) {
   );
 }
 
-function Meta({ s, go = false }: { s: CardStory; go?: boolean }) {
+function Meta({ s, go = false, category }: { s: CardStory; go?: boolean; category?: string }) {
   const n = sourcesOf(s);
+  const conf = confidenceOf(s);
   return (
     <div className="scard-meta">
+      {category ? <span className="scard-cat">{category}</span> : null}
       <span className="scard-sector">{sectorName(s.sector)}</span>
       {n > 0 && (
         <span className="scard-sources">
           {n} {n === 1 ? "source" : "sources"}
         </span>
       )}
+      {/* Only the distinguishing badge. 166 of 178 public stories are
+          "Reported", so printing it on every card is noise that crowds the
+          sector out of the rail; the source count carries provenance here and
+          the story page states the confidence in full. */}
+      {conf === "high" ? (
+        <span className="scard-conf is-verified">Verified</span>
+      ) : null}
       {go && <span className="scard-go" aria-hidden="true">&#8599;</span>}
     </div>
   );
 }
 
 /**
- * The "Told in" line, with the named campaign/ad/text picked out in the accent
- * colour. Many toldIn values quote the name; when none is quoted the line just
- * renders plain rather than guessing where the name ends.
+ * Just the campaign's name. Most toldIn values are "'Name', a film by X for Y,
+ * launched in Z" — on a card the tail is wordage, and the name is the thing
+ * being archived. When nothing is quoted there is no name to lift, so the line
+ * is clamped rather than guessed at.
  */
-function ToldIn({ text }: { text: string }) {
-  const m = text.match(/['\u2018\u201c]([^'\u2019\u201d]{2,60})['\u2019\u201d]/);
-  if (!m || m.index === undefined) return <>Told in {text}</>;
-  const start = m.index;
-  const end = start + m[0].length;
-  return (
-    <>
-      Told in {text.slice(0, start)}
-      <span className="told-name">{m[0]}</span>
-      {text.slice(end)}
-    </>
-  );
+function campaignName(text: string): string {
+  const m = text.match(/['\u2018\u201c]([^'\u2019\u201d]{2,70})['\u2019\u201d]/);
+  return m ? m[0] : clampWords(text, 52);
 }
 
 export default function StoryCard({
@@ -114,22 +115,27 @@ export default function StoryCard({
   return (
     <article className={`scard scard-${variant}`}>
       <Link href={`/story/${s.id}`} className="scard-link">
-        <div className="scard-specimen">
+        <div className="scard-stage">
           <Cover s={s} size="card" />
-          <Pills s={s} category={mech?.name} />
         </div>
         <div className="scard-body">
-          <div className="scard-co">{s.company}</div>
+          <div className="scard-head">
+            <span className="scard-co">{s.company}</span>
+            <span className="scard-yr">{yearDisplay(s)}</span>
+          </div>
           <h3 className="scard-hook">{s.hook}</h3>
           {toldIn ? (
-            <p className="scard-told"><ToldIn text={toldIn} /></p>
+            <p className="scard-told">
+              <span className="scard-lbl">Told in</span>
+              <span className="told-name">{campaignName(toldIn)}</span>
+            </p>
           ) : null}
           {evidence ? (
             <p className="scard-result">
               <Figures text={evidence} />
             </p>
           ) : null}
-          <Meta s={s} go />
+          <Meta s={s} go category={mech?.name} />
         </div>
       </Link>
       <div className="scard-save"><BookmarkButton id={s.id} compact /></div>

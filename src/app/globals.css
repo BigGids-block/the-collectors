@@ -10,6 +10,8 @@
   --muted: #6f6f7b;
   --line: #e7e7ec;
   --line-strong: #d7d7df;
+  --paper: #f2ebe6;
+  --paper-line: #ddd2c7;
   --accent: #e8521f;
   --accent-soft: #fff0ea;
   --ok: #0c7f57;
@@ -63,6 +65,9 @@ img { max-width: 100%; }
 .sechead { margin-bottom: 20px; }
 .sechead h2 { margin: 0 0 4px; }
 .sec-blurb, .sechead-actions { color: var(--muted); font-size: 0.92rem; margin: 0; }
+.sec-lede {
+  color: var(--text-2); font-size: 1rem; line-height: 1.6; max-width: 62ch; margin: 0 0 6px;
+}
 
 /* ---------- header ---------- */
 header.site {
@@ -72,6 +77,29 @@ header.site {
   border-bottom: 1px solid var(--line);
 }
 header.site .bar { display: flex; align-items: center; gap: 12px; height: var(--header-h); }
+/* On the dark hero the masthead has no bar of its own: it sits on the field.
+   Only where the bar is a single row: below 900px it wraps to ~128px and the
+   hero cannot be pulled up far enough behind it, so white-on-white text is
+   all you would get. There the masthead keeps its solid form. */
+@media (min-width: 901px) {
+header.site.is-over {
+  background: transparent; backdrop-filter: none; border-bottom-color: transparent;
+}
+header.site.is-over .wordmark,
+header.site.is-over .wm-name { color: #fff; }
+header.site.is-over .wm-the { color: rgba(255, 255, 255, 0.52); }
+header.site.is-over .main a { color: rgba(255, 255, 255, 0.68); }
+header.site.is-over .main a:hover, header.site.is-over .main a.on { color: #fff; }
+header.site.is-over .hsearch {
+  background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.18); color: rgba(255, 255, 255, 0.72);
+}
+header.site.is-over .hsearch input { color: #fff; }
+header.site.is-over .hsearch input::placeholder { color: rgba(255, 255, 255, 0.5); }
+header.site.is-over .btn { background: #fff; color: #0a0a0c; border-color: #fff; }
+}
+header.site, header.site .wordmark, header.site .main a, header.site .hsearch {
+  transition: background .25s, color .25s, border-color .25s;
+}
 .wordmark {
   color: var(--text); text-decoration: none;
   display: inline-flex; align-items: baseline; gap: 5px;
@@ -176,26 +204,136 @@ nav.main a.on { color: var(--text); background: var(--bg); font-weight: 600; }
   background: var(--accent-soft); border-radius: 4px; padding: 0 3px; white-space: nowrap;
 }
 
-/* ---------- hero ---------- */
-.hero { background: var(--surface); border-bottom: 1px solid var(--line); padding: 48px 0 40px; }
-.hero-kicker {
-  color: var(--muted); font-size: 0.82rem; display: flex; gap: 10px;
-  align-items: center; flex-wrap: wrap; margin: 0 0 16px;
+/* ---------- hero ----------
+   After refs/sites/timed-cards-opening.md. The reference is a full-bleed
+   photograph with the nav sitting on it, a wall of type, and a carousel of
+   cards running off the right edge. We have no photography — 474 brand marks
+   and nothing else — so the dark field carries the contrast the photo carried,
+   and the marks are the bright objects on it. */
+.hero {
+  position: relative; isolation: isolate;
+  background: #0a0a0c; color: #fff; overflow: hidden;
+  /* up under the sticky masthead, so the bar really is on the dark field */
+  margin-top: calc(-1 * var(--header-h) - 2px);
+  padding: calc(var(--header-h) + 40px) 0 30px;
+  min-height: min(100vh, 780px);
+  display: flex; flex-direction: column; justify-content: center;
 }
-/* The archive's own name leads its front page. */
+/* depth without a photograph: a warm off-centre glow, a vignette, fine grain */
+.hero::before {
+  content: ""; position: absolute; inset: -20% -10% auto -10%; height: 90%;
+  background:
+    radial-gradient(60% 70% at 72% 28%, rgba(232, 82, 31, 0.16), transparent 70%),
+    radial-gradient(50% 60% at 18% 8%, rgba(242, 235, 230, 0.10), transparent 70%);
+  z-index: -2; pointer-events: none;
+}
+.hero-grain {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+  mix-blend-mode: screen;
+}
+
+.hero-grid {
+  display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center; gap: 40px;
+}
+.hero-copy { min-width: 0; }
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 20px;
+  font-size: 0.68rem; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.52);
+}
+.hero-rule { display: block; width: 34px; height: 1px; background: rgba(255, 255, 255, 0.34); flex: 0 0 34px; }
+
+/* the wall of type */
 .hero-title {
-  font-size: clamp(2.4rem, 7vw, 4.2rem); font-weight: 700;
-  letter-spacing: -0.05em; line-height: 1; margin: 0 0 14px;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-weight: 400; font-size: clamp(3.2rem, 8.2vw, 7.4rem); line-height: 0.86;
+  letter-spacing: -0.016em; text-transform: uppercase; margin: 0 0 22px;
+  display: flex; flex-direction: column;
 }
+.hero-title > span:last-child { color: rgba(255, 255, 255, 0.58); }
+
 .hero-line {
-  font-size: clamp(1.15rem, 2.8vw, 1.6rem); font-weight: 600;
-  letter-spacing: -0.03em; line-height: 1.25; margin: 0 0 16px; max-width: 22ch;
+  font-size: clamp(0.94rem, 1.5vw, 1.04rem); font-weight: 400; line-height: 1.62;
+  letter-spacing: 0; margin: 0 0 30px; max-width: 36ch;
+  color: rgba(255, 255, 255, 0.62);
 }
-.hero-dim { color: #a6a6b2; }
-.hero-dek {
-  color: var(--muted); font-size: 1.02rem; line-height: 1.62; max-width: 56ch; margin: 0 0 24px;
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 14px; padding: 7px 7px 7px 22px;
+  border-radius: 999px; background: #fff; color: #0a0a0c; text-decoration: none;
+  font-size: 0.88rem; font-weight: 550; transition: background .16s, color .16s;
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+.hero-cta-dot {
+  width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center;
+  background: var(--accent); color: #fff; font-size: 0.9rem; transition: transform .2s;
+}
+.hero-cta:hover .hero-cta-dot { transform: translateX(3px); }
+.hero-alt {
+  color: rgba(255, 255, 255, 0.66); text-decoration: none; font-size: 0.86rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.26); padding-bottom: 2px;
+}
+.hero-alt:hover { color: #fff; border-bottom-color: #fff; }
+
+/* the carousel, running off the right edge of the viewport */
+.hcar { min-width: 0; margin-right: calc(50% - 50vw); }
+.hcar-track {
+  /* flex-start, not the default stretch: stretching every card to the tallest
+     one feeds the card's height into aspect-ratio, which hands back a wider
+     box, which min-width:auto then lets override the 178px basis. One tall
+     mark was dragging the whole track to 409px-wide cards. */
+  display: flex; align-items: flex-start; gap: 16px; overflow-x: auto; padding: 4px 0 2px;
+  scroll-snap-type: x proximity; scrollbar-width: none; -ms-overflow-style: none;
+}
+.hcar-track::-webkit-scrollbar { display: none; }
+.hcard {
+  flex: 0 0 178px; min-width: 0; scroll-snap-align: start;
+  text-decoration: none; color: inherit;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.hcard-face {
+  /* grid, not block: aspect-ratio only sets a preferred size, so a tall mark
+     grows a block box and then max-height:100% inside has nothing definite to
+     resolve against. One logo was rendering its face at 546px instead of 237
+     and stretching every other card in the track. The stage on the browse card
+     uses the same stretch for the same reason. */
+  display: grid; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden;
+  background: var(--paper); transition: transform .28s cubic-bezier(.22,.61,.36,1);
+}
+.hcard-face > .cover { min-height: 0; min-width: 0; }
+.hcard:hover .hcard-face { transform: translateY(-6px); }
+.hcard-face .cover-well { padding: 22px 24px; }
+.hcard-cap { display: flex; flex-direction: column; gap: 2px; padding: 0 2px; }
+.hcard-co {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase;
+  color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.hcard-yr {
+  font-size: 0.66rem; letter-spacing: .09em; color: rgba(255, 255, 255, 0.42);
+  font-variant-numeric: tabular-nums;
+}
+
+.hcar-controls { display: flex; align-items: center; gap: 10px; margin-top: 24px; }
+.hcar-arrow {
+  width: 42px; height: 42px; border-radius: 999px; display: grid; place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.26); background: transparent; color: #fff;
+  cursor: pointer; transition: background .16s, border-color .16s, opacity .16s;
+}
+.hcar-arrow:hover:not(:disabled) { background: #fff; color: #0a0a0c; border-color: #fff; }
+.hcar-arrow:disabled { opacity: .28; cursor: default; }
+.hcar-count {
+  margin: 0 0 0 10px; display: flex; align-items: baseline; gap: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.hcar-now {
+  font-family: var(--font-display), Georgia, serif; font-size: 2.1rem; line-height: 1; color: #fff;
+}
+.hcar-of { font-size: 0.72rem; letter-spacing: .1em; color: rgba(255, 255, 255, 0.4); }
+
+/* the ledger: the archive's own numbers, under the hero on the light page */
+.hero-ledger { background: var(--bg); padding: 26px 0 0; }
 
 .stat-strip {
   display: grid; grid-template-columns: repeat(2, 1fr);
@@ -209,115 +347,205 @@ nav.main a.on { color: var(--text); background: var(--bg); font-weight: 600; }
 }
 .stat-strip > .stat-cell:nth-child(-n+2) { border-top: 0; }
 .stat-strip > .stat-cell:nth-child(2n) { border-right: 0; }
+/* An odd last cell would leave a bordered empty slot; let it span the row. */
+.stat-strip > .stat-cell:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
 .stat-num {
   font-size: clamp(1.35rem, 3.6vw, 1.75rem); font-weight: 680; letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums; line-height: 1.1;
 }
 .stat-label { font-size: 0.78rem; color: var(--muted); letter-spacing: -0.005em; }
 
-/* ---------- library toolbar ---------- */
+/* ---------- library controls, in the masthead ----------
+   The filters live in the nav bar itself. The explorer owns the state and
+   portals its controls into a slot there, so the live search and the three
+   menus sit where the standing search used to. */
 .library { background: var(--bg); }
-.lib-toolbar {
-  background: var(--bg);
-  border-bottom: 1px solid var(--line); padding: 18px 0 14px;
-}
+.nav-slot:empty { display: none; }
+.nav-slot { display: contents; }
+.nav-filters { display: flex; align-items: center; gap: 7px; margin-left: auto; min-width: 0; }
 .lib-search {
-  display: flex; align-items: center; gap: 10px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
-  padding: 0 16px; height: 46px; color: var(--muted); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 9px; flex: 0 1 230px; min-width: 120px;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px;
+  padding: 0 14px; height: 36px; color: var(--muted);
 }
-.lib-search:focus-within { border-color: var(--line-strong); box-shadow: var(--shadow); }
+.lib-search:focus-within { border-color: var(--line-strong); background: var(--surface); }
+.lib-search svg { flex: 0 0 auto; }
 .lib-search input {
   border: 0; outline: none; background: transparent; width: 100%; height: 100%;
-  font: inherit; font-size: 0.95rem; color: var(--text); min-width: 0;
+  font: inherit; font-size: 0.86rem; color: var(--text); min-width: 0;
 }
 .lib-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
-.lib-clear { border: 0; background: transparent; color: var(--accent); font: inherit; font-size: 0.86rem; font-weight: 550; cursor: pointer; padding: 6px; }
+.lib-clear {
+  flex: 0 0 auto; border: 0; background: transparent; color: var(--accent);
+  font: inherit; font-size: 0.68rem; letter-spacing: .05em; text-transform: uppercase;
+  font-weight: 600; cursor: pointer; padding: 6px 2px; white-space: nowrap;
+}
 
-.chip-block { margin-bottom: 8px; }
-.chip-label {
-  font-size: 0.68rem; font-weight: 650; letter-spacing: 0.07em; text-transform: uppercase;
-  color: var(--muted); margin: 0 0 6px;
+.lib-status {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 16px;
 }
-.chip-row {
-  display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px;
-  scrollbar-width: none; -ms-overflow-style: none;
+.lib-count {
+  margin: 0; font-size: 0.68rem; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--muted); font-variant-numeric: tabular-nums;
 }
-.chip-row::-webkit-scrollbar { display: none; }
-.lib-results-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
-.lib-results { margin: 0; font-size: 0.86rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .active-pills { display: flex; gap: 6px; flex-wrap: wrap; }
 
-/* ---------- cards ---------- */
-.cards {
-  display: grid; gap: 18px; padding: 26px 0;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+/* a filter menu */
+.fmenu { position: relative; }
+.fmenu-btn {
+  display: inline-flex; align-items: baseline; gap: 6px; height: 36px;
+  border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
+  padding: 0 13px; font: inherit; cursor: pointer; color: var(--text-2);
+  white-space: nowrap; transition: border-color .14s;
 }
-.cards-dense { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.fmenu-btn:hover, .fmenu-btn[aria-expanded="true"] { border-color: var(--line-strong); }
+.fmenu-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fmenu-label {
+  font-size: 0.64rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+.fmenu-value {
+  font-size: 0.84rem; font-weight: 500; color: var(--text);
+  max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.fmenu-btn.is-set { border-color: var(--text); }
+.fmenu-btn.is-set .fmenu-value { color: var(--accent); }
+.fmenu-caret { align-self: center; color: var(--muted); flex: 0 0 auto; }
+.fmenu-btn[aria-expanded="true"] .fmenu-caret { transform: rotate(180deg); }
+
+.fmenu-pop {
+  position: absolute; top: calc(100% + 11px); left: 0; z-index: 40;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 4px;
+  box-shadow: var(--shadow); padding: 12px; min-width: 240px;
+}
+.fmenu-pop[hidden] { display: none; }
+/* bridges the gap to the button so the pointer can cross without closing */
+.fmenu-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.fmenu-grid { display: flex; flex-wrap: wrap; gap: 6px; max-width: 460px; }
+.fmenu-grid .chip { font-size: 0.8rem; padding: 6px 11px; min-height: 30px; border-radius: 4px; }
+
+.active-pills { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 0 10px; }
+
+/* ---------- cards ----------
+   fontinlogo's model, which is the one this archive wants: the card is a
+   display case. The mark gets the top of it at real size, and the text under
+   it stays short — a headline, the campaign's name, one clause of evidence.
+   See refs/sites/fontinlogo.md.
+
+   The evidence is a clause and never a bare figure: src/lib/evidence.ts
+   explains why ("$2 billion in losses" alone reads as a win). So the way to
+   cut words here is a shorter clause, not a naked number. */
+.cards {
+  display: grid; gap: 20px; padding: 26px 0;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+}
+.cards-dense { grid-template-columns: repeat(auto-fill, minmax(312px, 1fr)); }
 
 .scard {
   position: relative; background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
-  transition: border-color .16s, box-shadow .16s, transform .16s;
+  border-radius: 4px; overflow: hidden; display: flex; flex-direction: column;
+  transition: border-color .16s;
 }
-.scard:hover { border-color: var(--line-strong); box-shadow: var(--shadow); transform: translateY(-2px); }
-.scard-link { display: flex; flex-direction: column; text-decoration: none; color: inherit; height: 100%; }
-.scard-specimen, .feature-specimen {
-  position: relative; background: var(--surface); border-bottom: 1px solid var(--line);
-  aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden;
-}
-.scard-pills { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
+.scard:hover { border-color: var(--line-strong); }
+.scard-link { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
 
-.cover { width: 100%; height: 100%; display: grid; place-items: center; }
-.cover-well { width: 100%; height: 100%; display: grid; place-items: center; padding: 20px 22px; }
-.cover-logo { max-width: 84%; max-height: 74%; object-fit: contain; display: block; }
+/* the display case */
+.scard-stage {
+  position: relative; aspect-ratio: 16 / 10; background: var(--surface-2);
+  border-bottom: 1px solid var(--line); display: grid; overflow: hidden;
+}
+/* Each level stretches to its parent's area instead of sizing to content.
+   A percentage height against a content-sized (place-items:center) grid area
+   is indeterminate, which is what put 301px logos in a 173px case. The well
+   is a flex box with a definite height, so max-height:100% on the mark
+   actually resolves. */
+.scard-stage > .cover { min-height: 0; min-width: 0; }
+.cover { width: 100%; height: 100%; display: grid; }
+.cover > .cover-well { min-height: 0; min-width: 0; }
+.cover-well {
+  width: 100%; display: flex; align-items: center; justify-content: center;
+  padding: 26px 30px;
+}
+.cover-logo {
+  /* auto size under a max: fills the case for big assets, and never upscales
+     the 11 marks under 200px native into mush. */
+  width: auto; height: auto; max-width: 100%; max-height: 100%; display: block;
+}
 .cover-mono {
-  font-size: clamp(2.8rem, 12vw, 4rem); font-weight: 700; letter-spacing: -0.055em; color: #d2d2db;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: clamp(3.4rem, 14vw, 5rem); font-weight: 400; line-height: 1;
+  letter-spacing: 0.01em; color: #c6c6d0;
 }
 .cover-hero .cover-well { padding: 18px; }
-.cover-hero .cover-logo { max-height: 100%; max-width: 100%; }
 .cover-thumb .cover-well { padding: 10px; }
 
-.scard-body { padding: 14px 16px 15px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.scard-body { display: flex; flex-direction: column; gap: 5px; flex: 1; padding: 16px 20px 13px; }
+.scard-head { display: flex; align-items: baseline; gap: 8px; min-width: 0; padding-right: 26px; }
 .scard-co {
-  font-size: 0.7rem; font-weight: 650; letter-spacing: 0.05em; text-transform: uppercase;
-  color: var(--muted);
-  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
+.scard-yr {
+  flex: 0 0 auto; font-size: .7rem; letter-spacing: .08em; color: var(--line-strong);
+  font-variant-numeric: tabular-nums;
+}
+
 .scard-hook {
-  font-size: 1.02rem; font-weight: 640; line-height: 1.28; letter-spacing: -0.024em; margin: 1px 0 0;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: 1.5rem; font-weight: 400; line-height: 1.17; letter-spacing: -.005em;
+  margin: 4px 0 1px; color: var(--text);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
-.scard-told, .told-in-kicker {
-  font-size: 0.79rem; color: var(--muted); line-height: 1.4; margin: 0;
-  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+.scard-told {
+  display: flex; align-items: baseline; gap: 7px; min-width: 0; margin: 2px 0 0;
+  font-size: 0.8rem; line-height: 1.4;
 }
-.scard-told .told-name { color: var(--accent); font-weight: 560; }
+.scard-lbl {
+  flex: 0 0 auto; font-size: 0.6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+.scard-told .told-name {
+  color: var(--accent); font-weight: 560; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.told-in-kicker { font-size: 0.82rem; color: var(--muted); line-height: 1.45; margin: 0; }
+.scard-result {
+  font-size: 0.8rem; line-height: 1.5; color: var(--text-2); margin: 7px 0 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.scard-meta {
+  display: flex; align-items: center; gap: 8px; margin-top: auto;
+  padding-top: 13px; border-top: 1px solid var(--line);
+  font-size: 0.645rem; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap; overflow: hidden;
+}
+.scard-meta > .scard-go::before { content: none !important; margin: 0 !important; }
+.scard-meta > * + *::before { content: "\00b7"; margin-right: 8px; color: var(--line-strong); }
+.scard-cat { color: var(--text-2); max-width: 8.5rem; overflow: hidden; text-overflow: ellipsis; }
+.scard-sector { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
+.scard-sources { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.scard-conf { flex: 0 0 auto; }
+.scard-conf.is-verified { color: var(--ok); }
+.scard-go {
+  margin-left: auto; width: 28px; height: 28px; flex: 0 0 28px; border-radius: 4px;
+  border: 1px solid var(--line); display: grid; place-items: center;
+  font-size: 0.82rem; color: var(--muted); background: var(--surface);
+  transition: background .16s, color .16s, border-color .16s;
+}
+.scard:hover .scard-go { background: var(--text); color: #fff; border-color: var(--text); }
+.scard-mech { font-size: 0.72rem; color: var(--muted); }
+.scard-save { position: absolute; top: 12px; right: 12px; z-index: 3; }
+.scard-feeling { font-size: 0.82rem; color: var(--muted); margin: 0; }
+
+/* the feature card keeps its own, larger case */
+.feature-specimen {
+  position: relative; background: var(--surface-2); border-bottom: 1px solid var(--line);
+  display: grid; place-items: center; overflow: hidden;
+}
+.scard-pills { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
 .pill-tag.is-category {
   background: var(--text); color: #fff; border-color: var(--text);
   max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.scard-result {
-  font-size: 0.82rem; line-height: 1.46; color: var(--text-2); margin: 8px 0 0;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-.scard-go {
-  margin-left: auto; width: 30px; height: 30px; flex: 0 0 30px; border-radius: 999px;
-  border: 1px solid var(--line); display: grid; place-items: center;
-  font-size: 0.86rem; color: var(--text); background: var(--surface);
-  transition: background .16s, color .16s, border-color .16s;
-}
-.scard:hover .scard-go { background: var(--text); color: #fff; border-color: var(--text); }
-.scard-meta {
-  display: flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 12px;
-  font-size: 0.72rem; color: var(--muted); flex-wrap: wrap;
-}
-.scard-meta > .scard-go::before { content: none !important; margin: 0 !important; }
-.scard-meta > * + *::before { content: "·"; margin-right: 7px; color: var(--line-strong); }
-.scard-sources { font-variant-numeric: tabular-nums; }
-.scard-mech { font-size: 0.72rem; color: var(--muted); }
-.scard-save { position: absolute; top: 10px; right: 10px; z-index: 2; }
-.scard-feeling { font-size: 0.82rem; color: var(--muted); margin: 0; }
 
 /* feature card */
 .feature-card {
@@ -449,7 +677,7 @@ nav.main a.on { color: var(--text); background: var(--bg); font-weight: 600; }
 .auto-rail, .rail { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 0 14px; scrollbar-width: none; }
 .auto-rail::-webkit-scrollbar, .rail::-webkit-scrollbar { display: none; }
 .auto-rail-set { display: flex; gap: 14px; }
-.rail-item, .scard-rail { flex: 0 0 265px; scroll-snap-align: start; }
+.rail-item, .scard-rail { flex: 0 0 300px; scroll-snap-align: start; }
 .auto-rail-fade { position: absolute; top: 0; bottom: 14px; width: 48px; pointer-events: none; }
 .rail-arrows { display: flex; gap: 6px; }
 .rail-arrow {
@@ -585,7 +813,46 @@ footer.site a:hover { color: var(--accent); }
   .hsearch { height: 38px; padding: 0 12px; }
   .hsearch input { font-size: 0.86rem; }
   .cards { grid-template-columns: 1fr; gap: 14px; }
+  /* the masthead cannot hold the controls at this width, so they wrap onto a
+     row of their own under it; wrapping rather than scrolling, because a
+     scroll container would clip an open menu panel */
+  header.site .bar { flex-wrap: wrap; height: auto; padding: 10px 0; row-gap: 9px; }
+  .nav-filters { flex: 1 1 100%; margin-left: 0; flex-wrap: wrap; }
+  .lib-search { flex: 1 1 100%; }
+  .fmenu-pop { max-width: calc(100vw - 28px); min-width: 0; }
+  .fmenu:last-of-type .fmenu-pop { left: auto; right: 0; }
+  .scard-body { padding: 15px 18px 12px; }
+  .scard-hook { font-size: 1.4rem; }
   .story-head { gap: 14px; }
   .story-cover { flex-basis: 72px; width: 72px; height: 72px; }
   .pager { grid-template-columns: 1fr; }
+}
+
+
+/* The arrival ------------------------------------------------------------- */
+
+.hero-eyebrow, .hero-title, .hero-line, .hero-actions, .hcar {
+  animation: rise 0.72s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.hero-title { animation-delay: 0.06s; }
+.hero-line { animation-delay: 0.13s; }
+.hero-actions { animation-delay: 0.2s; }
+.hcar { animation-delay: 0.28s; animation-duration: 0.9s; }
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-eyebrow, .hero-title, .hero-line, .hero-actions, .hcar { animation: none; }
+  .hcard-face { transition: none; }
+}
+
+@media (max-width: 900px) {
+  /* the masthead keeps its own bar here, so the hero starts below it */
+  .hero { margin-top: 0; padding-top: 34px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+  .hcar { margin-right: calc(50% - 50vw); }
+}
+@media (max-width: 640px) {
+  .hcard { flex: 0 0 148px; }
+  .hcar-arrow { width: 38px; height: 38px; }
+  .hcar-now { font-size: 1.7rem; }
 }

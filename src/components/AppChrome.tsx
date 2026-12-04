@@ -1,8 +1,10 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import Wordmark from "./Wordmark";
 import HeaderSearch from "./HeaderSearch";
+import { NavFilterProvider, useNavSlotFilled } from "./NavFilterSlot";
 
 const links = [
   { href: "/browse", label: "Browse" },
@@ -30,22 +32,50 @@ function active(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(href + "/");
 }
 
+function Masthead() {
+  const pathname = usePathname();
+  // A library page fills the slot with its own live search and filter menus;
+  // the standing search would then be a second, dead search box.
+  const filled = useNavSlotFilled();
+
+  /* The home page opens on a dark hero and the masthead sits on it with no bar
+     of its own, as in refs/sites/timed-cards-opening.md. It takes its solid
+     form as soon as the hero scrolls past. */
+  const [overHero, setOverHero] = useState(false);
+  useEffect(() => {
+    if (pathname !== "/") { setOverHero(false); return; }
+    const read = () => setOverHero(window.scrollY < window.innerHeight * 0.62);
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    window.addEventListener("resize", read);
+    return () => {
+      window.removeEventListener("scroll", read);
+      window.removeEventListener("resize", read);
+    };
+  }, [pathname]);
+
+  return (
+    <header className={overHero ? "site is-over" : "site"}>
+      <div className="wrap bar">
+        <Wordmark />
+        <nav className="main" aria-label="Main">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} className={active(pathname, l.href) ? "on" : undefined}>{l.label}</Link>
+          ))}
+        </nav>
+        <div id="nav-filter-slot" className="nav-slot" />
+        {!filled && <HeaderSearch />}
+        <Link href="/submit" className="btn btn-sm hide-sm">Submit a story</Link>
+      </div>
+    </header>
+  );
+}
+
 export default function AppChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   return (
-    <>
-      <header className="site">
-        <div className="wrap bar">
-          <Wordmark />
-          <nav className="main" aria-label="Main">
-            {links.map((l) => (
-              <Link key={l.href} href={l.href} className={active(pathname, l.href) ? "on" : undefined}>{l.label}</Link>
-            ))}
-          </nav>
-          <HeaderSearch />
-          <Link href="/submit" className="btn btn-sm hide-sm">Submit a story</Link>
-        </div>
-      </header>
+    <NavFilterProvider>
+      <Masthead />
       <main>{children}</main>
       <nav className="tabbar" aria-label="Primary">
         {tabs.map((t) => (
@@ -55,6 +85,6 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
           </Link>
         ))}
       </nav>
-    </>
+    </NavFilterProvider>
   );
 }

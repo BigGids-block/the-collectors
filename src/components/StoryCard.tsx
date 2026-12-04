@@ -50,10 +50,12 @@ function Meta({ s, go = false, category }: { s: CardStory; go?: boolean; categor
           {n} {n === 1 ? "source" : "sources"}
         </span>
       )}
+      {/* Only the distinguishing badge. 166 of 178 public stories are
+          "Reported", so printing it on every card is noise that crowds the
+          sector out of the rail; the source count carries provenance here and
+          the story page states the confidence in full. */}
       {conf === "high" ? (
         <span className="scard-conf is-verified">Verified</span>
-      ) : conf === "medium" ? (
-        <span className="scard-conf">Reported</span>
       ) : null}
       {go && <span className="scard-go" aria-hidden="true">&#8599;</span>}
     </div>

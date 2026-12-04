@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "collectors-dev",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "SHOW_LEGACY=0 exec npx next dev --port 3177"],
+      "port": 3177
+    }
+  ]
+}

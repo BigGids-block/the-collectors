@@ -1,6 +1,7 @@
 import type { Story } from "./types";
 import { eraOfStory } from "./taxonomy";
 import { logoFor } from "./logos";
+import { resultLead, sourceCount } from "./evidence";
 
 export type CompactStory = {
   id: string;
@@ -20,6 +21,11 @@ export type CompactStory = {
   monogram: string;
   toldIn?: string | null;
   feeling?: string | null;
+  /** Lead evidence clause, researcher notes stripped. Shown as the card's hard data. */
+  resultLead: string;
+  /** Number of distinct https sources behind the story. */
+  sources: number;
+  confidence: "high" | "medium" | null;
 };
 
 export function toCompact(s: Story): CompactStory {
@@ -42,6 +48,9 @@ export function toCompact(s: Story): CompactStory {
     monogram: logo.monogram,
     toldIn: s.toldIn ?? null,
     feeling: s.feeling ?? null,
+    resultLead: resultLead(s.result ?? s.proof?.text ?? ""),
+    sources: sourceCount(s),
+    confidence: s.confidence ?? null,
   };
 }
 

@@ -1,13 +1,75 @@
 import Link from "next/link";
 import type { Story, Mechanism } from "@/lib/types";
 import type { CompactStory } from "@/lib/compact";
-import { proofStat } from "@/lib/visual";
+import { resultLead, sourceCount } from "@/lib/evidence";
 import Cover from "./Cover";
-import { yearDisplay } from "@/lib/taxonomy";
+import Figures from "./Figures";
+import { yearDisplay, sectorName } from "@/lib/taxonomy";
 import BookmarkButton from "./BookmarkButton";
-import CountUp from "./CountUp";
 
 type CardStory = Story | CompactStory;
+
+/** Works for both the compact list shape and a full Story record. */
+function evidenceOf(s: CardStory): string {
+  if ("resultLead" in s) return s.resultLead;
+  return resultLead(s.result ?? s.proof?.text ?? "");
+}
+function sourcesOf(s: CardStory): number {
+  if ("sources" in s && typeof s.sources === "number") return s.sources;
+  return sourceCount(s as Story);
+}
+function confidenceOf(s: CardStory): "high" | "medium" | null {
+  return (s as { confidence?: "high" | "medium" | null }).confidence ?? null;
+}
+
+function Pills({ s, category }: { s: CardStory; category?: string }) {
+  const conf = confidenceOf(s);
+  return (
+    <div className="scard-pills">
+      {category ? <span className="pill-tag is-category">{category}</span> : null}
+      <span className="pill-tag">{yearDisplay(s)}</span>
+      {conf === "high" ? (
+        <span className="pill-tag is-verified">Verified</span>
+      ) : conf === "medium" ? (
+        <span className="pill-tag is-reported">Reported</span>
+      ) : null}
+    </div>
+  );
+}
+
+function Meta({ s, go = false }: { s: CardStory; go?: boolean }) {
+  const n = sourcesOf(s);
+  return (
+    <div className="scard-meta">
+      <span className="scard-sector">{sectorName(s.sector)}</span>
+      {n > 0 && (
+        <span className="scard-sources">
+          {n} {n === 1 ? "source" : "sources"}
+        </span>
+      )}
+      {go && <span className="scard-go" aria-hidden="true">&#8599;</span>}
+    </div>
+  );
+}
+
+/**
+ * The "Told in" line, with the named campaign/ad/text picked out in the accent
+ * colour. Many toldIn values quote the name; when none is quoted the line just
+ * renders plain rather than guessing where the name ends.
+ */
+function ToldIn({ text }: { text: string }) {
+  const m = text.match(/['\u2018\u201c]([^'\u2019\u201d]{2,60})['\u2019\u201d]/);
+  if (!m || m.index === undefined) return <>Told in {text}</>;
+  const start = m.index;
+  const end = start + m[0].length;
+  return (
+    <>
+      Told in {text.slice(0, start)}
+      <span className="told-name">{m[0]}</span>
+      {text.slice(end)}
+    </>
+  );
+}
 
 export default function StoryCard({
   s, mechs = [], variant = "grid",
@@ -19,20 +81,28 @@ export default function StoryCard({
   const mech = "mechanisms" in s && mechs.length
     ? mechs.find((x) => x.slug === s.mechanisms[0])
     : undefined;
-  const stat = "proof" in s ? proofStat(s) : null;
+  const evidence = evidenceOf(s);
+  const toldIn = ("toldIn" in s && s.toldIn) || "";
+
   if (variant === "feature") {
     return (
       <article className="feature-card">
         <Link href={`/story/${s.id}`} className="feature-link">
-          <Cover s={s} size="feature" />
+          <div className="feature-specimen">
+            <Cover s={s} size="feature" />
+            <Pills s={s} />
+          </div>
           <div className="feature-body">
-            <div className="feature-kicker">
-              <span>{s.company} · {yearDisplay(s)}</span>
-            </div>
-            {"toldIn" in s && s.toldIn ? <p className="told-in-kicker">{s.toldIn}</p> : null}
+            <div className="feature-kicker">{s.company}</div>
             <h2 className="feature-hook">{s.hook}</h2>
-            {"feeling" in s && s.feeling ? <p className="feeling-kicker">{s.feeling}</p> : null}
-            {stat && <p className="feature-proof"><b><CountUp text={stat.short} /></b> {stat.label}</p>}
+            {toldIn ? <p className="told-in-kicker">Told in {toldIn}</p> : null}
+            {evidence ? (
+              <p className="feature-proof">
+                <span className="block-label">What happened next</span>
+                <Figures text={evidence} />
+              </p>
+            ) : null}
+            <Meta s={s} />
             <span className="text-link">Read the story</span>
           </div>
         </Link>
@@ -40,17 +110,26 @@ export default function StoryCard({
       </article>
     );
   }
+
   return (
     <article className={`scard scard-${variant}`}>
       <Link href={`/story/${s.id}`} className="scard-link">
-        <Cover s={s} size="card" />
+        <div className="scard-specimen">
+          <Cover s={s} size="card" />
+          <Pills s={s} category={mech?.name} />
+        </div>
         <div className="scard-body">
           <div className="scard-co">{s.company}</div>
-          {"toldIn" in s && s.toldIn ? <p className="scard-told">{s.toldIn}</p> : null}
           <h3 className="scard-hook">{s.hook}</h3>
-          {"feeling" in s && s.feeling ? <p className="scard-feeling">{s.feeling}</p> : null}
-          <div className="scard-meta">{yearDisplay(s)}</div>
-          {mech && <div className="scard-mech">{mech.name}</div>}
+          {toldIn ? (
+            <p className="scard-told"><ToldIn text={toldIn} /></p>
+          ) : null}
+          {evidence ? (
+            <p className="scard-result">
+              <Figures text={evidence} />
+            </p>
+          ) : null}
+          <Meta s={s} go />
         </div>
       </Link>
       <div className="scard-save"><BookmarkButton id={s.id} compact /></div>

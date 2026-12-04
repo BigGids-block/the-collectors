@@ -254,72 +254,95 @@ nav.main a.on { color: var(--text); background: var(--bg); font-weight: 600; }
 .active-pills { display: flex; gap: 6px; flex-wrap: wrap; }
 
 /* ---------- cards ----------
-   Text-led index entries, after refs/sites/intercom.md: the brand mark is a
-   ~20px grey marker beside the company name, not a hero image. The sentence
-   leads. 4px radius, no shadows. The monogram fallback sits at the same size
-   in the same grey, so the 19% without a real mark read as system, not gap. */
+   fontinlogo's model, which is the one this archive wants: the card is a
+   display case. The mark gets the top of it at real size, and the text under
+   it stays short — a headline, the campaign's name, one clause of evidence.
+   See refs/sites/fontinlogo.md.
+
+   The evidence is a clause and never a bare figure: src/lib/evidence.ts
+   explains why ("$2 billion in losses" alone reads as a win). So the way to
+   cut words here is a shorter clause, not a naked number. */
 .cards {
   display: grid; gap: 20px; padding: 26px 0;
-  grid-template-columns: repeat(auto-fill, minmax(372px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
 }
-.cards-dense { grid-template-columns: repeat(auto-fill, minmax(344px, 1fr)); }
+.cards-dense { grid-template-columns: repeat(auto-fill, minmax(312px, 1fr)); }
 
 .scard {
   position: relative; background: var(--surface); border: 1px solid var(--line);
   border-radius: 4px; overflow: hidden; display: flex; flex-direction: column;
-  transition: border-color .16s, background .16s;
+  transition: border-color .16s;
 }
-.scard:hover { border-color: var(--line-strong); background: #fcfcfd; }
-.scard-link {
-  display: flex; flex-direction: column; gap: 7px; height: 100%;
-  padding: 26px 28px 18px; text-decoration: none; color: inherit;
-}
+.scard:hover { border-color: var(--line-strong); }
+.scard-link { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
 
-/* the mark: height-normalised like a logo band, never in brand colour */
-.mark { flex: 0 0 auto; height: 24px; display: grid; place-items: center; }
-.mark-logo {
-  height: 24px; width: auto; max-width: 92px; object-fit: contain; display: block;
-  filter: grayscale(1); opacity: .58; transition: opacity .16s;
+/* the display case */
+.scard-stage {
+  position: relative; aspect-ratio: 16 / 10; background: var(--surface-2);
+  border-bottom: 1px solid var(--line); display: grid; overflow: hidden;
 }
-.scard:hover .mark-logo { opacity: .86; }
-.mark-mono {
-  display: block; height: 24px; min-width: 24px; line-height: 22px; padding: 0 5px; text-align: center;
-  border: 1px solid var(--line-strong); border-radius: 4px;
-  font-size: .64rem; font-weight: 650; letter-spacing: .03em; color: #9d9da8;
+/* Each level stretches to its parent's area instead of sizing to content.
+   A percentage height against a content-sized (place-items:center) grid area
+   is indeterminate, which is what put 301px logos in a 173px case. The well
+   is a flex box with a definite height, so max-height:100% on the mark
+   actually resolves. */
+.scard-stage > .cover { min-height: 0; min-width: 0; }
+.cover { width: 100%; height: 100%; display: grid; }
+.cover > .cover-well { min-height: 0; min-width: 0; }
+.cover-well {
+  width: 100%; display: flex; align-items: center; justify-content: center;
+  padding: 26px 30px;
 }
+.cover-logo {
+  /* auto size under a max: fills the case for big assets, and never upscales
+     the 11 marks under 200px native into mush. */
+  width: auto; height: auto; max-width: 100%; max-height: 100%; display: block;
+}
+.cover-mono {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: clamp(3.4rem, 14vw, 5rem); font-weight: 400; line-height: 1;
+  letter-spacing: 0.01em; color: #c6c6d0;
+}
+.cover-hero .cover-well { padding: 18px; }
+.cover-thumb .cover-well { padding: 10px; }
 
-.scard-head {
-  display: flex; align-items: center; gap: 10px; min-width: 0; padding-right: 30px;
-}
+.scard-body { display: flex; flex-direction: column; gap: 5px; flex: 1; padding: 16px 20px 13px; }
+.scard-head { display: flex; align-items: baseline; gap: 8px; min-width: 0; padding-right: 26px; }
 .scard-co {
-  font-size: .73rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
-  color: var(--text-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .scard-yr {
-  flex: 0 0 auto; font-size: .73rem; letter-spacing: .07em; color: var(--muted);
+  flex: 0 0 auto; font-size: .7rem; letter-spacing: .08em; color: var(--line-strong);
   font-variant-numeric: tabular-nums;
 }
-.scard-yr::before { content: "\00b7"; margin-right: 8px; color: var(--line-strong); }
 
 .scard-hook {
   font-family: var(--font-display), Georgia, "Times New Roman", serif;
-  font-size: 1.62rem; font-weight: 400; line-height: 1.2; letter-spacing: -.005em;
-  margin: 8px 0 2px; color: var(--text);
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 1.5rem; font-weight: 400; line-height: 1.17; letter-spacing: -.005em;
+  margin: 4px 0 1px; color: var(--text);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
-.scard-told, .told-in-kicker {
-  font-size: 0.83rem; color: var(--muted); line-height: 1.45; margin: 0;
-  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+.scard-told {
+  display: flex; align-items: baseline; gap: 7px; min-width: 0; margin: 2px 0 0;
+  font-size: 0.8rem; line-height: 1.4;
 }
-.scard-told .told-name { color: var(--accent); font-weight: 560; }
+.scard-lbl {
+  flex: 0 0 auto; font-size: 0.6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+.scard-told .told-name {
+  color: var(--accent); font-weight: 560; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.told-in-kicker { font-size: 0.82rem; color: var(--muted); line-height: 1.45; margin: 0; }
 .scard-result {
-  font-size: 0.89rem; line-height: 1.58; color: var(--text-2); margin: 10px 0 0;
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 0.8rem; line-height: 1.5; color: var(--text-2); margin: 7px 0 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 
 .scard-meta {
   display: flex; align-items: center; gap: 8px; margin-top: auto;
-  padding-top: 16px; border-top: 1px solid var(--line);
+  padding-top: 13px; border-top: 1px solid var(--line);
   font-size: 0.645rem; letter-spacing: .04em; text-transform: uppercase;
   color: var(--muted); white-space: nowrap; overflow: hidden;
 }
@@ -331,32 +354,22 @@ nav.main a.on { color: var(--text); background: var(--bg); font-weight: 600; }
 .scard-conf { flex: 0 0 auto; }
 .scard-conf.is-verified { color: var(--ok); }
 .scard-go {
-  margin-left: auto; width: 32px; height: 32px; flex: 0 0 32px; border-radius: 4px;
+  margin-left: auto; width: 28px; height: 28px; flex: 0 0 28px; border-radius: 4px;
   border: 1px solid var(--line); display: grid; place-items: center;
-  font-size: 0.86rem; color: var(--muted); background: var(--surface);
+  font-size: 0.82rem; color: var(--muted); background: var(--surface);
   transition: background .16s, color .16s, border-color .16s;
 }
 .scard:hover .scard-go { background: var(--text); color: #fff; border-color: var(--text); }
 .scard-mech { font-size: 0.72rem; color: var(--muted); }
-.scard-save { position: absolute; top: 19px; right: 20px; z-index: 2; }
+.scard-save { position: absolute; top: 12px; right: 12px; z-index: 3; }
 .scard-feeling { font-size: 0.82rem; color: var(--muted); margin: 0; }
 
-/* the feature card keeps its specimen: one big entry, where a mark can carry
-   an image-sized frame */
+/* the feature card keeps its own, larger case */
 .feature-specimen {
-  position: relative; background: var(--surface); border-bottom: 1px solid var(--line);
+  position: relative; background: var(--surface-2); border-bottom: 1px solid var(--line);
   display: grid; place-items: center; overflow: hidden;
 }
 .scard-pills { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
-.cover { width: 100%; height: 100%; display: grid; place-items: center; }
-.cover-well { width: 100%; height: 100%; display: grid; place-items: center; padding: 20px 22px; }
-.cover-logo { max-width: 84%; max-height: 74%; object-fit: contain; display: block; }
-.cover-mono {
-  font-size: clamp(2.8rem, 12vw, 4rem); font-weight: 700; letter-spacing: -0.055em; color: #d2d2db;
-}
-.cover-hero .cover-well { padding: 18px; }
-.cover-hero .cover-logo { max-height: 100%; max-width: 100%; }
-.cover-thumb .cover-well { padding: 10px; }
 .pill-tag.is-category {
   background: var(--text); color: #fff; border-color: var(--text);
   max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -628,9 +641,8 @@ footer.site a:hover { color: var(--accent); }
   .hsearch { height: 38px; padding: 0 12px; }
   .hsearch input { font-size: 0.86rem; }
   .cards { grid-template-columns: 1fr; gap: 14px; }
-  .scard-link { padding: 20px 20px 15px; }
-  .scard-hook { font-size: 1.42rem; }
-  .scard-save { top: 14px; right: 14px; }
+  .scard-body { padding: 15px 18px 12px; }
+  .scard-hook { font-size: 1.4rem; }
   .story-head { gap: 14px; }
   .story-cover { flex-basis: 72px; width: 72px; height: 72px; }
   .pager { grid-template-columns: 1fr; }

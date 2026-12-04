@@ -4,6 +4,7 @@ import { filtersFromRecord, facets } from "@/lib/query";
 import { toCompactList } from "@/lib/compact";
 import { archiveStats } from "@/lib/evidence";
 import { countLine } from "@/lib/edition";
+import SpecimenMarquee from "@/components/SpecimenMarquee";
 import { SECTORS, ERAS } from "@/lib/taxonomy";
 import LibraryExplorer from "@/components/LibraryExplorer";
 import StoryCard from "@/components/StoryCard";
@@ -32,20 +33,25 @@ export default async function Home({ searchParams }: { searchParams: Promise<SP>
   return (
     <>
       <header className="hero">
-        <div className="wrap">
-          <p className="hero-kicker">
-            <span className="stamp">Est. 2026</span>
-            {countLine(st.stories, stories.map((s) => s.year))}
-          </p>
-          <h1 className="hero-title">The Collectors</h1>
-          <p className="hero-line">
-            The stories brands told.
-            <span className="hero-dim"> And the proof people believed them.</span>
-          </p>
-          <div className="hero-actions">
-            <Link href="/browse" className="btn">Browse the archive →</Link>
-            <Link href="/steal" className="btn ghost">See the mechanisms</Link>
+        <div className="hero-paper">
+          <div className="wrap hero-head">
+            <p className="hero-kicker">
+              <span className="stamp">Est. 2026</span>
+              {countLine(st.stories, stories.map((s) => s.year))}
+            </p>
+            <h1 className="hero-title">The Collectors</h1>
+            <p className="hero-line">
+              The stories brands told.
+              <span className="hero-dim"> And the proof people believed them.</span>
+            </p>
+            <div className="hero-actions">
+              <Link href="/browse" className="btn">Browse the archive →</Link>
+              <Link href="/steal" className="btn ghost">See the mechanisms</Link>
+            </div>
           </div>
+          <SpecimenMarquee stories={stories} />
+        </div>
+        <div className="wrap">
           <div className="stat-strip">
             <Stat value={st.stories.toLocaleString("en-GB")} label="stories" />
             <Stat value={st.companies.toLocaleString("en-GB")} label="brands & movements" />

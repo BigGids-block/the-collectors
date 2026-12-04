@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import AppChrome from "@/components/AppChrome";
 import SiteFooter from "@/components/SiteFooter";
@@ -11,6 +11,21 @@ const sans = Inter({
   variable: "--font-sans",
   display: "swap",
   fallback: ["system-ui", "Segoe UI", "sans-serif"],
+});
+
+/**
+ * The display voice. Both premium references we measured (Odd Ritual,
+ * Handsome Frank) pair a quiet grotesque for structure with an editorial serif
+ * used sparingly for display — Odd Ritual renders its serif on seven elements
+ * out of 1800. This is the guest, not the host.
+ */
+const display = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+  fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
 const title = "The Collectors: stories that worked for brands";
@@ -32,7 +47,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={sans.variable} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${display.variable}`} suppressHydrationWarning>
       <body>
         <ProgressBar />
         <AppChrome>

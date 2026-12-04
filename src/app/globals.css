@@ -10,6 +10,8 @@
   --muted: #6f6f7b;
   --line: #e7e7ec;
   --line-strong: #d7d7df;
+  --paper: #f2ebe6;
+  --paper-line: #ddd2c7;
   --accent: #e8521f;
   --accent-soft: #fff0ea;
   --ok: #0c7f57;
@@ -187,8 +189,9 @@ nav.main a.on { color: var(--text); background: var(--bg); font-weight: 600; }
 }
 /* The archive's own name leads its front page. */
 .hero-title {
-  font-size: clamp(2.4rem, 7vw, 4.2rem); font-weight: 700;
-  letter-spacing: -0.05em; line-height: 1; margin: 0 0 14px;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-weight: 400; font-size: clamp(3rem, 9vw, 6.4rem); line-height: 0.92;
+  letter-spacing: -0.028em; margin: 2px 0 14px;
 }
 .hero-line {
   font-size: clamp(1.15rem, 2.8vw, 1.6rem); font-weight: 600;
@@ -590,4 +593,73 @@ footer.site a:hover { color: var(--accent); }
   .story-head { gap: 14px; }
   .story-cover { flex-basis: 72px; width: 72px; height: 72px; }
   .pager { grid-template-columns: 1fr; }
+}
+
+
+/* ---------------------------------------------------------------------------
+   Hero: a curator's wall.
+
+   The two premium references we measured (refs/sites/odd-ritual.md,
+   refs/sites/handsome-frank.md) agree on the method: keep the age in the
+   content, keep the chrome contemporary. So the warmth here is one cream
+   panel and an editorial serif, not a parchment texture — and the specimens
+   doing the drifting are the tellings themselves.
+--------------------------------------------------------------------------- */
+
+.hero-paper {
+  background: var(--paper);
+  border-bottom: 1px solid var(--paper-line);
+  padding: 54px 0 0; margin-bottom: 26px; overflow: hidden;
+}
+.hero-head { padding-bottom: 34px; }
+
+/* Specimen wall ----------------------------------------------------------- */
+
+.marquee { display: flex; flex-direction: column; gap: 14px; padding-bottom: 30px; }
+.marquee-row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.marquee-track {
+  display: flex; gap: 14px; width: max-content;
+  animation: drift 92s linear infinite;
+}
+.marquee-row.is-reverse .marquee-track { animation-direction: reverse; animation-duration: 116s; }
+/* The track holds two identical copies, so -50% lands exactly on the seam. */
+@keyframes drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+.hero-paper:hover .marquee-track { animation-play-state: paused; }
+
+.spec { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.spec-frame {
+  width: 132px; height: 84px; display: grid; place-items: center; overflow: hidden;
+  background: #fff; border: 1px solid var(--text); border-radius: 2px; padding: 14px 16px;
+}
+/* A percentage max-height against a grid area is indeterminate, and eight of
+   the marks rendered at full intrinsic size. object-fit sizes them instead. */
+.spec-logo {
+  width: 100%; height: 100%; object-fit: contain; display: block; min-height: 0;
+  filter: grayscale(1); opacity: 0.78;
+}
+.spec-year { font-size: 0.68rem; letter-spacing: 0.08em; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* The arrival ------------------------------------------------------------- */
+
+.hero-kicker, .hero-title, .hero-line, .hero-actions, .marquee {
+  animation: rise 0.72s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.hero-title { animation-delay: 0.06s; }
+.hero-line { animation-delay: 0.13s; }
+.hero-actions { animation-delay: 0.2s; }
+.marquee { animation-delay: 0.28s; animation-duration: 0.9s; }
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .marquee-row { overflow-x: auto; }
+  .hero-kicker, .hero-title, .hero-line, .hero-actions, .marquee { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .hero-paper { padding-top: 34px; }
+  .spec-frame { width: 104px; height: 68px; padding: 11px 12px; }
+  .marquee-track { animation-duration: 64s; }
+  .marquee-row.is-reverse .marquee-track { animation-duration: 80s; }
 }

@@ -73,13 +73,12 @@ Filed instead for the leads below.
 
 ### Leads worth working, in order
 
-1. **Upgrade `just-do-it` (Nike, 1988).** Currently `status=published` but with
-   no `toldIn`, no `feeling`, no `result` and 1 source, so `SHOW_LEGACY=0`
-   hides it. The most famous brand story in the world is in the archive and
-   invisible. It is also a model entry in `research-inbox/FORMAT.md`.
-2. **Upgrade `dove-real-beauty-sketches` (2013).** Same state: no toldIn, no
-   feeling, no result, 1 source. The article's three-part read of the film
-   (she sees herself worse than strangers do) is a good framing to verify.
+1. ~~Upgrade `just-do-it` (Nike, 1988).~~ **DONE 2026-12-04** -> `nike-1988`,
+   3 sources, confidence high. The seed row could not be edited (the importer
+   never overwrites seeds), so a fresh entry was filed through the inbox and
+   the hidden seed was left in place.
+2. ~~Upgrade `dove-real-beauty-sketches` (2013).~~ **DONE 2026-12-04** ->
+   `dove-2013`, 2 sources, confidence high. Same route, same reason.
 3. **Ben & Jerry's — research needed.** No named telling here, so it fails the
    Pointing test as given. Needs a specific campaign or text before it can be
    filed at all.

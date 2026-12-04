@@ -42,11 +42,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<SP>
             The stories brands told.
             <span className="hero-dim"> And the proof people believed them.</span>
           </p>
-          <p className="hero-dek">
-            Every entry names the campaign, ad, speech or text where the story was told, the year it
-            was told, the feeling it created, and sourced evidence that people bought in. Not company
-            history — the belief that made people buy, join or give something value.
-          </p>
           <div className="hero-actions">
             <Link href="/browse" className="btn">Browse the archive →</Link>
             <Link href="/steal" className="btn ghost">See the mechanisms</Link>
@@ -66,6 +61,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<SP>
           <div className="wrap">
             <div className="sechead">
               <h2>Story of the day</h2>
+              <p className="sec-lede">
+                Every entry names the campaign, ad, speech or text where the story was told, the
+                year it was told, the feeling it created, and sourced evidence that people bought
+                in. Not company history — the belief that made people buy, join or give something
+                value.
+              </p>
               <p className="sec-blurb">Changes at midnight, Lagos time.</p>
             </div>
             <StoryCard s={featuredCompact} mechs={mechs} variant="feature" />

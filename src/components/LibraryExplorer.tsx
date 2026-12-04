@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { CompactStory } from "@/lib/compact";
@@ -8,6 +9,7 @@ import { SECTORS, ERAS, sectorName, eraName } from "@/lib/taxonomy";
 import { filterCompact } from "@/lib/filter-compact";
 import { filtersToQuery, hasActiveFilters, type Filters } from "@/lib/query";
 import StoryCard from "./StoryCard";
+import { useClaimNavSlot } from "./NavFilterSlot";
 
 const PAGE = 24;
 
@@ -101,6 +103,10 @@ export default function LibraryExplorer({
   types?: string[];
 }) {
   const router = useRouter();
+  /* The home page opens on the hero, whose masthead is part of that design
+     (refs/sites/timed-cards-opening.md): logo, links, search, one button. The
+     filters belong to the library proper, not to the front door. */
+  const slot = useClaimNavSlot(basePath !== "/");
   const [f, setF] = useState<Filters>(initial);
   const [shown, setShown] = useState(PAGE);
   const skip = useRef(true);
@@ -139,18 +145,18 @@ export default function LibraryExplorer({
 
   return (
     <div className="library">
-      <div className="lib-bar">
-        <div className="wrap lib-bar-inner">
+      {slot && createPortal(
+        <div className="nav-filters">
           <div className="lib-search">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.6" />
-              <path d="M16 16l5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.8" />
+              <path d="M16 16l5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
             <label className="sr-only" htmlFor="lib-q">Search stories</label>
             <input
               id="lib-q"
               type="search"
-              placeholder="Search companies, titles, sectors…"
+              placeholder="Search stories and brands"
               value={f.q ?? ""}
               onChange={(e) => setF((prev) => ({ ...prev, q: e.target.value }))}
               autoComplete="off"
@@ -158,45 +164,40 @@ export default function LibraryExplorer({
               spellCheck={false}
             />
           </div>
+          <FilterMenu label="Sector" value={f.sector ? sectorName(f.sector) : undefined}>
+            <Chip on={!f.sector} onClick={() => setF((p) => ({ ...p, sector: undefined }))}>All</Chip>
+            {SECTORS.map((x) => (
+              <Chip key={x.id} on={f.sector === x.id} onClick={() => toggle("sector", x.id)}>{x.name}</Chip>
+            ))}
+          </FilterMenu>
+          <FilterMenu label="Era" value={f.era ? eraName(f.era) : undefined}>
+            <Chip on={!f.era} onClick={() => setF((p) => ({ ...p, era: undefined }))}>All</Chip>
+            {ERAS.map((e) => (
+              <Chip key={e.id} on={f.era === e.id} onClick={() => toggle("era", e.id)}>{e.name}</Chip>
+            ))}
+          </FilterMenu>
+          <FilterMenu label="Story type" value={f.storyType}>
+            <Chip on={!f.storyType} onClick={() => setF((p) => ({ ...p, storyType: undefined }))}>All</Chip>
+            {storyTypes.map((v) => (
+              <Chip key={v} on={f.storyType === v} onClick={() => toggle("storyType", v)}>{v}</Chip>
+            ))}
+          </FilterMenu>
+          {active && <button type="button" className="lib-clear" onClick={clear}>Clear</button>}
+        </div>,
+        slot,
+      )}
 
-          <div className="lib-menus">
-            <FilterMenu label="Sector" value={f.sector ? sectorName(f.sector) : undefined}>
-              <Chip on={!f.sector} onClick={() => setF((p) => ({ ...p, sector: undefined }))}>All</Chip>
-              {SECTORS.map((s) => (
-                <Chip key={s.id} on={f.sector === s.id} onClick={() => toggle("sector", s.id)}>{s.name}</Chip>
-              ))}
-            </FilterMenu>
-            <FilterMenu label="Era" value={f.era ? eraName(f.era) : undefined}>
-              <Chip on={!f.era} onClick={() => setF((p) => ({ ...p, era: undefined }))}>All</Chip>
-              {ERAS.map((e) => (
-                <Chip key={e.id} on={f.era === e.id} onClick={() => toggle("era", e.id)}>{e.name}</Chip>
-              ))}
-            </FilterMenu>
-            <FilterMenu label="Story type" value={f.storyType}>
-              <Chip on={!f.storyType} onClick={() => setF((p) => ({ ...p, storyType: undefined }))}>All</Chip>
-              {storyTypes.map((v) => (
-                <Chip key={v} on={f.storyType === v} onClick={() => toggle("storyType", v)}>{v}</Chip>
-              ))}
-            </FilterMenu>
-          </div>
-
-          <p className="lib-count" aria-live="polite">
-            {n} {n === 1 ? "story" : "stories"}{active ? " match" : ""}
-          </p>
-          {active && (
-            <button type="button" className="lib-clear" onClick={clear}>Clear</button>
-          )}
-        </div>
-
+      <div className="wrap lib-status">
+        <p className="lib-count" aria-live="polite">
+          {n} {n === 1 ? "story" : "stories"}{active ? " match" : ""}
+        </p>
         {pills.length > 0 && (
-          <div className="wrap">
-            <div className="active-pills">
-              {pills.map((p) => (
-                <button key={p.key} type="button" className="pill" onClick={() => clearKey(p.key)}>
-                  {p.label} ×
-                </button>
-              ))}
-            </div>
+          <div className="active-pills">
+            {pills.map((p) => (
+              <button key={p.key} type="button" className="pill" onClick={() => clearKey(p.key)}>
+                {p.label} ×
+              </button>
+            ))}
           </div>
         )}
       </div>

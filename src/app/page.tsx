@@ -4,7 +4,7 @@ import { filtersFromRecord, facets } from "@/lib/query";
 import { toCompactList } from "@/lib/compact";
 import { archiveStats } from "@/lib/evidence";
 import { countLine } from "@/lib/edition";
-import SpecimenMarquee from "@/components/SpecimenMarquee";
+import HeroCarousel from "@/components/HeroCarousel";
 import { SECTORS, ERAS } from "@/lib/taxonomy";
 import LibraryExplorer from "@/components/LibraryExplorer";
 import StoryCard from "@/components/StoryCard";
@@ -33,24 +33,40 @@ export default async function Home({ searchParams }: { searchParams: Promise<SP>
   return (
     <>
       <header className="hero">
-        <div className="hero-paper">
-          <div className="wrap hero-head">
-            <p className="hero-kicker">
-              <span className="stamp">Est. 2026</span>
-              {countLine(st.stories, stories.map((s) => s.year))}
+        <div className="hero-grain" aria-hidden="true" />
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            <p className="hero-eyebrow">
+              <span className="hero-rule" aria-hidden="true" />
+              Est. 2026 · {countLine(st.stories, stories.map((s) => s.year))}
             </p>
-            <h1 className="hero-title">The Collectors</h1>
+            <h1 className="hero-title">
+              <span>The</span>
+              <span>Collectors</span>
+            </h1>
             <p className="hero-line">
-              The stories brands told.
-              <span className="hero-dim"> And the proof people believed them.</span>
+              The stories brands told. And the proof people believed them.
             </p>
             <div className="hero-actions">
-              <Link href="/browse" className="btn">Browse the archive →</Link>
-              <Link href="/steal" className="btn ghost">See the mechanisms</Link>
+              <Link href="/browse" className="hero-cta">
+                Browse the archive
+                <span className="hero-cta-dot" aria-hidden="true">&#8594;</span>
+              </Link>
+              <Link href="/steal" className="hero-alt">See the mechanisms</Link>
             </div>
           </div>
-          <SpecimenMarquee stories={stories} />
+
+          <HeroCarousel
+            slides={stories.slice(0, 14).map((s) => ({
+              id: s.id, company: s.company, year: s.year, yearLabel: s.yearLabel,
+              hook: s.hook,
+            }))}
+          />
         </div>
+
+      </header>
+
+      <section className="hero-ledger">
         <div className="wrap">
           <div className="stat-strip">
             <Stat value={st.stories.toLocaleString("en-GB")} label="stories" />
@@ -60,7 +76,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<SP>
             <Stat value={`${st.earliest}–${st.latest}`} label="years covered" />
           </div>
         </div>
-      </header>
+      </section>
 
       {featuredCompact && (
         <section className="section featured-section">

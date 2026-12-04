@@ -77,6 +77,29 @@ header.site {
   border-bottom: 1px solid var(--line);
 }
 header.site .bar { display: flex; align-items: center; gap: 12px; height: var(--header-h); }
+/* On the dark hero the masthead has no bar of its own: it sits on the field.
+   Only where the bar is a single row: below 900px it wraps to ~128px and the
+   hero cannot be pulled up far enough behind it, so white-on-white text is
+   all you would get. There the masthead keeps its solid form. */
+@media (min-width: 901px) {
+header.site.is-over {
+  background: transparent; backdrop-filter: none; border-bottom-color: transparent;
+}
+header.site.is-over .wordmark,
+header.site.is-over .wm-name { color: #fff; }
+header.site.is-over .wm-the { color: rgba(255, 255, 255, 0.52); }
+header.site.is-over .main a { color: rgba(255, 255, 255, 0.68); }
+header.site.is-over .main a:hover, header.site.is-over .main a.on { color: #fff; }
+header.site.is-over .hsearch {
+  background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.18); color: rgba(255, 255, 255, 0.72);
+}
+header.site.is-over .hsearch input { color: #fff; }
+header.site.is-over .hsearch input::placeholder { color: rgba(255, 255, 255, 0.5); }
+header.site.is-over .btn { background: #fff; color: #0a0a0c; border-color: #fff; }
+}
+header.site, header.site .wordmark, header.site .main a, header.site .hsearch {
+  transition: background .25s, color .25s, border-color .25s;
+}
 .wordmark {
   color: var(--text); text-decoration: none;
   display: inline-flex; align-items: baseline; gap: 5px;
@@ -181,24 +204,136 @@ nav.main a.on { color: var(--text); background: var(--bg); font-weight: 600; }
   background: var(--accent-soft); border-radius: 4px; padding: 0 3px; white-space: nowrap;
 }
 
-/* ---------- hero ---------- */
-.hero { background: var(--surface); border-bottom: 1px solid var(--line); padding: 48px 0 40px; }
-.hero-kicker {
-  color: var(--muted); font-size: 0.82rem; display: flex; gap: 10px;
-  align-items: center; flex-wrap: wrap; margin: 0 0 16px;
+/* ---------- hero ----------
+   After refs/sites/timed-cards-opening.md. The reference is a full-bleed
+   photograph with the nav sitting on it, a wall of type, and a carousel of
+   cards running off the right edge. We have no photography — 474 brand marks
+   and nothing else — so the dark field carries the contrast the photo carried,
+   and the marks are the bright objects on it. */
+.hero {
+  position: relative; isolation: isolate;
+  background: #0a0a0c; color: #fff; overflow: hidden;
+  /* up under the sticky masthead, so the bar really is on the dark field */
+  margin-top: calc(-1 * var(--header-h) - 2px);
+  padding: calc(var(--header-h) + 40px) 0 30px;
+  min-height: min(100vh, 780px);
+  display: flex; flex-direction: column; justify-content: center;
 }
-/* The archive's own name leads its front page. */
+/* depth without a photograph: a warm off-centre glow, a vignette, fine grain */
+.hero::before {
+  content: ""; position: absolute; inset: -20% -10% auto -10%; height: 90%;
+  background:
+    radial-gradient(60% 70% at 72% 28%, rgba(232, 82, 31, 0.16), transparent 70%),
+    radial-gradient(50% 60% at 18% 8%, rgba(242, 235, 230, 0.10), transparent 70%);
+  z-index: -2; pointer-events: none;
+}
+.hero-grain {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+  mix-blend-mode: screen;
+}
+
+.hero-grid {
+  display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center; gap: 40px;
+}
+.hero-copy { min-width: 0; }
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 20px;
+  font-size: 0.68rem; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.52);
+}
+.hero-rule { display: block; width: 34px; height: 1px; background: rgba(255, 255, 255, 0.34); flex: 0 0 34px; }
+
+/* the wall of type */
 .hero-title {
   font-family: var(--font-display), Georgia, "Times New Roman", serif;
-  font-weight: 400; font-size: clamp(3rem, 9vw, 6.4rem); line-height: 0.92;
-  letter-spacing: -0.028em; margin: 2px 0 14px;
+  font-weight: 400; font-size: clamp(3.2rem, 8.2vw, 7.4rem); line-height: 0.86;
+  letter-spacing: -0.016em; text-transform: uppercase; margin: 0 0 22px;
+  display: flex; flex-direction: column;
 }
+.hero-title > span:last-child { color: rgba(255, 255, 255, 0.58); }
+
 .hero-line {
-  font-size: clamp(1.15rem, 2.8vw, 1.6rem); font-weight: 600;
-  letter-spacing: -0.03em; line-height: 1.25; margin: 0 0 16px; max-width: 22ch;
+  font-size: clamp(0.94rem, 1.5vw, 1.04rem); font-weight: 400; line-height: 1.62;
+  letter-spacing: 0; margin: 0 0 30px; max-width: 36ch;
+  color: rgba(255, 255, 255, 0.62);
 }
-.hero-dim { color: #a6a6b2; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 14px; padding: 7px 7px 7px 22px;
+  border-radius: 999px; background: #fff; color: #0a0a0c; text-decoration: none;
+  font-size: 0.88rem; font-weight: 550; transition: background .16s, color .16s;
+}
+.hero-cta-dot {
+  width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center;
+  background: var(--accent); color: #fff; font-size: 0.9rem; transition: transform .2s;
+}
+.hero-cta:hover .hero-cta-dot { transform: translateX(3px); }
+.hero-alt {
+  color: rgba(255, 255, 255, 0.66); text-decoration: none; font-size: 0.86rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.26); padding-bottom: 2px;
+}
+.hero-alt:hover { color: #fff; border-bottom-color: #fff; }
+
+/* the carousel, running off the right edge of the viewport */
+.hcar { min-width: 0; margin-right: calc(50% - 50vw); }
+.hcar-track {
+  /* flex-start, not the default stretch: stretching every card to the tallest
+     one feeds the card's height into aspect-ratio, which hands back a wider
+     box, which min-width:auto then lets override the 178px basis. One tall
+     mark was dragging the whole track to 409px-wide cards. */
+  display: flex; align-items: flex-start; gap: 16px; overflow-x: auto; padding: 4px 0 2px;
+  scroll-snap-type: x proximity; scrollbar-width: none; -ms-overflow-style: none;
+}
+.hcar-track::-webkit-scrollbar { display: none; }
+.hcard {
+  flex: 0 0 178px; min-width: 0; scroll-snap-align: start;
+  text-decoration: none; color: inherit;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.hcard-face {
+  /* grid, not block: aspect-ratio only sets a preferred size, so a tall mark
+     grows a block box and then max-height:100% inside has nothing definite to
+     resolve against. One logo was rendering its face at 546px instead of 237
+     and stretching every other card in the track. The stage on the browse card
+     uses the same stretch for the same reason. */
+  display: grid; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden;
+  background: var(--paper); transition: transform .28s cubic-bezier(.22,.61,.36,1);
+}
+.hcard-face > .cover { min-height: 0; min-width: 0; }
+.hcard:hover .hcard-face { transform: translateY(-6px); }
+.hcard-face .cover-well { padding: 22px 24px; }
+.hcard-cap { display: flex; flex-direction: column; gap: 2px; padding: 0 2px; }
+.hcard-co {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase;
+  color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.hcard-yr {
+  font-size: 0.66rem; letter-spacing: .09em; color: rgba(255, 255, 255, 0.42);
+  font-variant-numeric: tabular-nums;
+}
+
+.hcar-controls { display: flex; align-items: center; gap: 10px; margin-top: 24px; }
+.hcar-arrow {
+  width: 42px; height: 42px; border-radius: 999px; display: grid; place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.26); background: transparent; color: #fff;
+  cursor: pointer; transition: background .16s, border-color .16s, opacity .16s;
+}
+.hcar-arrow:hover:not(:disabled) { background: #fff; color: #0a0a0c; border-color: #fff; }
+.hcar-arrow:disabled { opacity: .28; cursor: default; }
+.hcar-count {
+  margin: 0 0 0 10px; display: flex; align-items: baseline; gap: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.hcar-now {
+  font-family: var(--font-display), Georgia, serif; font-size: 2.1rem; line-height: 1; color: #fff;
+}
+.hcar-of { font-size: 0.72rem; letter-spacing: .1em; color: rgba(255, 255, 255, 0.4); }
+
+/* the ledger: the archive's own numbers, under the hero on the light page */
+.hero-ledger { background: var(--bg); padding: 26px 0 0; }
 
 .stat-strip {
   display: grid; grid-template-columns: repeat(2, 1fr);
@@ -220,52 +355,47 @@ nav.main a.on { color: var(--text); background: var(--bg); font-weight: 600; }
 }
 .stat-label { font-size: 0.78rem; color: var(--muted); letter-spacing: -0.005em; }
 
-/* ---------- library bar ----------
-   The filters used to be three wrapped chip rows taking ~250px of the page
-   above the grid. They now dock under the site header as one sticky rail:
-   search, three menus, the count. Each menu opens on hover for pointers and
-   on click or Enter for everything else. */
+/* ---------- library controls, in the masthead ----------
+   The filters live in the nav bar itself. The explorer owns the state and
+   portals its controls into a slot there, so the live search and the three
+   menus sit where the standing search used to. */
 .library { background: var(--bg); }
-.lib-bar {
-  position: sticky; top: var(--header-h); z-index: 25;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: saturate(1.6) blur(12px);
-  border-bottom: 1px solid var(--line);
-}
-.lib-bar-inner {
-  display: flex; align-items: center; gap: 10px; height: 54px;
-}
+.nav-slot:empty { display: none; }
+.nav-slot { display: contents; }
+.nav-filters { display: flex; align-items: center; gap: 7px; margin-left: auto; min-width: 0; }
 .lib-search {
-  display: flex; align-items: center; gap: 9px; flex: 1 1 260px; min-width: 0; max-width: 420px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
-  padding: 0 12px; height: 36px; color: var(--muted);
+  display: flex; align-items: center; gap: 9px; flex: 0 1 230px; min-width: 120px;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px;
+  padding: 0 14px; height: 36px; color: var(--muted);
 }
-.lib-search:focus-within { border-color: var(--line-strong); }
+.lib-search:focus-within { border-color: var(--line-strong); background: var(--surface); }
 .lib-search svg { flex: 0 0 auto; }
 .lib-search input {
   border: 0; outline: none; background: transparent; width: 100%; height: 100%;
-  font: inherit; font-size: 0.88rem; color: var(--text); min-width: 0;
+  font: inherit; font-size: 0.86rem; color: var(--text); min-width: 0;
 }
 .lib-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
-
-.lib-menus { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.lib-count {
-  margin: 0 0 0 auto; flex: 0 0 auto;
-  font-size: 0.68rem; letter-spacing: .05em; text-transform: uppercase;
-  color: var(--muted); font-variant-numeric: tabular-nums;
-}
 .lib-clear {
   flex: 0 0 auto; border: 0; background: transparent; color: var(--accent);
   font: inherit; font-size: 0.68rem; letter-spacing: .05em; text-transform: uppercase;
-  font-weight: 600; cursor: pointer; padding: 6px 2px;
+  font-weight: 600; cursor: pointer; padding: 6px 2px; white-space: nowrap;
 }
+
+.lib-status {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 16px;
+}
+.lib-count {
+  margin: 0; font-size: 0.68rem; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.active-pills { display: flex; gap: 6px; flex-wrap: wrap; }
 
 /* a filter menu */
 .fmenu { position: relative; }
 .fmenu-btn {
   display: inline-flex; align-items: baseline; gap: 6px; height: 36px;
-  border: 1px solid var(--line); background: var(--surface); border-radius: 4px;
-  padding: 0 11px; font: inherit; cursor: pointer; color: var(--text-2);
+  border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
+  padding: 0 13px; font: inherit; cursor: pointer; color: var(--text-2);
   white-space: nowrap; transition: border-color .14s;
 }
 .fmenu-btn:hover, .fmenu-btn[aria-expanded="true"] { border-color: var(--line-strong); }
@@ -283,13 +413,13 @@ nav.main a.on { color: var(--text); background: var(--bg); font-weight: 600; }
 .fmenu-btn[aria-expanded="true"] .fmenu-caret { transform: rotate(180deg); }
 
 .fmenu-pop {
-  position: absolute; top: calc(100% + 7px); left: 0; z-index: 40;
+  position: absolute; top: calc(100% + 11px); left: 0; z-index: 40;
   background: var(--surface); border: 1px solid var(--line-strong); border-radius: 4px;
   box-shadow: var(--shadow); padding: 12px; min-width: 240px;
 }
 .fmenu-pop[hidden] { display: none; }
 /* bridges the gap to the button so the pointer can cross without closing */
-.fmenu-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
+.fmenu-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
 .fmenu-grid { display: flex; flex-wrap: wrap; gap: 6px; max-width: 460px; }
 .fmenu-grid .chip { font-size: 0.8rem; padding: 6px 11px; min-height: 30px; border-radius: 4px; }
 
@@ -683,14 +813,14 @@ footer.site a:hover { color: var(--accent); }
   .hsearch { height: 38px; padding: 0 12px; }
   .hsearch input { font-size: 0.86rem; }
   .cards { grid-template-columns: 1fr; gap: 14px; }
-  /* the bar wraps rather than scrolling: a scroll container would clip the
-     open menu panel */
-  .lib-bar-inner { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 10px; gap: 8px; }
-  .lib-search { flex: 1 1 100%; max-width: none; }
-  .lib-menus { flex: 1 1 auto; }
-  .lib-count { margin-left: auto; }
+  /* the masthead cannot hold the controls at this width, so they wrap onto a
+     row of their own under it; wrapping rather than scrolling, because a
+     scroll container would clip an open menu panel */
+  header.site .bar { flex-wrap: wrap; height: auto; padding: 10px 0; row-gap: 9px; }
+  .nav-filters { flex: 1 1 100%; margin-left: 0; flex-wrap: wrap; }
+  .lib-search { flex: 1 1 100%; }
   .fmenu-pop { max-width: calc(100vw - 28px); min-width: 0; }
-  .fmenu:last-child .fmenu-pop { left: auto; right: 0; }
+  .fmenu:last-of-type .fmenu-pop { left: auto; right: 0; }
   .scard-body { padding: 15px 18px 12px; }
   .scard-hook { font-size: 1.4rem; }
   .story-head { gap: 14px; }
@@ -699,70 +829,30 @@ footer.site a:hover { color: var(--accent); }
 }
 
 
-/* ---------------------------------------------------------------------------
-   Hero: a curator's wall.
-
-   The two premium references we measured (refs/sites/odd-ritual.md,
-   refs/sites/handsome-frank.md) agree on the method: keep the age in the
-   content, keep the chrome contemporary. So the warmth here is one cream
-   panel and an editorial serif, not a parchment texture — and the specimens
-   doing the drifting are the tellings themselves.
---------------------------------------------------------------------------- */
-
-.hero-paper {
-  background: var(--paper);
-  border-bottom: 1px solid var(--paper-line);
-  padding: 54px 0 0; margin-bottom: 26px; overflow: hidden;
-}
-.hero-head { padding-bottom: 34px; }
-
-/* Specimen wall ----------------------------------------------------------- */
-
-.marquee { display: flex; flex-direction: column; gap: 14px; padding-bottom: 30px; }
-.marquee-row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
-.marquee-track {
-  display: flex; gap: 14px; width: max-content;
-  animation: drift 92s linear infinite;
-}
-.marquee-row.is-reverse .marquee-track { animation-direction: reverse; animation-duration: 116s; }
-/* The track holds two identical copies, so -50% lands exactly on the seam. */
-@keyframes drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
-.hero-paper:hover .marquee-track { animation-play-state: paused; }
-
-.spec { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.spec-frame {
-  width: 132px; height: 84px; display: grid; place-items: center; overflow: hidden;
-  background: #fff; border: 1px solid var(--text); border-radius: 2px; padding: 14px 16px;
-}
-/* A percentage max-height against a grid area is indeterminate, and eight of
-   the marks rendered at full intrinsic size. object-fit sizes them instead. */
-.spec-logo {
-  width: 100%; height: 100%; object-fit: contain; display: block; min-height: 0;
-  filter: grayscale(1); opacity: 0.78;
-}
-.spec-year { font-size: 0.68rem; letter-spacing: 0.08em; color: var(--muted); font-variant-numeric: tabular-nums; }
-
 /* The arrival ------------------------------------------------------------- */
 
-.hero-kicker, .hero-title, .hero-line, .hero-actions, .marquee {
+.hero-eyebrow, .hero-title, .hero-line, .hero-actions, .hcar {
   animation: rise 0.72s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 .hero-title { animation-delay: 0.06s; }
 .hero-line { animation-delay: 0.13s; }
 .hero-actions { animation-delay: 0.2s; }
-.marquee { animation-delay: 0.28s; animation-duration: 0.9s; }
+.hcar { animation-delay: 0.28s; animation-duration: 0.9s; }
 @keyframes rise { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-  .marquee-row { overflow-x: auto; }
-  .hero-kicker, .hero-title, .hero-line, .hero-actions, .marquee { animation: none; }
+  .hero-eyebrow, .hero-title, .hero-line, .hero-actions, .hcar { animation: none; }
+  .hcard-face { transition: none; }
 }
 
+@media (max-width: 900px) {
+  /* the masthead keeps its own bar here, so the hero starts below it */
+  .hero { margin-top: 0; padding-top: 34px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+  .hcar { margin-right: calc(50% - 50vw); }
+}
 @media (max-width: 640px) {
-  .hero-paper { padding-top: 34px; }
-  .spec-frame { width: 104px; height: 68px; padding: 11px 12px; }
-  .marquee-track { animation-duration: 64s; }
-  .marquee-row.is-reverse .marquee-track { animation-duration: 80s; }
+  .hcard { flex: 0 0 148px; }
+  .hcar-arrow { width: 38px; height: 38px; }
+  .hcar-now { font-size: 1.7rem; }
 }

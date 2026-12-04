@@ -3,6 +3,7 @@ import type { Story, Mechanism } from "@/lib/types";
 import type { CompactStory } from "@/lib/compact";
 import { resultLead, sourceCount } from "@/lib/evidence";
 import Cover from "./Cover";
+import Mark from "./Mark";
 import Figures from "./Figures";
 import { yearDisplay, sectorName } from "@/lib/taxonomy";
 import BookmarkButton from "./BookmarkButton";
@@ -37,16 +38,23 @@ function Pills({ s, category }: { s: CardStory; category?: string }) {
   );
 }
 
-function Meta({ s, go = false }: { s: CardStory; go?: boolean }) {
+function Meta({ s, go = false, category }: { s: CardStory; go?: boolean; category?: string }) {
   const n = sourcesOf(s);
+  const conf = confidenceOf(s);
   return (
     <div className="scard-meta">
+      {category ? <span className="scard-cat">{category}</span> : null}
       <span className="scard-sector">{sectorName(s.sector)}</span>
       {n > 0 && (
         <span className="scard-sources">
           {n} {n === 1 ? "source" : "sources"}
         </span>
       )}
+      {conf === "high" ? (
+        <span className="scard-conf is-verified">Verified</span>
+      ) : conf === "medium" ? (
+        <span className="scard-conf">Reported</span>
+      ) : null}
       {go && <span className="scard-go" aria-hidden="true">&#8599;</span>}
     </div>
   );
@@ -114,23 +122,21 @@ export default function StoryCard({
   return (
     <article className={`scard scard-${variant}`}>
       <Link href={`/story/${s.id}`} className="scard-link">
-        <div className="scard-specimen">
-          <Cover s={s} size="card" />
-          <Pills s={s} category={mech?.name} />
+        <div className="scard-head">
+          <Mark s={s} />
+          <span className="scard-co">{s.company}</span>
+          <span className="scard-yr">{yearDisplay(s)}</span>
         </div>
-        <div className="scard-body">
-          <div className="scard-co">{s.company}</div>
-          <h3 className="scard-hook">{s.hook}</h3>
-          {toldIn ? (
-            <p className="scard-told"><ToldIn text={toldIn} /></p>
-          ) : null}
-          {evidence ? (
-            <p className="scard-result">
-              <Figures text={evidence} />
-            </p>
-          ) : null}
-          <Meta s={s} go />
-        </div>
+        <h3 className="scard-hook">{s.hook}</h3>
+        {toldIn ? (
+          <p className="scard-told"><ToldIn text={toldIn} /></p>
+        ) : null}
+        {evidence ? (
+          <p className="scard-result">
+            <Figures text={evidence} />
+          </p>
+        ) : null}
+        <Meta s={s} go category={mech?.name} />
       </Link>
       <div className="scard-save"><BookmarkButton id={s.id} compact /></div>
     </article>

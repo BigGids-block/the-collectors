@@ -253,26 +253,100 @@ nav.main a.on { color: var(--text); background: var(--bg); font-weight: 600; }
 .lib-results { margin: 0; font-size: 0.86rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .active-pills { display: flex; gap: 6px; flex-wrap: wrap; }
 
-/* ---------- cards ---------- */
+/* ---------- cards ----------
+   Text-led index entries, after refs/sites/intercom.md: the brand mark is a
+   ~20px grey marker beside the company name, not a hero image. The sentence
+   leads. 4px radius, no shadows. The monogram fallback sits at the same size
+   in the same grey, so the 19% without a real mark read as system, not gap. */
 .cards {
-  display: grid; gap: 18px; padding: 26px 0;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  display: grid; gap: 16px; padding: 26px 0;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 }
-.cards-dense { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.cards-dense { grid-template-columns: repeat(auto-fill, minmax(282px, 1fr)); }
 
 .scard {
   position: relative; background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
-  transition: border-color .16s, box-shadow .16s, transform .16s;
+  border-radius: 4px; overflow: hidden; display: flex; flex-direction: column;
+  transition: border-color .16s, background .16s;
 }
-.scard:hover { border-color: var(--line-strong); box-shadow: var(--shadow); transform: translateY(-2px); }
-.scard-link { display: flex; flex-direction: column; text-decoration: none; color: inherit; height: 100%; }
-.scard-specimen, .feature-specimen {
+.scard:hover { border-color: var(--line-strong); background: #fcfcfd; }
+.scard-link {
+  display: flex; flex-direction: column; gap: 6px; height: 100%;
+  padding: 17px 19px 14px; text-decoration: none; color: inherit;
+}
+
+/* the mark: height-normalised like a logo band, never in brand colour */
+.mark { flex: 0 0 auto; height: 20px; display: grid; place-items: center; }
+.mark-logo {
+  height: 20px; width: auto; max-width: 74px; object-fit: contain; display: block;
+  filter: grayscale(1); opacity: .58; transition: opacity .16s;
+}
+.scard:hover .mark-logo { opacity: .86; }
+.mark-mono {
+  display: block; height: 20px; min-width: 20px; line-height: 18px; padding: 0 4px; text-align: center;
+  border: 1px solid var(--line-strong); border-radius: 4px;
+  font-size: .58rem; font-weight: 650; letter-spacing: .03em; color: #9d9da8;
+}
+
+.scard-head {
+  display: flex; align-items: center; gap: 9px; min-width: 0; padding-right: 28px;
+}
+.scard-co {
+  font-size: .7rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--text-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.scard-yr {
+  flex: 0 0 auto; font-size: .7rem; letter-spacing: .07em; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.scard-yr::before { content: "\00b7"; margin-right: 8px; color: var(--line-strong); }
+
+.scard-hook {
+  font-size: 1.1rem; font-weight: 500; line-height: 1.34; letter-spacing: -.018em;
+  margin: 3px 0 0; color: var(--text);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.scard-told, .told-in-kicker {
+  font-size: 0.78rem; color: var(--muted); line-height: 1.45; margin: 0;
+  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+}
+.scard-told .told-name { color: var(--accent); font-weight: 560; }
+.scard-result {
+  font-size: 0.82rem; line-height: 1.5; color: var(--text-2); margin: 7px 0 0;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.scard-meta {
+  display: flex; align-items: center; gap: 8px; margin-top: auto;
+  padding-top: 12px; border-top: 1px solid var(--line);
+  font-size: 0.67rem; letter-spacing: .055em; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap; overflow: hidden;
+}
+.scard-meta > .scard-go::before { content: none !important; margin: 0 !important; }
+.scard-meta > * + *::before { content: "\00b7"; margin-right: 8px; color: var(--line-strong); }
+.scard-cat { color: var(--text-2); max-width: 8.5rem; overflow: hidden; text-overflow: ellipsis; }
+.scard-sector { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
+.scard-sources { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.scard-conf { flex: 0 0 auto; }
+.scard-conf.is-verified { color: var(--ok); }
+.scard-go {
+  margin-left: auto; width: 26px; height: 26px; flex: 0 0 26px; border-radius: 4px;
+  border: 1px solid var(--line); display: grid; place-items: center;
+  font-size: 0.78rem; color: var(--muted); background: var(--surface);
+  transition: background .16s, color .16s, border-color .16s;
+}
+.scard:hover .scard-go { background: var(--text); color: #fff; border-color: var(--text); }
+.scard-mech { font-size: 0.72rem; color: var(--muted); }
+.scard-save { position: absolute; top: 12px; right: 11px; z-index: 2; }
+.scard-feeling { font-size: 0.82rem; color: var(--muted); margin: 0; }
+
+/* the feature card keeps its specimen: one big entry, where a mark can carry
+   an image-sized frame */
+.feature-specimen {
   position: relative; background: var(--surface); border-bottom: 1px solid var(--line);
-  aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden;
+  display: grid; place-items: center; overflow: hidden;
 }
 .scard-pills { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
-
 .cover { width: 100%; height: 100%; display: grid; place-items: center; }
 .cover-well { width: 100%; height: 100%; display: grid; place-items: center; padding: 20px 22px; }
 .cover-logo { max-width: 84%; max-height: 74%; object-fit: contain; display: block; }
@@ -282,47 +356,10 @@ nav.main a.on { color: var(--text); background: var(--bg); font-weight: 600; }
 .cover-hero .cover-well { padding: 18px; }
 .cover-hero .cover-logo { max-height: 100%; max-width: 100%; }
 .cover-thumb .cover-well { padding: 10px; }
-
-.scard-body { padding: 14px 16px 15px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-.scard-co {
-  font-size: 0.7rem; font-weight: 650; letter-spacing: 0.05em; text-transform: uppercase;
-  color: var(--muted);
-  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
-}
-.scard-hook {
-  font-size: 1.02rem; font-weight: 640; line-height: 1.28; letter-spacing: -0.024em; margin: 1px 0 0;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-.scard-told, .told-in-kicker {
-  font-size: 0.79rem; color: var(--muted); line-height: 1.4; margin: 0;
-  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
-}
-.scard-told .told-name { color: var(--accent); font-weight: 560; }
 .pill-tag.is-category {
   background: var(--text); color: #fff; border-color: var(--text);
   max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.scard-result {
-  font-size: 0.82rem; line-height: 1.46; color: var(--text-2); margin: 8px 0 0;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-.scard-go {
-  margin-left: auto; width: 30px; height: 30px; flex: 0 0 30px; border-radius: 999px;
-  border: 1px solid var(--line); display: grid; place-items: center;
-  font-size: 0.86rem; color: var(--text); background: var(--surface);
-  transition: background .16s, color .16s, border-color .16s;
-}
-.scard:hover .scard-go { background: var(--text); color: #fff; border-color: var(--text); }
-.scard-meta {
-  display: flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 12px;
-  font-size: 0.72rem; color: var(--muted); flex-wrap: wrap;
-}
-.scard-meta > .scard-go::before { content: none !important; margin: 0 !important; }
-.scard-meta > * + *::before { content: "·"; margin-right: 7px; color: var(--line-strong); }
-.scard-sources { font-variant-numeric: tabular-nums; }
-.scard-mech { font-size: 0.72rem; color: var(--muted); }
-.scard-save { position: absolute; top: 10px; right: 10px; z-index: 2; }
-.scard-feeling { font-size: 0.82rem; color: var(--muted); margin: 0; }
 
 /* feature card */
 .feature-card {
@@ -454,7 +491,7 @@ nav.main a.on { color: var(--text); background: var(--bg); font-weight: 600; }
 .auto-rail, .rail { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 0 14px; scrollbar-width: none; }
 .auto-rail::-webkit-scrollbar, .rail::-webkit-scrollbar { display: none; }
 .auto-rail-set { display: flex; gap: 14px; }
-.rail-item, .scard-rail { flex: 0 0 265px; scroll-snap-align: start; }
+.rail-item, .scard-rail { flex: 0 0 300px; scroll-snap-align: start; }
 .auto-rail-fade { position: absolute; top: 0; bottom: 14px; width: 48px; pointer-events: none; }
 .rail-arrows { display: flex; gap: 6px; }
 .rail-arrow {

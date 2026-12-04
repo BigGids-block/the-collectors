@@ -3,6 +3,7 @@ import { getListed, getMechanisms } from "@/lib/store";
 import { filtersFromRecord, facets } from "@/lib/query";
 import { toCompactList } from "@/lib/compact";
 import { archiveStats } from "@/lib/evidence";
+import { countLine } from "@/lib/edition";
 import { SECTORS, ERAS } from "@/lib/taxonomy";
 import LibraryExplorer from "@/components/LibraryExplorer";
 import StoryCard from "@/components/StoryCard";
@@ -32,10 +33,15 @@ export default async function Home({ searchParams }: { searchParams: Promise<SP>
     <>
       <header className="hero">
         <div className="wrap">
-          <h1 className="hero-title">
+          <p className="hero-kicker">
+            <span className="stamp">Est. 2026</span>
+            {countLine(st.stories, stories.map((s) => s.year))}
+          </p>
+          <h1 className="hero-title">The Collectors</h1>
+          <p className="hero-line">
             The stories brands told.
             <span className="hero-dim"> And the proof people believed them.</span>
-          </h1>
+          </p>
           <p className="hero-dek">
             Every entry names the campaign, ad, speech or text where the story was told, the year it
             was told, the feeling it created, and sourced evidence that people bought in. Not company

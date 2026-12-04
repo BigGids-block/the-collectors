@@ -177,17 +177,24 @@ nav.main a.on { color: var(--text); background: var(--bg); font-weight: 600; }
 }
 
 /* ---------- hero ---------- */
-.hero, .masthead { background: var(--surface); border-bottom: 1px solid var(--line); padding: 56px 0 40px; }
-.hero-title, .masthead-title {
-  font-size: clamp(2.1rem, 6.2vw, 3.6rem); font-weight: 680;
-  letter-spacing: -0.045em; line-height: 1.06; margin: 0 0 18px;
-  max-width: 19ch;
+.hero { background: var(--surface); border-bottom: 1px solid var(--line); padding: 48px 0 40px; }
+.hero-kicker {
+  color: var(--muted); font-size: 0.82rem; display: flex; gap: 10px;
+  align-items: center; flex-wrap: wrap; margin: 0 0 16px;
+}
+/* The archive's own name leads its front page. */
+.hero-title {
+  font-size: clamp(2.4rem, 7vw, 4.2rem); font-weight: 700;
+  letter-spacing: -0.05em; line-height: 1; margin: 0 0 14px;
+}
+.hero-line {
+  font-size: clamp(1.15rem, 2.8vw, 1.6rem); font-weight: 600;
+  letter-spacing: -0.03em; line-height: 1.25; margin: 0 0 16px; max-width: 22ch;
 }
 .hero-dim { color: #a6a6b2; }
-.hero-dek, .masthead-dek, .masthead-line {
+.hero-dek {
   color: var(--muted); font-size: 1.02rem; line-height: 1.62; max-width: 56ch; margin: 0 0 24px;
 }
-.masthead-kicker { color: var(--muted); font-size: 0.82rem; display: flex; gap: 10px; align-items: center; margin: 0 0 14px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
 
 .stat-strip {

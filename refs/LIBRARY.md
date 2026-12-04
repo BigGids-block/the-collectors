@@ -102,7 +102,7 @@ filed -> <story id>  |  skipped -> <which test it failed, in one line>
 
 | Source | About | Verdict |
 |---|---|---|
-| _(none yet)_ | | |
+| [Moonb, Brand Story Examples](refs/sources/moonb-brand-story-examples.md) | Nike, Patagonia, Dove, Airbnb, Ben & Jerry's, Jaguar | skipped as source; 4 of 6 already held — yields 2 upgrade leads |
 
 ---
 

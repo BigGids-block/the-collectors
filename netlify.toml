@@ -1,0 +1,5 @@
+# readthecollectors.com is the static site in site/ (not the Next.js app).
+[build]
+  base = "site"
+  publish = "."
+  command = ""

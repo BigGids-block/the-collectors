@@ -696,6 +696,7 @@ const setHeader=()=>{const sec=SECT.find(s=>s[1]===st.sector),era=ERAS.find(e=>e
 
 /* ---------- story page ---------- */
 const paras=t=>(t||'').split('\n').filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('');
+const lessons=t=>(t||'').split('\n').filter(Boolean).map(p=>{const m=p.match(/^([^:.]{3,60}):\s(.*)$/);return m?`<p><b>${esc(m[1])}.</b> ${esc(m[2])}</p>`:`<p>${esc(p)}</p>`}).join('');
 const drawStory=id=>{const i=S.findIndex(s=>s.id===id);if(i<0)return false;const s=S[i];
   const prev=S[(i-1+S.length)%S.length],next=S[(i+1)%S.length];
   const sim=S.filter(x=>x.id!==id&&x.type===s.type).concat(S.filter(x=>x.id!==id&&x.type!==s.type&&x.sector===s.sector)).slice(0,3);
@@ -715,12 +716,19 @@ const drawStory=id=>{const i=S.findIndex(s=>s.id===id);if(i<0)return false;const
     <div class="row"><em>Sources</em><span>${s.nsrc} cited</span></div>
     <div class="row"><em>Confidence</em><span class="conf"><i class="dot" style="background:${hi?'var(--gr)':'var(--ye)'}"></i>${esc(s.conf)}</span></div>
    </aside>
-   <article class="art2">
+   <article class="art2">${s.brandIntro?`
+    <section><h2>The brand</h2><div class="prose">${paras(s.brandIntro)}</div></section>
+    <section><h2>The context</h2><div class="prose">${paras(s.context)}</div></section>
+    <section><h2>The story</h2><div class="prose">${paras(s.story)}</div></section>
+    <div class="box ev"><span class="lab" style="color:var(--gr2)">The outcome</span>${paras(s.ev)}</div>
+    <section><h2>Why it worked</h2><div class="prose">${paras(s.why)}</div></section>
+    <div class="box stl"><span class="lab" style="color:#d63f00">What you can steal</span>${lessons(s.steal)}<button class="btn dark sm" id="stealCopy">Copy the lessons</button></div>
+    ${s.flags?`<section><h2>What we couldn't verify</h2><div class="prose muted">${paras(s.flags)}</div></section>`:''}`:`
     <div class="box ev"><span class="lab" style="color:var(--gr2)">The evidence people bought in</span>${paras(s.ev)}</div>
     <section><h2>The story as it was told</h2><div class="prose">${paras(s.story)}</div></section>
     <div class="box bel"><span class="lab">The belief sold</span>${paras(s.belief)}</div>
     <div class="two"><section><h2>Who it was for</h2><div class="prose">${paras(s.who)}</div></section><section><h2>Why it worked</h2><div class="prose">${paras(s.why)}</div></section></div>
-    <div class="box stl"><span class="lab" style="color:#d63f00">Steal this</span>${paras(s.steal)}<button class="btn dark sm" id="stealCopy">Copy the move</button></div>
+    <div class="box stl"><span class="lab" style="color:#d63f00">Steal this</span>${paras(s.steal)}<button class="btn dark sm" id="stealCopy">Copy the move</button></div>`}
     <section><h2>Sources</h2><p class="muted" style="margin-bottom:10px">${esc(s.basis)}</p><div class="srcs">${s.src.map(x=>`<a class="src" href="${safeUrl(x.u)}" target="_blank" rel="noopener"><span>${esc(x.t)}<small>${esc(host(x.u))}</small></span><span aria-hidden="true">↗</span></a>`).join('')}</div><p class="muted" style="margin-top:14px;font-size:14px">Summary is in our own words. Read the original for the full account.</p></section>
    </article>
   </div>

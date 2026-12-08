@@ -696,7 +696,7 @@ const setHeader=()=>{const sec=SECT.find(s=>s[1]===st.sector),era=ERAS.find(e=>e
 
 /* ---------- story page ---------- */
 const paras=t=>(t||'').split('\n').filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('');
-const lessons=t=>(t||'').split('\n').filter(Boolean).map(p=>{const m=p.match(/^([^:.]{3,60}):\s(.*)$/);return m?`<p><b>${esc(m[1])}.</b> ${esc(m[2])}</p>`:`<p>${esc(p)}</p>`}).join('');
+const lessons=t=>(t||'').split('\n').filter(Boolean).map(p=>{const m=p.match(/^([^:.]{3,60}):\s(.*)$/);return m?`<p><b>${esc(m[1])}.</b> ${esc(m[2].charAt(0).toUpperCase()+m[2].slice(1))}</p>`:`<p>${esc(p)}</p>`}).join('');
 const drawStory=id=>{const i=S.findIndex(s=>s.id===id);if(i<0)return false;const s=S[i];
   const prev=S[(i-1+S.length)%S.length],next=S[(i+1)%S.length];
   const sim=S.filter(x=>x.id!==id&&x.type===s.type).concat(S.filter(x=>x.id!==id&&x.type!==s.type&&x.sector===s.sector)).slice(0,3);

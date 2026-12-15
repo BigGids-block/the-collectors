@@ -339,8 +339,7 @@ body{background:var(--bg);letter-spacing:-.005em}
 h1,h2,h3{font-weight:400;letter-spacing:-.03em}
 h1{font-size:clamp(44px,6.4vw,84px);line-height:1}
 h2{font-size:clamp(32px,3.6vw,48px);line-height:1.05}
-/* the frame: a centred column with hairline rails, like a book's margins */
-#app{max-width:1280px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line);background:var(--bg)}
+#app{background:var(--bg)}
 .band,.sand{background:transparent}
 #app>[data-view]>section.band{border-top:1px solid var(--line)}
 nav,[data-theme=dark] nav{background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--line)}
@@ -378,7 +377,7 @@ nav,[data-theme=dark] nav{background:color-mix(in srgb,var(--bg) 88%,transparent
 .reel{margin:88px 0 0;transform:none;background:transparent;padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .reel::before,.reel::after{display:none}
 .track{gap:1px;background:var(--line)}
-.frame{border-radius:0;width:220px;height:300px}
+.frame{border-radius:0}
 .frame img{filter:grayscale(1) contrast(1.05);opacity:.85;transition:filter .5s,opacity .5s}
 .frame:hover img{filter:none;opacity:1}
 .frame .vid{filter:grayscale(1)}.frame:hover .vid{filter:none}
@@ -405,7 +404,7 @@ nav,[data-theme=dark] nav{background:color-mix(in srgb,var(--bg) 88%,transparent
 .box .lab{color:var(--bl)!important;font-weight:400}
 :root .box.stl{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bl) 40%,var(--line))}
 @media(max-width:900px){.rk{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}.feat canvas{height:380px}}
-@media(max-width:560px){.rk{grid-template-columns:minmax(0,1fr)}#app{border:0}.scan button{padding:0 18px}.frame{width:170px;height:240px}}
+@media(max-width:560px){.rk{grid-template-columns:minmax(0,1fr)}.scan button{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}}
 </style>
 </head>

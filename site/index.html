@@ -722,7 +722,7 @@ const drawStory=id=>{const i=S.findIndex(s=>s.id===id);if(i<0)return false;const
     <div class="box ev"><span class="lab" style="color:var(--gr2)">The outcome</span>${paras(s.ev)}</div>
     <section><h2>Why it worked</h2><div class="prose">${paras(s.why)}</div></section>
     <div class="box stl"><span class="lab" style="color:#d63f00">What you can steal</span>${lessons(s.steal)}<button class="btn dark sm" id="stealCopy">Copy the lessons</button></div>
-    ${s.flags?`<section><h2>What we couldn't verify</h2><div class="prose muted">${paras(s.flags)}</div></section>`:''}`:`
+    `:`
     <div class="box ev"><span class="lab" style="color:var(--gr2)">The evidence people bought in</span>${paras(s.ev)}</div>
     <section><h2>The story as it was told</h2><div class="prose">${paras(s.story)}</div></section>
     <div class="box bel"><span class="lab">The belief sold</span>${paras(s.belief)}</div>

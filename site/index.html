@@ -66,7 +66,7 @@ nav.open .sheet{display:block}
 .hero{background:var(--paper);padding-top:clamp(52px,7vw,96px);overflow:hidden}
 .hero h1{font-size:clamp(50px,9vw,112px);letter-spacing:-.05em;line-height:.98}
 .hero h1 span{display:block}
-.hero-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:28px}
+.hero-row{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;align-items:start;margin-top:28px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .hstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;border-left:1px solid var(--line);padding-left:32px}
 .hstats b{display:block;font-family:var(--disp);font-size:34px;color:var(--ink);font-weight:500;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
@@ -361,7 +361,6 @@ footer{padding:72px 0 40px}
           <p class="lead">Stories that made people buy, built for you to steal.</p>
           <div class="cta"><a class="btn dark" href="#browse">Browse the archive →</a><a class="btn light" href="#steal">Steal a template</a></div>
         </div>
-        <div class="hstats" id="hstats"></div>
       </div>
     </div>
     <div class="reel" role="img" aria-label="A moving film strip of successful founders speaking: Steve Jobs, Elon Musk, Jensen Huang, Aliko Dangote, Sara Blakely, Jack Ma, Jeff Bezos, Melanie Perkins, Brian Chesky, Mark Zuckerberg and Whitney Wolfe Herd"><div class="track" id="track"></div></div>
@@ -745,7 +744,7 @@ const eraBars=(el,active)=>{const c=ERAS.map(e=>[e,S.filter(s=>eraOf(s.year)===e
 const secCount=n=>S.filter(s=>s.sector===n).length;
 const drawHome=()=>{
   const years=S.map(s=>s.year),src=S.reduce((a,s)=>a+s.nsrc,0),lo=Math.min(...years),hi=Math.max(...years);
-  $('hstats').innerHTML=[[S.length,'stories'],[src,'sources cited'],[114,'with a sourced figure'],[`${lo}–${hi}`,'years covered']].map(([b,s])=>`<div><b>${b}</b><small>${s}</small></div>`).join('');
+  if($('hstats'))$('hstats').innerHTML=[[S.length,'stories'],[src,'sources cited'],[114,'with a sourced figure'],[`${lo}–${hi}`,'years covered']].map(([b,s])=>`<div><b>${b}</b><small>${s}</small></div>`).join('');
   $('bento').innerHTML=`<div class="nb big g0"><b>${src}</b><span>sources cited across the archive</span></div><div class="nb g1"><b>${S.length}</b><span>stories</span></div><div class="nb g2"><b>${SECT.filter(x=>secCount(x[0])).length}</b><span>sectors covered</span></div><div class="nb wide g3"><b>${hi-lo} yrs</b><span>covered, from ${lo} to ${hi}</span></div>`;
   $('allBtn').textContent=`See all ${S.length} stories →`;
   const s=S[lagosDay()%S.length];

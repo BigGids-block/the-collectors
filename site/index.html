@@ -405,6 +405,17 @@ nav,[data-theme=dark] nav{background:color-mix(in srgb,var(--bg) 88%,transparent
 :root .box p{color:var(--ink)}:root .prin .box p{color:var(--body)}
 .box .lab{color:var(--bl)!important;font-weight:400}
 :root .box.stl{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bl) 40%,var(--line))}
+.pop{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#0009;backdrop-filter:blur(6px);animation:popIn .35s var(--ease)}
+.pop[hidden]{display:none}
+@keyframes popIn{from{opacity:0}to{opacity:1}}
+.pop-card{position:relative;width:min(520px,100%);background:var(--card);border-radius:20px;box-shadow:inset 0 0 0 1px var(--line),0 40px 80px #0008;padding:40px 36px 28px;text-align:center}
+.pop-card h2{font-size:clamp(26px,3.2vw,34px);line-height:1.12}
+.pop-card>p{margin:14px auto 0;max-width:400px;color:var(--body)}
+.pop-card .scan{margin-top:26px}
+.pop-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center}.pop-x:hover{color:var(--ink);background:var(--sand)}
+.pop-no{margin-top:14px;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;padding:8px}.pop-no:hover{color:var(--ink)}
+.pop-msg{margin-top:6px;font-size:15px;color:var(--bl);min-height:1em}.pop-msg a{text-decoration:underline}
+@media(max-width:560px){.pop-card{padding:36px 20px 22px}.pop-card .scan button{padding:0 14px;font-size:14px}}
 @media(max-width:900px){.rk{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}.feat canvas{height:380px}}
 @media(max-width:560px){.rk{grid-template-columns:minmax(0,1fr)}.scan button{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}}
@@ -613,7 +624,7 @@ nav,[data-theme=dark] nav{background:color-mix(in srgb,var(--bg) 88%,transparent
   <header class="ph"><div class="wrap"><span class="kick t2">Submit a story</span><h1>Know a story that worked?</h1><p class="lead">Send the campaign, the year it was told and the proof people bought in. We check every source before a story joins the archive.</p></div></header>
   <section class="band" style="padding-top:56px"><div class="wrap split">
     <div>
-      <div class="notice"><b>Submissions open soon.</b> This version can't save new stories yet. You can fill the form in to see what we'll ask for.</div>
+      <div class="notice"><b>We read every submission.</b> We check the sources before a story joins the archive.</div>
       <h3 style="margin-top:36px">What makes a good submission</h3>
       <ul class="ticks" style="margin-top:18px" id="subTicks"></ul>
     </div>
@@ -636,7 +647,7 @@ nav,[data-theme=dark] nav{background:color-mix(in srgb,var(--bg) 88%,transparent
 
 <section style="padding:0 0 24px" id="joinBand"><div class="wrap">
   <div class="final">
-    <div><h2>Get the best story in your inbox each week.</h2><p style="margin-top:18px;font-size:17px">The community opens soon. Join the list and be first in.</p></div>
+    <div><h2>Get the best story in your inbox each week.</h2><p style="margin-top:18px;font-size:17px">One story a week: how it worked and the move you can steal.</p></div>
     <div>
       <form id="join"><label for="em" style="position:absolute;left:-9999px">Email</label><input id="em" type="email" placeholder="you@company.com" required><button class="btn" type="submit">Join the list</button></form>
       <p class="note" id="note" role="status"></p>
@@ -649,11 +660,27 @@ nav,[data-theme=dark] nav{background:color-mix(in srgb,var(--bg) 88%,transparent
   <div class="ftg">
     <div><a class="logo" href="#home"><i>TC</i>The Collectors</a><p style="margin-top:14px;max-width:300px">Stories that worked, collected from every sector and every century.</p></div>
     <div><h4>Browse</h4><a href="#sectors">Sectors</a><a href="#eras">Eras</a><a href="#steal">Steal templates</a><a href="#browse">All stories</a></div>
-    <div><h4>Collectors</h4><a href="#about">About</a><a href="#submit">Submit a story</a><a href="#saved">Saved</a><a href="#joinBand">Community (soon)</a></div>
+    <div><h4>Collectors</h4><a href="#about">About</a><a href="#submit">Submit a story</a><a href="#saved">Saved</a><a href="#join" data-join>Join the list</a></div>
     <div><h4>Contact</h4><a href="https://x.com/_biggids">X @_biggids</a><a href="https://biggids.netlify.app">Big Gids</a></div>
   </div>
   <div class="copy"><span>© 2026 The Collectors</span><span>Made with ♥ by Big Gids</span></div>
 </div></footer>
+
+<!-- Netlify Forms: definitions read at deploy time; the visible forms post to these by name -->
+<form name="waitlist" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="email"><input name="source"><input name="bot-field"></form>
+<form name="story" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="brand"><input name="year"><input name="told"><input name="sector"><input name="type"><textarea name="proof"></textarea><textarea name="links"></textarea><input name="who"><input name="bot-field"></form>
+
+<div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popT">
+  <div class="pop-card">
+    <button class="pop-x" id="popX" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <span class="kick">One story a week</span>
+    <h2 id="popT">Would you be against one stolen story in your inbox each week?</h2>
+    <p>The best story we find, how it worked, and the move you can steal. Unsubscribe whenever you like.</p>
+    <form class="scan" id="popForm"><label for="popEm" style="position:absolute;left:-9999px">Email</label><input id="popEm" type="email" placeholder="you@company.com" required autocomplete="email"><button class="btn dark" type="submit">Not against it</button></form>
+    <button class="pop-no" id="popNo" type="button">Maybe later</button>
+    <p class="pop-msg" id="popMsg" role="status"></p>
+  </div>
+</div>
 
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -881,9 +908,12 @@ $('sSector').innerHTML=opt('','Choose a sector','')+SECT.map(s=>opt(s[0],s[0],''
 $('sType').innerHTML=opt('',"Not sure",'')+["Before and after","Belonging/tribe","Community lore","Curiosity gap","Demystify the complex","Fear/protection","Hope/optimism","Identity","Rebellion/enemy","Underdog","Vision/mission"].map(t=>opt(t,t,'')).join('');
 $('subForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const miss=[...f.querySelectorAll('[required]')].filter(x=>!x.value.trim());
   f.querySelectorAll('[required]').forEach(x=>x.style.boxShadow=miss.includes(x)?'inset 0 0 0 2px var(--or)':'');
-  $('subNote').textContent=miss.length?`Please fill in ${miss.length} more ${miss.length===1?'field':'fields'}.`:'Thanks. Submissions open soon: this version cannot save stories yet, so nothing was sent.';
-  $('subNote').style.color=miss.length?'var(--or)':'var(--gr2)'});
-$('join').addEventListener('submit',e=>{e.preventDefault();$('note').textContent='Design preview: this form is not connected to an email list yet.'});
+  if(miss.length){$('subNote').textContent=`Please fill in ${miss.length} more ${miss.length===1?'field':'fields'}.`;$('subNote').style.color='var(--or)';return}
+  const v=id=>$(id).value.trim();$('subNote').textContent='Sending…';$('subNote').style.color='var(--muted)';
+  window.tcPost('story',{brand:v('sBrand'),year:v('sYear'),told:v('sTold'),sector:v('sSector'),type:v('sType'),proof:v('sProof'),links:v('sLinks'),who:v('sWho')}).then(ok=>{
+    if(ok){f.reset();$('subNote').textContent='Got it, thank you. We check every source before a story joins the archive.';$('subNote').style.color='var(--bl)'}
+    else{$('subNote').textContent='That did not send. Please try again, or send it to @_biggids on X.';$('subNote').style.color='var(--or)'}})});
+$('join').addEventListener('submit',e=>{e.preventDefault();window.tcJoin($('em').value,'footer',$('note'),e.target)});
 
 route();
 fetch('stories.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{S=d;S.forEach(s=>BY[s.id]=s);drawHome();if(location.hash&&location.hash!=='#home')route()}).catch(()=>{$('sotd').innerHTML='<p class="load">The archive could not be loaded. Refresh to try again.</p>';$('bCount').textContent='The archive could not be loaded.'});
@@ -952,6 +982,34 @@ cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();m
 cv.addEventListener('pointerleave',function(){mx=my=-1e4});
 if(reduce){targets('STEAL');P.forEach(function(p){if(p.tx!=null){p.x=p.tx;p.y=p.ty}});mode=1;run=true;frame(performance.now());run=false;return}
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else run=false})}).observe(cv);
+})();
+</script>
+<script>
+/* email + story forms post to Netlify Forms; first-visit waitlist popup */
+(function(){
+var $=function(id){return document.getElementById(id)};
+var STORYTELLER='https://x.com/_biggids',HANDLE='@_biggids';
+window.tcPost=function(name,data){data['form-name']=name;
+  return fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data).toString()}).then(function(r){return r.ok}).catch(function(){return false})};
+var mark=function(v){try{localStorage.setItem('tc-pop',v)}catch(e){}};
+window.tcJoin=function(email,source,msg,form){email=(email||'').trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='That email looks off. Mind checking it?';msg.style.color='var(--or)';return}
+  msg.textContent='Adding you…';msg.style.color='var(--muted)';var b=form&&form.querySelector('button');if(b)b.disabled=true;
+  tcPost('waitlist',{email:email,source:source}).then(function(ok){if(b)b.disabled=false;
+    if(ok){mark('joined');if(form)form.reset();msg.style.color='var(--bl)';
+      msg.innerHTML='You\'re in. Want stories before the next email? I tell them every day on X: <a href="'+STORYTELLER+'" target="_blank" rel="noopener">'+HANDLE+'</a>'}
+    else{msg.style.color='var(--or)';msg.innerHTML='That didn\'t go through. Try again, or follow along on X: <a href="'+STORYTELLER+'" target="_blank" rel="noopener">'+HANDLE+'</a>'}})};
+var pop=$('pop');if(!pop)return;var last=null;
+function open(){last=document.activeElement;pop.hidden=false;setTimeout(function(){$('popEm').focus()},50)}
+function close(v){pop.hidden=true;if(v)mark(v);if(last&&last.focus)last.focus()}
+$('popX').addEventListener('click',function(){close('closed')});
+$('popNo').addEventListener('click',function(){close('later')});
+pop.addEventListener('click',function(e){if(e.target===pop)close('closed')});
+pop.addEventListener('keydown',function(e){if(e.key==='Escape')close('closed')});
+$('popForm').addEventListener('submit',function(e){e.preventDefault();tcJoin($('popEm').value,'popup',$('popMsg'),e.target)});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-join]');if(a){e.preventDefault();$('popMsg').textContent='';open()}});
+var seen=null;try{seen=localStorage.getItem('tc-pop')}catch(e){}
+if(!seen&&!/[?&]nopop/.test(location.search))setTimeout(open,1200);
 })();
 </script>
 </body>

@@ -421,6 +421,42 @@ nav,[data-theme=dark] nav{background:color-mix(in srgb,var(--bg) 88%,transparent
 @media(max-width:900px){.rk{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}.feat canvas{height:380px}}
 @media(max-width:560px){.rk{grid-template-columns:minmax(0,1fr)}.scan button{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}}
+/* ===== GLASS LAYER (preview only): soft colour light behind, frosted panels in front ===== */
+:root{--glass:rgba(255,255,255,.55);--glass-2:rgba(255,255,255,.38);--edge:rgba(255,255,255,.7);--edge-lo:rgba(19,18,16,.05);--gshadow:0 10px 40px rgba(19,18,16,.06)}
+[data-theme=dark]{--glass:rgba(38,36,33,.42);--glass-2:rgba(255,255,255,.04);--edge:rgba(255,255,255,.09);--edge-lo:rgba(0,0,0,.25);--gshadow:0 18px 50px rgba(0,0,0,.35)}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(38% 34% at 18% 22%,color-mix(in srgb,var(--bl) 34%,transparent),transparent 70%),
+  radial-gradient(34% 30% at 84% 30%,color-mix(in srgb,#ff7a3d 28%,transparent),transparent 70%),
+  radial-gradient(40% 36% at 62% 88%,color-mix(in srgb,#8b6bff 26%,transparent),transparent 70%),
+  var(--bg);
+ filter:saturate(1.1)}
+[data-theme=dark] body::before{opacity:.55}
+body,#app,.hero.ora{background:transparent!important}
+html{background:var(--bg)}
+/* the glass recipe: translucent fill, blur, a faint top light instead of a drawn border */
+nav,[data-theme=dark] nav,
+:is(.st,.sec,.erc,.tc,.tpl,.sotd,.mock,.formcard,.card,.sv,.feat,.pop-card),
+[data-theme=dark] :is(.st,.sec,.erc,.tc,.tpl,.sotd,.mock,.formcard,.card,.sv,.feat,.pop-card),
+:root .box:is(.ev,.stl,.bel),:root .prin .box,:root :is(.g0,.g1,.g2,.g3,.g4){
+ background:var(--glass)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+ box-shadow:inset 0 1px 0 var(--edge),inset 0 0 0 1px var(--edge-lo),var(--gshadow)!important}
+nav,[data-theme=dark] nav{border-bottom:0;box-shadow:inset 0 -1px 0 var(--edge-lo)!important;background:color-mix(in srgb,var(--bg) 45%,transparent)!important}
+/* pills: lighter glass */
+.scan,.pilltag,.chip,.icon,.light,.ghost,[data-theme=dark] .light,[data-theme=dark] .ghost,.rk .ini,.rk .sc{
+ background:var(--glass-2)!important;-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+ box-shadow:inset 0 1px 0 var(--edge),inset 0 0 0 1px var(--edge-lo)!important}
+[data-theme=light] .scan,[data-theme=light] .pilltag{background:rgba(255,255,255,.6)!important}
+/* section dividers were hairlines: let the light do the separating */
+#app>[data-view]>section.band{border-top:0}
+.reel{border:0}
+.pop{background:rgba(10,10,9,.35);backdrop-filter:blur(10px) saturate(120%)}
+[data-theme=dark] body::before{opacity:.85}
+/* popup: the overlay must not blur, or the card's own frost can't see the page behind it */
+.pop{background:rgba(10,10,9,.42);-webkit-backdrop-filter:none;backdrop-filter:none}
+.pop-card,[data-theme=dark] .pop-card{background:rgba(255,255,255,.62)!important;-webkit-backdrop-filter:blur(34px) saturate(170%);backdrop-filter:blur(34px) saturate(170%)}
+[data-theme=dark] .pop-card{background:rgba(32,30,28,.58)!important}
 </style>
 </head>
 <body>

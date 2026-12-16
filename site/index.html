@@ -249,6 +249,7 @@ details p{padding:0 0 22px 32px;max-width:620px}
 .box.bel p{font-family:var(--disp);color:#fff;font-size:clamp(22px,2.6vw,30px);line-height:1.3;letter-spacing:-.02em}
 .box.stl{background:linear-gradient(160deg,#fff3ec,#ffe0d0)}
 .box.stl p{font-size:17.5px;color:#2b1a12;margin-bottom:18px}
+.box.cai{margin-top:16px}.box.cai p{margin-bottom:0;font-size:19px;font-weight:500}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .srcs{display:grid;gap:10px;margin-top:6px}
 .src{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 18px;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--soft);font-size:15px;color:var(--ink)}
@@ -845,12 +846,14 @@ const drawStory=id=>{const i=S.findIndex(s=>s.id===id);if(i<0)return false;const
     <div class="box ev"><span class="lab" style="color:var(--gr2)">The outcome</span>${paras(s.ev)}</div>
     <section><h2>Why it worked</h2><div class="prose">${paras(s.why)}</div></section>
     <div class="box stl"><span class="lab" style="color:#d63f00">What you can steal</span>${lessons(s.steal)}<button class="btn dark sm" id="stealCopy">Copy the lessons</button></div>
+    ${s.cryptoAi?`<div class="box stl cai"><span class="lab" style="color:#d63f00">How a crypto or AI project could steal this</span><p>${esc(s.cryptoAi)}</p></div>`:''}
     `:`
     <div class="box ev"><span class="lab" style="color:var(--gr2)">The evidence people bought in</span>${paras(s.ev)}</div>
     <section><h2>The story as it was told</h2><div class="prose">${paras(s.story)}</div></section>
     <div class="box bel"><span class="lab">The belief sold</span>${paras(s.belief)}</div>
     <div class="two"><section><h2>Who it was for</h2><div class="prose">${paras(s.who)}</div></section><section><h2>Why it worked</h2><div class="prose">${paras(s.why)}</div></section></div>
-    <div class="box stl"><span class="lab" style="color:#d63f00">Steal this</span>${paras(s.steal)}<button class="btn dark sm" id="stealCopy">Copy the move</button></div>`}
+    <div class="box stl"><span class="lab" style="color:#d63f00">Steal this</span>${paras(s.steal)}<button class="btn dark sm" id="stealCopy">Copy the move</button></div>
+    ${s.cryptoAi?`<div class="box stl cai"><span class="lab" style="color:#d63f00">How a crypto or AI project could steal this</span><p>${esc(s.cryptoAi)}</p></div>`:''}`}
     <section><h2>Sources</h2><p class="muted" style="margin-bottom:10px">${esc(s.basis)}</p><div class="srcs">${s.src.map(x=>`<a class="src" href="${safeUrl(x.u)}" target="_blank" rel="noopener"><span>${esc(x.t)}<small>${esc(host(x.u))}</small></span><span aria-hidden="true">↗</span></a>`).join('')}</div><p class="muted" style="margin-top:14px;font-size:14px">Summary is in our own words. Read the original for the full account.</p></section>
    </article>
   </div>
@@ -858,7 +861,7 @@ const drawStory=id=>{const i=S.findIndex(s=>s.id===id);if(i<0)return false;const
   <section class="band" style="padding-top:64px"><div class="wrap"><div class="head"><h2 style="font-size:36px">Similar stories</h2><a class="btn light" href="#type-${slugify(s.type)}">More ${esc(s.type.toLowerCase())} stories →</a></div><div class="grid">${sim.map(card).join('')}</div></div></section>`;
   $('saveBtn').addEventListener('click',()=>{const k=saved.indexOf(id);if(k<0){saved.push(id);toast('Saved to this browser')}else{saved.splice(k,1);toast('Removed from saved')}persist();const on=saved.includes(id);$('saveBtn').textContent=on?'Saved ✓':'Save story';$('saveBtn').className='btn '+(on?'light':'dark')});
   $('linkBtn').addEventListener('click',()=>copy(location.href,'Link copied'));
-  $('stealCopy').addEventListener('click',()=>copy(s.steal,'Copied'));
+  $('stealCopy').addEventListener('click',()=>copy(s.steal+(s.cryptoAi?'\n\nHow a crypto or AI project could steal this: '+s.cryptoAi:''),'Copied'));
   document.title=s.brand.replace(/\s*\(.*\)/,'')+' '+s.year+' · The Collectors';return true};
 
 /* ---------- data-driven home + index pages ---------- */

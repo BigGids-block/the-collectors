@@ -626,7 +626,7 @@ nav,[data-theme=dark] nav{background:color-mix(in srgb,var(--bg) 88%,transparent
   <header class="ph"><div class="wrap"><span class="kick t2">Submit a story</span><h1>Know a story that worked?</h1><p class="lead">Send the campaign, the year it was told and the proof people bought in. We check every source before a story joins the archive.</p></div></header>
   <section class="band" style="padding-top:56px"><div class="wrap split">
     <div>
-      <div class="notice"><b>We read every submission.</b> We check the sources before a story joins the archive.</div>
+      <div class="notice"><b>Send it straight to the collector.</b> The form copies your story so you can paste it into a DM on X. We check every source before it joins the archive.</div>
       <h3 style="margin-top:36px">What makes a good submission</h3>
       <ul class="ticks" style="margin-top:18px" id="subTicks"></ul>
     </div>
@@ -637,7 +637,7 @@ nav,[data-theme=dark] nav{background:color-mix(in srgb,var(--bg) 88%,transparent
       <div><label for="sProof">The proof people bought in</label><textarea id="sProof" placeholder="What happened next: sales, sign-ups, donations, coverage. Include the figure if there is one." required></textarea></div>
       <div><label for="sLinks">Source links</label><textarea id="sLinks" style="min-height:80px" placeholder="One link per line" required></textarea><p class="hint">Trade press, case studies, award entries or the brand's own release.</p></div>
       <div><label for="sWho">Your name or X handle (optional)</label><input id="sWho" type="text" placeholder="@yourhandle"></div>
-      <button class="btn dark" type="submit">Submit story</button>
+      <button class="btn dark" type="submit">Copy and send on X</button>
       <p id="subNote" role="status" class="hint" style="margin:0"></p>
     </form>
   </div></section>
@@ -668,9 +668,6 @@ nav,[data-theme=dark] nav{background:color-mix(in srgb,var(--bg) 88%,transparent
   <div class="copy"><span>© 2026 The Collectors</span><span>Made with ♥ by Big Gids</span></div>
 </div></footer>
 
-<!-- Netlify Forms: definitions read at deploy time; the visible forms post to these by name -->
-<form name="waitlist" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="email"><input name="source"><input name="bot-field"></form>
-<form name="story" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="brand"><input name="year"><input name="told"><input name="sector"><input name="type"><textarea name="proof"></textarea><textarea name="links"></textarea><input name="who"><input name="bot-field"></form>
 
 <div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popT">
   <div class="pop-card">
@@ -679,8 +676,8 @@ nav,[data-theme=dark] nav{background:color-mix(in srgb,var(--bg) 88%,transparent
     <h2 id="popT">Would you be against one stolen story in your inbox each week?</h2>
     <p>The best story we find, how it worked, and how a crypto or AI team could steal it. Unsubscribe whenever you like.</p>
     <form class="scan" id="popForm"><label for="popEm" style="position:absolute;left:-9999px">Email</label><input id="popEm" type="email" placeholder="you@company.com" required autocomplete="email"><button class="btn dark" type="submit">Not against it</button></form>
-    <button class="pop-no" id="popNo" type="button">Maybe later</button>
     <p class="pop-msg" id="popMsg" role="status"></p>
+    <button class="pop-no" id="popNo" type="button">Maybe later</button>
   </div>
 </div>
 
@@ -914,9 +911,9 @@ $('subForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;c
   f.querySelectorAll('[required]').forEach(x=>x.style.boxShadow=miss.includes(x)?'inset 0 0 0 2px var(--or)':'');
   if(miss.length){$('subNote').textContent=`Please fill in ${miss.length} more ${miss.length===1?'field':'fields'}.`;$('subNote').style.color='var(--or)';return}
   const v=id=>$(id).value.trim();$('subNote').textContent='Sending…';$('subNote').style.color='var(--muted)';
-  window.tcPost('story',{brand:v('sBrand'),year:v('sYear'),told:v('sTold'),sector:v('sSector'),type:v('sType'),proof:v('sProof'),links:v('sLinks'),who:v('sWho')}).then(ok=>{
-    if(ok){f.reset();$('subNote').textContent='Got it, thank you. We check every source before a story joins the archive.';$('subNote').style.color='var(--bl)'}
-    else{$('subNote').textContent='That did not send. Please try again, or send it to @_biggids on X.';$('subNote').style.color='var(--or)'}})});
+  const txt=`Story for The Collectors\nBrand: ${v('sBrand')} (${v('sYear')})\nWhere: ${v('sTold')}\nSector: ${v('sSector')||'-'} | Type: ${v('sType')||'-'}\nProof: ${v('sProof')}\nSources:\n${v('sLinks')}\nFrom: ${v('sWho')||'-'}`;
+  const done=()=>{$('subNote').innerHTML='Copied. Paste it into a DM to <a href="https://x.com/messages/compose" target="_blank" rel="noopener">@_biggids on X</a> and it goes straight to the collector.';$('subNote').style.color='var(--bl)';window.open('https://x.com/_biggids','_blank','noopener')};
+  navigator.clipboard&&navigator.clipboard.writeText(txt).then(done,()=>{$('subNote').textContent='Copy blocked. Select the form text and send it to @_biggids on X.';$('subNote').style.color='var(--or)'})||done()});
 $('join').addEventListener('submit',e=>{e.preventDefault();window.tcJoin($('em').value,'footer',$('note'),e.target)});
 
 route();
@@ -992,17 +989,16 @@ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting
 /* email + story forms post to Netlify Forms; first-visit waitlist popup */
 (function(){
 var $=function(id){return document.getElementById(id)};
-var STORYTELLER='https://x.com/_biggids',HANDLE='@_biggids';
+var STORYTELLER='https://x.com/_biggids',HANDLE='@_biggids',SUBSTACK='https://gidsletter.substack.com';
 window.tcPost=function(name,data){data['form-name']=name;
   return fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data).toString()}).then(function(r){return r.ok}).catch(function(){return false})};
 var mark=function(v){try{localStorage.setItem('tc-pop',v)}catch(e){}};
 window.tcJoin=function(email,source,msg,form){email=(email||'').trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='That email looks off. Mind checking it?';msg.style.color='var(--or)';return}
-  msg.textContent='Adding you…';msg.style.color='var(--muted)';var b=form&&form.querySelector('button');if(b)b.disabled=true;
-  tcPost('waitlist',{email:email,source:source}).then(function(ok){if(b)b.disabled=false;
-    if(ok){mark('joined');if(form)form.reset();msg.style.color='var(--bl)';
-      msg.innerHTML='You\'re in. Want stories before the next email? I tell them every day on X: <a href="'+STORYTELLER+'" target="_blank" rel="noopener">'+HANDLE+'</a>'}
-    else{msg.style.color='var(--or)';msg.innerHTML='That didn\'t go through. Try again, or follow along on X: <a href="'+STORYTELLER+'" target="_blank" rel="noopener">'+HANDLE+'</a>'}})};
+  /* Substack confirms every signup on its own page: open it with the email already filled in */
+  var url=SUBSTACK+'/subscribe?email='+encodeURIComponent(email)+'&utm_source=readthecollectors&utm_medium='+encodeURIComponent(source);
+  var w=window.open(url,'_blank');if(w)try{w.opener=null}catch(e){}if(source==='popup'){$('popForm').hidden=true;$('popNo').textContent='Back to the stories'}mark('joined');if(form)form.reset();msg.style.color='var(--bl)';
+  msg.innerHTML=(w===null?'Almost there: <a href="'+url+'" target="_blank" rel="noopener">tap here to confirm on Substack</a>.':'Almost there: tap Subscribe on the Substack tab that just opened.')+' Want stories before the next email? I tell them every day on X: <a href="'+STORYTELLER+'" target="_blank" rel="noopener">'+HANDLE+'</a>'};
 var pop=$('pop');if(!pop)return;var last=null;
 function open(){last=document.activeElement;pop.hidden=false;setTimeout(function(){$('popEm').focus()},50)}
 function close(v){pop.hidden=true;if(v)mark(v);if(last&&last.focus)last.focus()}

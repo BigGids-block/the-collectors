@@ -2,7 +2,11 @@
   "name": "readthecollectors-site",
   "private": true,
   "type": "module",
-  "description": "Static site for readthecollectors.com plus the AI Strategist Netlify function.",
+  "description": "readthecollectors.com: a static site plus the AI Strategist function (Cloudflare Pages).",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs && wrangler pages dev dist"
+  },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0"
   }

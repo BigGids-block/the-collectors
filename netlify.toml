@@ -1,23 +1,13 @@
-# readthecollectors.com is the static site in site/ (not the Next.js app at the repo root).
-# There is nothing to build: Netlify uploads site/ as it is, plus one function,
-# site/netlify/functions/strategist.mjs (the AI Strategist, served at /api/strategist).
-# site/package.json only lists that function's dependency (@anthropic-ai/sdk).
+# Hosting moved to Cloudflare Pages on 2026-12-17 (Netlify paused the site at its usage limit).
+# Cloudflare settings: root directory "site", build command "npm run build", output "dist".
+# This file is kept so a Netlify deploy, if ever re-enabled, builds the same static site.
+# The AI Strategist runs only on Cloudflare (site/functions/api/strategist.js); elsewhere the
+# page falls back to its built-in matcher.
 [build]
   base = "site"
-  publish = "."
-  # A non-empty command on purpose. An empty one can be ignored, so Netlify would
-  # fall back to a build command set in its UI (for example "next build"), which
-  # fails because site/ is not a Next.js app.
-  command = "echo 'Static site: no build step'"
-  functions = "netlify/functions"
+  publish = "dist"
+  command = "npm run build"
 
 [build.environment]
   # Stop Netlify applying its Next.js runtime because of the root package.json.
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
-
-# The function's source and package file are not pages.
-[[redirects]]
-  from = "/netlify/*"
-  to = "/404"
-  status = 404
-  force = true

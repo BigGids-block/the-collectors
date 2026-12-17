@@ -1,13 +1,23 @@
 # readthecollectors.com is the static site in site/ (not the Next.js app at the repo root).
-# There is nothing to build: Netlify should upload site/ as it is.
+# There is nothing to build: Netlify uploads site/ as it is, plus one function,
+# site/netlify/functions/strategist.mjs (the AI Strategist, served at /api/strategist).
+# site/package.json only lists that function's dependency (@anthropic-ai/sdk).
 [build]
   base = "site"
   publish = "."
   # A non-empty command on purpose. An empty one can be ignored, so Netlify would
   # fall back to a build command set in its UI (for example "next build"), which
-  # fails because site/ has no package.json.
+  # fails because site/ is not a Next.js app.
   command = "echo 'Static site: no build step'"
+  functions = "netlify/functions"
 
 [build.environment]
   # Stop Netlify applying its Next.js runtime because of the root package.json.
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+# The function's source and package file are not pages.
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404"
+  status = 404
+  force = true

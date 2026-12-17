@@ -1,0 +1,9 @@
+{
+  "name": "readthecollectors-site",
+  "private": true,
+  "type": "module",
+  "description": "Static site for readthecollectors.com plus the AI Strategist Netlify function.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  }
+}

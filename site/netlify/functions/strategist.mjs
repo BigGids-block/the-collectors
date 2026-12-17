@@ -52,7 +52,7 @@ Rules:
 - Be specific to their product. No generic marketing advice, no jargon, plain English.
 - Never invent facts about the founder's product. Where a detail is unknown, write it as a [bracketed blank] they fill in.
 - mechanism: a short name for the move, 3 to 7 words, like a chapter title (e.g. "Cast the doubter as the hero"). No brand names in it.
-- whyItFits: two or three sentences. theMove: three to five sentences, concrete steps for their product.
+- Keep it tight. whyItFits: one or two short sentences. theMove: two or three sentences, the concrete step for their product, under 60 words.
 - headline: one line they could launch with (under 14 words).
 - firstPost: a ready-to-post launch post for X or LinkedIn, 50 to 90 words, in a plain human voice, no hashtags, no emojis.
 - read: one or two sentences on what the founder is really selling (the belief people must buy before they buy the product).

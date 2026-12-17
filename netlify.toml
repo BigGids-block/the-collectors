@@ -1,0 +1,13 @@
+# readthecollectors.com is the static site in site/ (not the Next.js app at the repo root).
+# There is nothing to build: Netlify should upload site/ as it is.
+[build]
+  base = "site"
+  publish = "."
+  # A non-empty command on purpose. An empty one can be ignored, so Netlify would
+  # fall back to a build command set in its UI (for example "next build"), which
+  # fails because site/ has no package.json.
+  command = "echo 'Static site: no build step'"
+
+[build.environment]
+  # Stop Netlify applying its Next.js runtime because of the root package.json.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"

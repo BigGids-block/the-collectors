@@ -1,0 +1,63 @@
+# The Collectors editorial standard
+
+Adopted 8 December 2026. Applies to every story on readthecollectors.com, existing and new.
+
+The Collectors collects brand stories, campaigns and marketing strategies that people can learn from.
+
+**The ultimate test:** someone who has never heard of the brand should be able to read the story, understand what happened, understand why it mattered and walk away with something useful. They should never need to open another Google tab just to understand what they are reading.
+
+## The rules
+
+1. **Always introduce the brand.** Never assume readers know the company. Say what it does, where it operates, what product or service it is known for, and any background needed to understand the story. For a person, movement or organisation rather than a company, introduce them the same way.
+2. **Explain the situation before telling the story.** What was the problem? What was happening in the market? What was the cultural or social situation? Don't jump straight into what the brand did.
+3. **Explain unfamiliar names, events and terminology.** People, organisations, cultural events, festivals, products, industries and technical terms all get a short plain explanation the first time they appear. Example: in Kinh Do's Mid-Autumn Festival campaign, explain what the festival is, how people celebrate it, and why it mattered to the campaign.
+4. **Tell the story in a logical sequence.** What was happening, what problem or opportunity the brand saw, what it did, how it executed the idea, what happened. No gaps that force the reader to work it out.
+5. **Explain why it worked.** The marketing thinking, the audience insight, the emotional connection and the strategy, not just a description.
+6. **End with what people can steal.** Practical lessons founders, marketers and business owners can apply to their own business. Focus on the underlying idea, not copying the campaign.
+
+## Writing style
+
+- Plain, natural English. Assume the reader knows nothing about the subject.
+- No unnecessary jargon or corporate language. Don't overcomplicate simple ideas.
+- Don't cut important context to make an article shorter.
+- Make it interesting enough that people want to finish it, informative without sounding like a textbook.
+- No filler or repeated explanations.
+
+## Factual accuracy
+
+- Research the original campaign and verify the important details before writing or rewriting.
+- Never invent statistics, outcomes, quotes or campaign details.
+- Separate **confirmed results** (independent sources, official data), **company-reported figures** (the brand, its agency or award entries) and **our interpretation**.
+- Cite sources for factual claims.
+- Where something cannot be verified, flag it rather than assume.
+
+## Story structure
+
+| # | Section | Field in `site/stories.json` |
+|---|---------|------------------------------|
+| 1 | Title: a headline that tells readers what the story is about | `title` |
+| 2 | The brand: who they are and what they do | `brandIntro` |
+| 3 | The context: what was happening before the campaign | `context` |
+| 4 | The story: what the brand did and how it executed it | `story` |
+| 5 | The outcome: what happened, with each figure labelled as confirmed or company-reported | `ev` |
+| 6 | Why it worked: the strategic and psychological thinking | `why` |
+| 7 | What you can steal: practical lessons, one per line | `steal` |
+
+Other fields:
+
+- `flags`: anything that could not be verified, in plain words. Shown on the story page under "What we couldn't verify". Leave empty when there is nothing to flag.
+- `src`: list of `{t, u}` sources. Each `t` says what the source supports.
+- `feel`, `belief`, `who`, `told`, `type`, `sector`, `conf`, `basis`, `status`: kept from the original archive format. `feel` is still shown under the headline; `belief` and `who` should be reflected in "Why it worked".
+- `std`: set to `"2026-12"` once a story meets this standard.
+
+Paragraphs inside a field are separated by `\n`. In `steal`, each lesson is its own line and starts with a short bold-free lead phrase followed by a colon, e.g. `Find the hidden ritual: ...`.
+
+## Checklist before a story goes live
+
+- [ ] Could a stranger to this brand, country and industry follow every sentence?
+- [ ] Every person, event, festival, product and term explained on first mention?
+- [ ] Context comes before the campaign?
+- [ ] Every number has a source and a label (confirmed / company-reported)?
+- [ ] No invented quotes, figures or details; unverifiable points are in `flags`?
+- [ ] "Why it worked" explains the thinking, not just the events?
+- [ ] At least two practical lessons in "What you can steal"?

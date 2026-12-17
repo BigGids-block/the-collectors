@@ -761,8 +761,9 @@ $('track').innerHTML=fr+fr.replace(/<div class="frame/g,'<div aria-hidden="true"
 {
 const quiet=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const MAX=matchMedia('(max-width:600px)').matches?3:6;let live=0;
-const src=id=>`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&disablekb=1&modestbranding=1&rel=0&iv_load_policy=3&fs=0`;
-const on=f=>{if(f.querySelector('.vid')||live>=MAX)return;live++;const v=document.createElement('iframe');v.className='vid';v.tabIndex=-1;v.title='';v.setAttribute('aria-hidden','true');v.allow='autoplay; encrypted-media';v.src=src(f.dataset.yt);v.addEventListener('load',()=>setTimeout(()=>v.classList.add('on'),1200));f.querySelector('img').after(v)};
+const src=id=>`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&disablekb=1&modestbranding=1&rel=0&iv_load_policy=3&fs=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+const on=f=>{if(f.querySelector('.vid')||live>=MAX)return;live++;const v=document.createElement('iframe');v.className='vid';v.tabIndex=-1;v.title='';v.setAttribute('aria-hidden','true');v.allow='autoplay; encrypted-media';v.src=src(f.dataset.yt);v.addEventListener('load',()=>{const hi=()=>{try{v.contentWindow.postMessage(JSON.stringify({event:'listening',id:f.dataset.yt,channel:'widget'}),'*')}catch(e){}};hi();setTimeout(hi,800);setTimeout(hi,2500)});f.querySelector('img').after(v)};
+addEventListener('message',e=>{if(!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname))return;let d;try{d=JSON.parse(e.data)}catch(x){return}const st=d&&(d.event==='onStateChange'?d.info:d.info&&d.info.playerState);if(typeof st!=='number')return;document.querySelectorAll('#track .vid').forEach(v=>{if(v.contentWindow===e.source)v.classList.toggle('on',st===1)})});
 const off=f=>{const v=f.querySelector('.vid');if(v){v.remove();live--}};
 if(!quiet&&'IntersectionObserver' in window){const clipIO=new IntersectionObserver(es=>{es.filter(e=>!e.isIntersecting).forEach(e=>off(e.target));es.filter(e=>e.isIntersecting).forEach(e=>on(e.target))},{threshold:.2});document.querySelectorAll('#track .frame').forEach(f=>clipIO.observe(f))}
 }

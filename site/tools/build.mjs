@@ -1,5 +1,5 @@
-// Build for Cloudflare Pages (run with `npm run build` inside site/):
-// 1. copies the static site into dist/ (the folder Cloudflare publishes)
+// Build for Cloudflare (run with `npm run build` inside site/):
+// 1. copies the static site into dist/ (the folder Cloudflare serves)
 // 2. turns stories.json into lib/library.generated.mjs for the AI Strategist function
 import { readFileSync, writeFileSync, rmSync, mkdirSync, cpSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -8,7 +8,7 @@ import { buildLibrary } from "../lib/strategist-core.mjs";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(site, "dist");
-const SKIP = new Set(["dist", "functions", "lib", "tools", "node_modules", "netlify", "package.json", "package-lock.json", ".gitignore"]);
+const SKIP = new Set(["dist", "lib", "tools", "node_modules", "package.json", "package-lock.json", "worker.js", "wrangler.jsonc"]);
 
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist);

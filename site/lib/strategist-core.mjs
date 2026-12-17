@@ -1,6 +1,5 @@
-// The Collectors AI Strategist: shared logic used by the Cloudflare Pages Function
-// (site/functions/api/strategist.js). A founder says what they are building; Claude reads
-// the whole library of stories and returns three proven angles, each tied to a real story.
+// The Collectors AI Strategist, used by the Cloudflare Worker (site/worker.js).
+// A founder says what they are building; Claude reads the whole library of stories and returns three proven angles, each tied to a real story.
 import Anthropic from "@anthropic-ai/sdk";
 
 export const DEFAULT_MODEL = "claude-opus-5-5";

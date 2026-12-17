@@ -1,7 +1,7 @@
-# Hosting moved to Cloudflare Pages on 2026-12-17 (Netlify paused the site at its usage limit).
-# Cloudflare settings: root directory "site", build command "npm run build", output "dist".
+# Hosting moved to Cloudflare (Workers with static assets) on 2026-12-17: Netlify paused the site.
+# Cloudflare settings live in site/wrangler.jsonc (root directory "site", build "npm run build").
 # This file is kept so a Netlify deploy, if ever re-enabled, builds the same static site.
-# The AI Strategist runs only on Cloudflare (site/functions/api/strategist.js); elsewhere the
+# The AI Strategist runs only on Cloudflare (site/worker.js); elsewhere the
 # page falls back to its built-in matcher.
 [build]
   base = "site"

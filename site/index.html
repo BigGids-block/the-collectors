@@ -511,6 +511,37 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
 @media(max-width:860px){.ac,.ac .more{grid-template-columns:minmax(0,1fr)}}
 .sg-foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:560px){.sgc .two-in{grid-template-columns:minmax(0,1fr)}}
+
+/* Latest: coverflow shelf */
+.cf{position:relative;margin-top:44px;height:470px;perspective:1800px;outline:0;touch-action:pan-y}
+.cf-stage{position:absolute;inset:0;transform-style:preserve-3d}
+.cf-card{position:absolute;left:50%;top:0;width:min(860px,86vw);height:440px;margin-left:calc(min(860px,86vw)/-2);display:grid;grid-template-columns:38% 1fr;border-radius:22px;overflow:hidden;background:var(--card,#fbfaf8);box-shadow:0 30px 70px rgba(19,18,16,.16),inset 0 0 0 1px var(--edge,#fff);transition:transform .7s var(--ease),opacity .5s,filter .5s;cursor:pointer;will-change:transform;backface-visibility:hidden}
+.cf-card.on{cursor:default}
+.cf-txt{background:var(--card,#fbfaf8)}.cf-card:not(.on) .cf-txt{opacity:0}.cf-card:not(.on){box-shadow:0 20px 50px rgba(19,18,16,.18),inset 0 0 0 1px rgba(255,255,255,.25)}
+.cf-card:not(.on){filter:saturate(.8)}
+.cf-art{position:relative;padding:28px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.cf-art::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 20% 0%,rgba(255,255,255,.28),transparent 60%);pointer-events:none}
+.cf-card.k0,.cf-art.a0{background:linear-gradient(165deg,#ff7a3d,#b8320a 55%,#4a1404)}.cf-card.k1,.cf-art.a1{background:linear-gradient(165deg,#4aa3ff,#1559b8 55%,#0a2148)}.cf-card.k2,.cf-art.a2{background:linear-gradient(165deg,#45c26b,#1b7a37 55%,#0a2b15)}.cf-card.k3,.cf-art.a3{background:linear-gradient(165deg,#ffc95a,#c98410 55%,#4f3204)}.cf-card.k4,.cf-art.a4{background:linear-gradient(165deg,#9c87ff,#5a3fd6 55%,#1f155a)}
+.cf-art .yr{font:500 14px var(--disp);letter-spacing:.04em;opacity:.85;position:relative;z-index:1}
+.cf-art .bn{font:600 clamp(34px,4.4vw,54px)/.95 var(--disp);letter-spacing:-.035em;position:relative;z-index:1;word-break:break-word}
+.cf-art .sc{font-size:13px;opacity:.85;position:relative;z-index:1}
+.cf-txt{padding:38px 40px 32px;display:flex;flex-direction:column;gap:18px;transition:opacity .5s;min-width:0}
+.cf-txt .chips{display:flex;gap:8px;flex-wrap:wrap}
+.cf-txt h3{font:500 clamp(22px,2.3vw,29px)/1.18 var(--disp);letter-spacing:-.02em;color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.cf-txt .feel{font-size:16px;line-height:1.55;color:var(--body);padding-left:14px;border-left:2px solid var(--bl);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cf-txt .feel small{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px;letter-spacing:.02em}
+.cf-txt .go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px}
+.cf-txt .go .btn{min-height:44px}
+.cf-ctl{display:flex;align-items:center;justify-content:center;gap:6px;margin:18px auto 0;width:max-content;max-width:100%;padding:6px;border-radius:999px;background:var(--glass,rgba(255,255,255,.55));backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:var(--gshadow),inset 0 0 0 1px var(--edge,#fff)}
+.cf-btn{width:40px;height:40px;border-radius:50%;border:0;background:var(--sand);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s var(--ease)}
+.cf-btn:hover{transform:scale(1.08)}
+.cf-now{min-width:220px;text-align:center;font-size:15px;color:var(--ink);padding:0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
+.cf-now small{color:var(--muted);margin-left:8px}
+.cf-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.cf-dots button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;transition:width .4s var(--ease),background .3s}
+.cf-dots button.on{width:22px;border-radius:99px;background:var(--ink)}
+@media(max-width:700px){.cf{height:560px}.cf-card{height:540px;grid-template-columns:1fr;grid-template-rows:150px 1fr}.cf-art{padding:20px}.cf-art .bn{font-size:34px}.cf-txt{padding:22px 22px 22px;gap:14px}.cf-txt h3{font-size:21px}.cf-txt .feel{font-size:15px}.cf-now{min-width:0}}
+@media(prefers-reduced-motion:reduce){.cf-card{transition:none}}
 </style>
 </head>
 <body>
@@ -609,7 +640,9 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
 
   <section class="band"><div class="wrap">
     <div class="head"><div><span class="kick t4">Latest in the archive</span><h2>Work that people believed.</h2></div><a class="btn light" href="#browse" id="allBtn">See all stories →</a></div>
-    <div class="grid" id="latest"></div>
+    <div class="cf" id="latest" tabindex="0" aria-roledescription="carousel" aria-label="Latest stories"><div class="cf-stage" id="cfStage"></div></div>
+    <div class="cf-ctl"><button class="cf-btn" id="cfPrev" aria-label="Previous story">‹</button><span class="cf-now" id="cfNow"></span><button class="cf-btn" id="cfNext" aria-label="Next story">›</button></div>
+    <div class="cf-dots" id="cfDots"></div>
   </div></section>
 
   <section class="band sand"><div class="wrap">
@@ -823,6 +856,22 @@ try{saved=JSON.parse(localStorage.getItem('tc-saved')||'[]')}catch(e){saved=[]}
 const persist=()=>{try{localStorage.setItem('tc-saved',JSON.stringify(saved))}catch(e){}$('savedN').hidden=!saved.length;$('savedN').textContent=saved.length};
 persist();
 
+const coverflow=L=>{const st=$('cfStage'),box=$('latest');if(!st)return;let i=0;
+  const bn=b=>b.replace(/\s*\(.*?\)\s*/g,' ').split(/\s*\/\s*/)[0].trim();
+  st.innerHTML=L.map((s,k)=>`<article class="cf-card k${pal(s.sector)}" data-k="${k}" aria-label="${esc(s.brand)}"><div class="cf-art a${pal(s.sector)}"><span class="yr">${s.year}</span><span class="bn">${esc(bn(s.brand))}</span><span class="sc">${esc(s.sector)}</span></div><div class="cf-txt"><div class="chips"><span class="chip">${esc(s.type)}</span><span class="chip${s.status==='Verified'?' v':''}">${esc(s.status)}</span></div><h3>${esc(s.title)}</h3>${s.feel?`<p class="feel"><small>What it made people feel</small>“${esc(s.feel)}”</p>`:''}<div class="go"><a class="btn dark" href="#story-${esc(s.id)}" tabindex="-1">Read the story →</a><span>${s.nsrc} ${s.nsrc===1?'source':'sources'}</span></div></div></article>`).join('');
+  $('cfDots').innerHTML=L.map((s,k)=>`<button aria-label="Story ${k+1}: ${esc(bn(s.brand))}"></button>`).join('');
+  const cards=[...st.children],dots=[...$('cfDots').children];
+  const lay=()=>{const m=innerWidth<700,W=cards[0].offsetWidth;cards.forEach((c,k)=>{const d=k-i,a=Math.abs(d),sg=Math.sign(d);
+    const x=a?sg*(W*(m?.62:.5)+(a-1)*(m?24:46)):0,ry=a?-sg*(m?40:58):0,sc=a?.88-(a-1)*.03:1,z=a?-160-a*40:0;
+    c.style.transform=`translateX(${x}px) translateZ(${z}px) rotateY(${ry}deg) scale(${sc})`;c.style.zIndex=50-a;c.style.opacity=a>(m?2:4)?0:1;c.style.pointerEvents=a>(m?2:4)?'none':'';c.classList.toggle('on',!a);c.setAttribute('aria-hidden',a?'true':'false');c.querySelector('a').tabIndex=a?-1:0});
+    dots.forEach((d,k)=>d.classList.toggle('on',k===i));const s=L[i];$('cfNow').innerHTML=`${esc(bn(s.brand))}<small>${i+1} / ${L.length}</small>`};
+  const go=n=>{i=(n+L.length)%L.length;lay()};
+  cards.forEach((c,k)=>c.addEventListener('click',e=>{if(box._sw){box._sw=0;e.preventDefault();return}if(k!==i){e.preventDefault();go(k)}else if(!e.target.closest('a'))location.hash='story-'+L[k].id}));
+  dots.forEach((d,k)=>d.addEventListener('click',()=>go(k)));
+  $('cfPrev').onclick=()=>go(i-1);$('cfNext').onclick=()=>go(i+1);
+  box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
+  let sx=null;box.addEventListener('pointerdown',e=>{sx=e.clientX});box.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){box._sw=1;setTimeout(()=>box._sw=0,50);go(i+(dx<0?1:-1))}});
+  addEventListener('resize',lay);lay()};
 const card=s=>{const p=pal(s.sector);return `<a class="st" href="#story-${esc(s.id)}"><div class="top"><span class="mono p${p}">${esc(initials(s.brand))}</span><div class="chips"><span class="chip">${s.year}</span><span class="chip${s.status==='Verified'?' v':''}">${esc(s.status)}</span></div></div><span class="br">${esc(s.brand)}</span><h3>${esc(s.title)}</h3><p class="ev">${esc(s.ev.split('\n')[0])}</p><div class="ft"><span>${esc(s.sector)}</span><span>${s.nsrc} ${s.nsrc===1?'source':'sources'}</span></div></a>`};
 const tplHtml=t=>esc(t).replace(/\[([^\]]+)\]/g,'<mark>$1</mark>');
 const tplPlain=t=>t.replace(/\[([^\]]+)\]/g,'$1');
@@ -987,7 +1036,7 @@ const drawHome=()=>{
   $('allBtn').textContent=`See all ${S.length} stories →`;
   const s=S[lagosDay()%S.length];
   $('sotd').innerHTML=`<article class="sotd"><div class="art"><span>${esc(s.brand)}</span><b>${s.year}</b><span>${esc(s.sector)} · ${s.nsrc} sources</span></div><div class="txt"><div class="chips"><span class="chip">${esc(s.status)}</span><span class="chip">${esc(s.type)}</span></div><h3>${esc(s.title)}</h3><p class="muted">Told in ${esc(s.told)}</p><div class="next"><small>What happened next</small><p style="margin-top:4px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">${esc(s.ev.split('\n')[0])}</p></div><a class="btn dark" style="align-self:flex-start" href="#story-${esc(s.id)}">Read the story →</a></div></article>`;
-  $('latest').innerHTML=S.slice(0,6).map(card).join('');
+  coverflow(S.slice(0,8));
   eraBars($('homeEras'));
   const top=[...ERAS].map(e=>[e,S.filter(s=>eraOf(s.year)===e[0]).length]).sort((a,b)=>b[1]-a[1]);
   $('eraNote').textContent=`${top[0][0][1]} and ${top[1][0][1]} hold ${top[0][1]+top[1][1]} stories between them; the oldest was told in ${lo}.`;

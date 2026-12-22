@@ -77,3 +77,7 @@ Every number must already be in the story's text. No figures worth showing? Use 
 - [ ] "Why it worked" explains the thinking, not just the events?
 - [ ] At least two practical lessons in "What you can steal"?
 - [ ] Visual summary added to `site/visuals.json`, and `npm run check` passes?
+
+## Adding new stories
+
+Write each one as a complete JSON object, one per line, in `editorial/new-stories/<date>.jsonl`, then run `python3 scripts/editorial/add.py`. It puts new stories first within their year. The site treats the newest year in the archive and the year before it as "Fresh", so nothing else needs changing.

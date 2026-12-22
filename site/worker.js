@@ -5,7 +5,6 @@
 // Secret needed in Cloudflare (Settings > Variables and Secrets): ANTHROPIC_API_KEY.
 import { handleStrategist } from "./lib/strategist-core.mjs";
 import library from "./lib/library.generated.mjs";
-import { handleMcp } from "./lib/mcp.mjs";
 
 // Light per-visitor limit (6 a minute) so nobody can drain the API key.
 // It lives in one Cloudflare instance's memory, so it is best effort, not exact.
@@ -40,6 +39,8 @@ export default {
       if (tooMany(request.headers.get("cf-connecting-ip") || "anon", 120, mcpHits)) {
         return withCors(new Response(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32000, message: "Too many requests, slow down." } }), { status: 429, headers: { "content-type": "application/json" } }));
       }
+      // Loaded on first use, so the rest of the site starts as fast as before.
+      const { handleMcp } = await import("./lib/mcp.mjs");
       return withCors(await handleMcp(request));
     }
     return env.ASSETS.fetch(request);

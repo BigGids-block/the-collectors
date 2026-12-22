@@ -873,6 +873,7 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="match.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1193,35 +1194,21 @@ const EXAMPLES=["An AI agent that books meetings for sales teams","A stablecoin 
 let sgInit=false,sgPending='',sgBusy=false;
 const STOP=new Set('a an the and or for of to in on with my our your is are it its that this who what we i me be by at as from into app tool platform product build building built make makes help helps people users user using use new like than not but they them their'.split(' '));
 const words=t=>String(t||'').toLowerCase().match(/[a-z0-9]+/g)||[];
-const TECH=/\b(ai|agent|agents|llm|gpt|model|crypto|token|onchain|wallet|defi|stablecoin|blockchain|web3|nft|saas|api|software|startup|app|dev|developer|code)\b/i;
-const HINTS=[[/Fintech|Finance/,/\b(pay|pays|payment|payments|wallet|bank|banking|money|stablecoin|stablecoins|crypto|defi|lend|lending|loan|invest|investing|fintech|card|remit|remittance|savings|trading|token|onchain|bitcoin|ethereum|usdc)\b/],[/Health/,/\b(health|doctor|doctors|patient|patients|clinic|medical|medicine|fitness|therapy|wellness|nurse|hospital)\b/],[/Education/,/\b(learn|learning|student|students|school|course|courses|tutor|teach|teaching|education)\b/],[/Retail|Consumer/,/\b(shop|store|ecommerce|retail|commerce|brand|dtc|marketplace|sellers?)\b/],[/Entertainment|Media/,/\b(game|games|gaming|music|film|video|art|artists?|creators?|discord|podcast|content|newsletter|community)\b/],[/Food/,/\b(food|restaurant|coffee|drink|recipe|meal|meals|grocery)\b/],[/Travel/,/\b(travel|hotel|flights?|trip|trips|booking)\b/],[/Technology|Fintech/,/\b(ai|agent|agents|llm|gpt|model|models|software|saas|api|developer|developers|code|coding|data|automation|startup|chip|chips)\b/]];
 const TYPELINE={"Identity":"Sell who they become","Rebellion/enemy":"Pick a common enemy","Belonging/tribe":"Give them a tribe to join","Community lore":"Build lore your users retell","Underdog":"Be the underdog, out loud","Demystify the complex":"Make the complex obvious","Before and after":"Show the before and after","Curiosity gap":"Open a curiosity gap","Hope/optimism":"Sell the hopeful future","Fear/protection":"Protect them from a real fear","Vision/mission":"Recruit them into a mission"};
-let DF=null;
-const quickMatch=(product,audience)=>{
-  const text=product+' '+audience;
-  const q=[...new Set(words(text).filter(w=>w.length>2&&!STOP.has(w)))];
-  const docs=S.map(s=>({title:words(s.title+' '+s.brand),ctx:words(s.brandIntro+' '+s.context+' '+s.who),why:words(s.why+' '+s.steal+' '+s.belief),cai:words(s.cryptoAi)}));
-  if(!DF){DF={};docs.forEach(d=>new Set([...d.title,...d.ctx,...d.why,...d.cai]).forEach(w=>DF[w]=(DF[w]||0)+1))}
-  const idf=w=>Math.log(1+S.length/(1+(DF[w]||Object.keys(DF).filter(k=>w.length>4&&k.startsWith(w.slice(0,5))).reduce((a,k)=>a+DF[k],0))));
-  const secs=HINTS.filter(([,re])=>re.test(text)).map(([sec])=>sec);
-  const tech=TECH.test(text);
-  const scored=S.map((s,k)=>{const d=docs[k];let sc=0;
-    for(const w of q){const m=x=>x.some(y=>y===w||(w.length>4&&y.startsWith(w.slice(0,5))));const f=idf(w);if(m(d.title))sc+=1.6*f;if(m(d.why))sc+=1.1*f;if(m(d.ctx))sc+=.8*f;if(m(d.cai))sc+=(tech?1.3:.6)*f}
-    if(secs.some(re=>re.test(s.sector)))sc+=5;
-    if(tech&&s.cryptoAi)sc+=.5;
-    if(/Nonprofit/.test(s.sector)&&!secs.length)sc-=1;if(/Nonprofit/.test(s.sector)&&secs.length)sc-=3;
-    if(s.year<1950)sc-=1.5;if(tech&&s.year<1990)sc-=2.5;
-    sc+=Math.min(s.nsrc,6)*.15+(s.status==='Verified'?.5:0);return [s,sc]}).sort((a,b)=>b[1]-a[1]);
-  const pick=[],types=new Set();
-  for(const [s] of scored){if(pick.length===3)break;if(!types.has(s.type)){pick.push(s);types.add(s.type)}}
-  return {pick,pool:scored.slice(0,10).map(x=>x[0]).filter(s=>!pick.includes(s)).slice(0,5)}};
+const quickMatch=(product,audience)=>{const r=window.TCMatch.match(S,product,audience);return {...r,pick:r.pick.map(p=>p.story),why:r.pick.map(p=>p.transfer)}};
+const SELLS={business:'selling to businesses and professionals',consumer:'selling to consumers',developer:'selling to developers',creator:'selling to creators',public:'asking the public for support'};
+const fitNote=r=>{const Q=r.query,who=Q.customer?SELLS[Q.customer]:'';
+  if(r.fit==='unknown')return `I couldn't tell what kind of business this is, so these are broad picks. Say what it is and who pays for it (for example "a bookkeeping service for restaurants") for a closer match.`;
+  const as=`Reading this as ${/^[aeiou]/i.test(Q.label)?'an':'a'} ${esc(Q.label)}${who?`, ${who}`:''}${Q.problemLabel?`. The job: ${esc(Q.problemLabel)}`:''}.`;
+  if(r.fit==='close')return `${as} These stories come from businesses like yours, picked for the mechanism that fits.`;
+  return `${as} <b>Honest note: the library has no story from a business quite like yours yet.</b> These come from ${r.fit==='partial'?'nearby':'other'} industries, picked because the mechanism transfers. Steal the move, not the details.`};
 
 const libLine=s=>`[${s.id}] ${s.brand.replace(/\s*\(.*\)/,'')} (${s.year}), ${s.type}: ${cutT(s.title,150)}\n  Why it worked: ${cutT(s.why,230)}\n  The move: ${cutT(stealLines(s).join(' '),200)}${s.cryptoAi?`\n  For tech/crypto/AI: ${cutT(s.cryptoAi,160)}`:''}`;
 const strategistPrompt=(product,audience,stories)=>`You are The Collectors AI Strategist. The Collectors (${SITE}) is a library of real, sourced brand stories that made people buy. Its view: great products don't sell themselves, stories do.
 
 I'm building: ${product}${audience?`\nIt's for: ${audience}`:''}
 
-From the stories below, pick the three whose mechanism fits my product best (three different mechanisms) and show me how to steal each one. For each angle give me:
+First, in one or two lines, say what kind of business this is, who pays for it, and the hardest thing it has to make people believe. Then, from the stories below, pick the three whose mechanism answers that problem best (three different mechanisms). Judge fit on business model, customer and problem, not on shared words or on how famous the brand is, and prefer recent stories when two fit equally. If none of these stories comes from a business like mine, say so plainly and explain why each mechanism still transfers. For each angle give me:
 - the mechanism, in one line
 - the story it comes from, and why it fits my product
 - the move, specific to my product
@@ -1250,11 +1237,12 @@ const drawAngles=(read,list,note)=>{
   $('sgAll').addEventListener('click',()=>copy(list.map(([s,a],i)=>`ANGLE ${i+1}: ${a.mechanism}\nFrom: ${s.brand} (${s.year}), ${SITE}/#story-${s.id}\n${a.whyItFits?`Why it fits: ${a.whyItFits}\n`:''}The move: ${a.theMove}${a.headline?`\nHeadline: ${a.headline}`:''}${a.firstPost?`\nFirst post:\n${a.firstPost}`:''}`).join('\n\n'),'All three angles copied'));
   $('sgAgain').addEventListener('click',()=>{$('sgP').value='';$('sgA').value='';sgOut('');window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('sgP').focus(),300)})};
 
-const drawQuick=(product,audience)=>{const {pick,pool}=quickMatch(product,audience);
-  const list=pick.map(s=>[s,{mechanism:TYPELINE[s.type]||s.type,whyItFits:cutT(s.why,240),theMove:stealLines(s)[0]||'',headline:'',firstPost:''}]);
-  list.forEach(([s,a])=>{if(s.cryptoAi)a.theMove+=' '+s.cryptoAi.charAt(0).toUpperCase()+s.cryptoAi.slice(1)});
+const drawQuick=(product,audience)=>{const r=quickMatch(product,audience),{pick,pool}=r;
+  const tech=r.query.kinds.some(k=>['software','ai','crypto'].includes(k));
+  const list=pick.map((s,i)=>[s,{mechanism:TYPELINE[s.type]||s.type,whyItFits:r.why[i]+' What happened: '+cutT(s.why,200),theMove:stealLines(s)[0]||'',headline:'',firstPost:''}]);
+  if(tech)list.forEach(([s,a])=>{if(s.cryptoAi)a.theMove+=' '+s.cryptoAi.charAt(0).toUpperCase()+s.cryptoAi.slice(1)});
   const full=strategistPrompt(product,audience,pick.concat(pool));
-  drawAngles('',list,`Quick match: these three were picked by matching your words against the library. For angles written around your product, with headlines and first posts, <a href="${toClaude(full)}" target="_blank" rel="noopener">open the full Strategist prompt in Claude ↗</a> or <a href="#" id="sgCopyFull">copy it</a>.`);
+  drawAngles('',list,`${fitNote(r)}<br>This is the quick match. For angles written around your product, with headlines and first posts, <a href="${toClaude(full)}" target="_blank" rel="noopener">open the full Strategist prompt in Claude ↗</a> or <a href="#" id="sgCopyFull">copy it</a>.`);
   $('sgCopyFull').addEventListener('click',e=>{e.preventDefault();copy(full,'Strategist prompt copied')})};
 
 const STEPS=['Reading every story in the library…','Matching mechanisms to what you\'re building…','Writing your three angles…','Almost there: checking each angle against its source story…'];
@@ -1275,7 +1263,8 @@ const runStrategist=async(product,audience)=>{if(sgBusy)return;sgBusy=true;sgLas
     if(!out)throw new Error(err||'empty');
     const list=out.angles.map(a=>[BY[a.storyId],a]).filter(x=>x[0]);
     if(!list.length)throw new Error('empty');
-    bar(100);done();drawAngles(out.read,list,'Written by Claude from the stories in the library. Each angle links to its source story, so you can check the original.');
+    const far=list.filter(([,a])=>a.fit==='transfer').length;
+    bar(100);done();drawAngles(out.read,list,(far?`<b>Honest note: ${far===list.length?'none of these stories comes':far===1?'one of these stories doesn\'t come':'two of these stories don\'t come'} from a business like yours.</b> ${far===1?'It was':'They were'} picked because the mechanism transfers. `:'')+'Written by Claude from the stories in the library. Each angle links to its source story, so you can check the original.');
   }catch(e){done();drawQuick(product,audience)}
   const top=$('sgOut').getBoundingClientRect().top+scrollY-90;window.scrollTo({top,behavior:'smooth'})};
 

@@ -11,12 +11,15 @@ const cut = (s, n) => {
 
 // Turns stories.json into the compact library text Claude reads. Runs at build time
 // (tools/build.mjs), so the function never has to parse the 1 MB JSON per request.
-export function buildLibrary(stories) {
+// kindOf (from match.js) labels each story with the kind of business it was and who it sold to,
+// so Claude can judge fit on business model and customer, not on shared words.
+export function buildLibrary(stories, kindOf) {
   const ids = stories.map((s) => s.id);
   const text = stories
     .map((s) =>
       [
         `[${s.id}] ${s.brand} (${s.year}) · ${s.type} · ${s.sector}`,
+        kindOf ? `  business: ${kindOf(s)}` : "",
         `  story: ${cut(s.title, 200)}`,
         `  why it worked: ${cut(s.why, 260)}`,
         `  the move: ${cut(String(s.steal || "").split("\n").join(" / "), 260)}`,
@@ -31,6 +34,13 @@ const SYSTEM = `You are The Collectors AI Strategist. The Collectors (readthecol
 
 A founder tells you what they are building. Pick the three stories from the library below whose underlying mechanism fits their product best, and show them exactly how to steal each one.
 
+How to choose (do this before you pick anything):
+1. Work out the founder's business model (agency, SaaS, consumer brand, marketplace, protocol, local shop and so on), who pays, and the hardest thing they must make people believe (trust, standing out in a crowded market, understanding something new, switching from an incumbent, joining a community).
+2. Pick stories whose mechanism answers that problem for that kind of customer. Each story's "business" line says what kind of business it was and who it sold to: use it.
+3. Never pick a story because it shares a word with the brief, or because it is a famous tech or AI launch. ChatGPT is not a fit for a marketing agency just because both involve marketing or AI.
+4. When two stories fit equally, prefer the more recent one: founders want moves that work in today's market.
+5. Many founders build things the library has no close story for. Then say so plainly in "read", set fit to "transfer" on those angles, and make whyItFits say why the mechanism carries over despite the different industry. Honest beats forced.
+
 Rules:
 - Use only stories from the library, by their exact [id]. Never invent a story, brand, figure or quote.
 - Pick three different mechanisms (different story types where possible). Prefer the mechanism that fits over the famous brand.
@@ -41,7 +51,8 @@ Rules:
 - Keep it tight. whyItFits: one or two short sentences. theMove: two or three sentences, the concrete step for their product, under 60 words.
 - headline: one line they could launch with (under 14 words).
 - firstPost: a ready-to-post launch post for X or LinkedIn, 50 to 90 words, in a plain human voice, no hashtags, no emojis.
-- read: one or two sentences on what the founder is really selling (the belief people must buy before they buy the product).
+- read: one or two sentences: what kind of business this is and who pays, then what the founder is really selling (the belief people must buy before they buy the product). If no story is a close match, say so here.
+- fit: "close" when the story comes from a similar business or customer, "transfer" when only the mechanism carries over.
 
 THE LIBRARY`;
 
@@ -56,9 +67,10 @@ const SCHEMA = {
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["storyId", "mechanism", "whyItFits", "theMove", "headline", "firstPost"],
+        required: ["storyId", "fit", "mechanism", "whyItFits", "theMove", "headline", "firstPost"],
         properties: {
           storyId: { type: "string" },
+          fit: { type: "string", enum: ["close", "transfer"] },
           mechanism: { type: "string" },
           whyItFits: { type: "string" },
           theMove: { type: "string" },

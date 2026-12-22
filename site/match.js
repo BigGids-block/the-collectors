@@ -11,7 +11,7 @@
 
   // Kinds of business. `q` is tested on what the founder typed, `s` on a story's brand intro.
   const KINDS = {
-    pro: { label: "agency or professional service", q: /\b(agency|agencies|consultancy|consulting|consultants?|firm|done[- ]for[- ]you|outsourc\w*|fractional|recruit\w*|staffing|law|lawyers?|legal|accounting|accountants?|bookkeep\w*|advisory|freelancers? (who|that)|studio that|we (design|build|run|manage))\b/, s: /\b(advertising agency|consultancy|law firm)\b/ },
+    pro: { label: "agency or professional service", q: /\b(agency|agencies|consultancy|consulting|consultants?|firm|done[- ]for[- ]you|outsourc\w*|fractional|recruit\w*|staffing|law|lawyers?|legal|accounting|accountants?|bookkeep\w*|advisory|freelancers? (who|that)|studio that|we (design|build|run|manage))\b/, s: /\b(is an? (advertising|creative|marketing|design) agency|half advertising agency|consultancy|law firm|accounting (and advisory )?firms|small studio)\b/ },
     service: { label: "subscription service (telecom, insurance and the like)", q: /\b(telecom|mobile network|isp|broadband|insurance|subscription|membership)\b/, s: /\b(insurance compan\w*|insurers?|mobile network|mobile phone brand|telecoms?|pay-tv|airline|operator)\b/ },
     software: { label: "software company", q: /\b(saas|software|app|apps|platform|tool|tools|api|apis|sdk|dashboard|plugin|extension|crm|database|databases|devtools?|open[- ]source|infrastructure|no[- ]code|website builder)\b/, s: /\b(software|\bapp\b|website|search (engine|company)|online|design tool|chat app|technology company)\b/ },
     ai: { label: "AI product", q: /\b(ai|a\.i\.|llm|llms|gpt|agent|agents|agentic|chatbot|copilot|machine learning)\b/, s: /\b(artificial intelligence|language models?|image generator)\b/ },
@@ -27,11 +27,11 @@
     cause: { label: "nonprofit, cause or campaign", q: /\b(nonprofit|non-profit|charity|ngo|cause|movement|foundation|donat\w*|volunteer\w*|petition|activis\w*|political|election|plants? trees)\b/, s: null },
   };
   // A few stories sold to businesses, which the intro alone doesn't make obvious.
-  const B2B = new Set(["state-street-global-advisors-2017", "goel-tmt-2026", "sign-2021", "australian-lamb-mla-2024"]);
+  const B2B = new Set(["genre-ai-kalshi-2025", "state-street-global-advisors-2017", "goel-tmt-2026", "sign-2021", "australian-lamb-mla-2024"]);
   const TECHKINDS = ["software", "ai", "crypto"];
   // Kinds of business close enough that a story from one usually transfers to the other.
   const NEAR = { pro: ["software", "finance", "service"], service: ["finance", "shop", "pro"], software: ["ai", "crypto", "market"], ai: ["software"], crypto: ["finance", "software"], finance: ["crypto", "service"], goods: ["shop"], shop: ["goods", "service"], market: ["software", "shop"], media: ["cause"], health: ["goods"], education: ["media"], hardware: ["goods", "software"], cause: ["media"] };
-  const firstSentence = (t) => String(t || "").replace(/\s*\([^)]*\)/g, "").split(/(?<=[a-z)'])\. /)[0].slice(0, 300).toLowerCase();
+  const firstSentence = (t) => String(t || "").replace(/\s*\([^)]*\)/g, "").split(/(?<=[a-z)'])\. /).slice(0, 2).join(". ").slice(0, 420).toLowerCase();
 
   const BIZ = /\b(b2b|doctors|clinics|hospitals|dentists|lawyers|law firms|accountants|landlords|realtors|teachers|schools|businesses|companies|company|teams?|enterprises?|enterprise|startups?|founders?|smbs?|sme|smes|small business\w*|brands|clients?|agencies|sales|marketers|marketing teams|hr|recruiters|operators|retailers|restaurants|merchants|advertisers|investors|institutions|employers)\b/;
   const DEV = /\b(developers?|devs?|engineers?|builders?|programmers?|api|sdk)\b/;
@@ -91,7 +91,7 @@
     if (kinds.has("service") && kinds.has("software") && /mobile|telecom/.test(intro)) kinds.delete("software");
     let customer = "consumer";
     if (kinds.has("cause")) customer = "public";
-    else if (B2B.has(s.id) || /\b(for businesses|to businesses|for companies|advertisers|institutional investors|b2b)\b/.test(intro)) customer = "business";
+    else if (B2B.has(s.id) || /\b(businesses|for companies|advertisers|institutional investors|b2b|business contracts|finance teams|data teams|firms)\b/.test(intro)) customer = "business";
     else if (/\b(developers|programmers)\b/.test(intro) || s.id === "ethereum-2014") customer = "developer";
     return { kinds: [...kinds], customer };
   }

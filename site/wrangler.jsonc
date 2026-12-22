@@ -1,0 +1,14 @@
+// readthecollectors.com on Cloudflare Workers (static assets + the AI Strategist).
+// Cloudflare build settings: root directory "site", build command "npm run build",
+// deploy command "npx wrangler deploy".
+{
+  "name": "the-collectors",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}

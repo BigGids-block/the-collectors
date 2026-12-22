@@ -1,0 +1,18 @@
+{
+  "name": "readthecollectors-site",
+  "private": true,
+  "type": "module",
+  "description": "readthecollectors.com: a static site plus the AI Strategist (Cloudflare Worker).",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/check-visuals.mjs",
+    "dev": "node tools/build.mjs && wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.175.0"
+  }
+}

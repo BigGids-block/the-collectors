@@ -73,8 +73,6 @@ nav.open .sheet{display:block}
 .hstats b{display:block;font-family:var(--disp);font-size:34px;color:var(--ink);font-weight:500;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
 .hstats small{font-size:14px;color:var(--muted)}
 .reel{margin:72px -4vw 0;transform:rotate(-2.5deg);background:#161616;padding:30px 0;position:relative}
-.reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:12px;background:radial-gradient(circle,#fff 3.5px,transparent 4px) 0 0/34px 12px}
-.reel::before{top:9px}.reel::after{bottom:9px}
 .track{display:flex;gap:16px;width:max-content;animation:roll 80s linear infinite}
 .reel:hover .track,.reel:focus-within .track{animation-play-state:paused}
 @keyframes roll{to{transform:translateX(-50%)}}
@@ -192,7 +190,6 @@ mark{background:#ffe1d3;color:#d63f00;padding:1px 7px;border-radius:6px;font-wei
 .sv{background:#fff;border-radius:16px;height:190px;padding:20px;box-shadow:inset 0 0 0 1px var(--soft);display:flex;flex-direction:column;gap:8px;justify-content:center;margin-bottom:24px}
 .pill{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--paper);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--ink)}
 .pill small{font-size:13px;color:var(--muted)}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px}
 .steps h3{margin-bottom:8px}
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
@@ -330,9 +327,8 @@ footer{padding:72px 0 40px}
 [data-theme=dark] .g2{background:linear-gradient(160deg,#152b45,#0d1c30)}
 [data-theme=dark] .g3{background:linear-gradient(160deg,#3a3014,#28200b)}
 [data-theme=dark] .g4{background:linear-gradient(160deg,#272047,#1a1531)}
-[data-theme=dark] .p0{background:#3a2219}[data-theme=dark] .p3{background:#3a3014}[data-theme=dark] .p4{background:#272047}
+[data-theme=dark] .mono:is(.p1){background:#16293c}[data-theme=dark] .mono:is(.p2){background:#17301f}[data-theme=dark] .p0{background:#3a2219}[data-theme=dark] .p3{background:#3a3014}[data-theme=dark] .p4{background:#272047}
 [data-theme=dark] .pc.on:is(.p0,.p1,.p2,.p3,.p4){background-image:none}
-[data-theme=dark] .reel::before,[data-theme=dark] .reel::after{background:radial-gradient(circle,#0e0e0d 3.5px,transparent 4px) 0 0/34px 12px}
 /* ===== ORA-STYLE LAYER (2026-12-15): warm near-black, framed column, quiet grotesk, generative type ===== */
 :root,[data-theme=dark]{--disp:"Inter Tight","Inter",system-ui,sans-serif;--bl:#7fb2ff}
 [data-theme=dark]{--bg:#131210;--paper:#131210;--sand:#1a1917;--ink:#eae9e7;--body:#a8a5a0;--muted:#8a8782;--line:#2a2825;--soft:#ffffff12;--card:#1a1917}
@@ -379,7 +375,6 @@ nav,[data-theme=dark] nav{background:color-mix(in srgb,var(--bg) 88%,transparent
 .subl{display:flex;justify-content:center;gap:10px 24px;flex-wrap:wrap;margin-top:22px;font-size:15px;color:var(--muted)}
 .subl a:hover{color:var(--ink)}
 .reel{margin:88px 0 0;transform:none;background:transparent;padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.reel::before,.reel::after{display:none}
 .track{gap:1px;background:var(--line)}
 .frame{border-radius:0}
 .frame img{filter:grayscale(1) contrast(1.05);opacity:.85;transition:filter .5s,opacity .5s}
@@ -402,7 +397,6 @@ nav,[data-theme=dark] nav{background:color-mix(in srgb,var(--bg) 88%,transparent
 .feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:40px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;min-height:560px}
 .feat .tx{padding:clamp(32px,5vw,72px)}
 .feat .tx p{margin-top:18px;max-width:420px}
-.feat canvas{width:100%;height:560px;display:block}
 :root .box:is(.ev,.stl,.bel),:root .prin .box,:root :is(.g0,.g1,.g2,.g3,.g4){background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--body)}
 :root .box p{color:var(--ink)}:root .prin .box p{color:var(--body)}
 .box .lab{color:var(--bl)!important;font-weight:400}
@@ -418,7 +412,7 @@ nav,[data-theme=dark] nav{background:color-mix(in srgb,var(--bg) 88%,transparent
 .pop-no{margin-top:14px;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;padding:8px}.pop-no:hover{color:var(--ink)}
 .pop-msg{margin-top:6px;font-size:15px;color:var(--bl);min-height:1em}.pop-msg a{text-decoration:underline}
 @media(max-width:560px){.pop-card{padding:36px 20px 22px}.pop-card .scan button{padding:0 14px;font-size:14px}}
-@media(max-width:900px){.rk{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}.feat canvas{height:380px}}
+@media(max-width:900px){.rk{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.rk{grid-template-columns:minmax(0,1fr)}.scan button{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}}
 /* ===== GLASS LAYER (preview only): soft colour light behind, frosted panels in front ===== */
@@ -513,6 +507,7 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
 @media(max-width:560px){.sgc .two-in{grid-template-columns:minmax(0,1fr)}}
 
 /* Latest: coverflow shelf */
+.fresh-btns{display:flex;flex-wrap:wrap;gap:10px}
 .cf{position:relative;margin-top:44px;height:470px;perspective:1800px;outline:0;touch-action:pan-y}
 .cf-stage{position:absolute;inset:0;transform-style:preserve-3d}
 .cf-card{position:absolute;left:50%;top:0;width:min(860px,86vw);height:440px;margin-left:calc(min(860px,86vw)/-2);display:grid;grid-template-columns:38% 1fr;border-radius:22px;overflow:hidden;background:var(--card,#fbfaf8);box-shadow:0 30px 70px rgba(19,18,16,.16),inset 0 0 0 1px var(--edge,#fff);transition:transform .7s var(--ease),opacity .5s,filter .5s;cursor:pointer;will-change:transform;backface-visibility:hidden}
@@ -537,11 +532,67 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
 .cf-btn:hover{transform:scale(1.08)}
 .cf-now{min-width:220px;text-align:center;font-size:15px;color:var(--ink);padding:0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
 .cf-now small{color:var(--muted);margin-left:8px}
-.cf-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
-.cf-dots button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;transition:width .4s var(--ease),background .3s}
-.cf-dots button.on{width:22px;border-radius:99px;background:var(--ink)}
 @media(max-width:700px){.cf{height:560px}.cf-card{height:540px;grid-template-columns:1fr;grid-template-rows:150px 1fr}.cf-art{padding:20px}.cf-art .bn{font-size:34px}.cf-txt{padding:22px 22px 22px;gap:14px}.cf-txt h3{font-size:21px}.cf-txt .feel{font-size:15px}.cf-now{min-width:0}}
 @media(prefers-reduced-motion:reduce){.cf-card{transition:none}}
+/* ===== VISUAL SUMMARY: the story at a glance, drawn from visuals.json ===== */
+.vz.card{padding:0}
+.vz{--pc:#c2410c;--pt:#fff;--mk:#c2410c;margin-top:clamp(8px,2vw,24px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-radius:18px;overflow:hidden;background:var(--card)}
+.vz.v1{--pc:#1559b8;--mk:#1559b8}.vz.v2{--pc:#1b7a37;--mk:#1b7a37}.vz.v3{--pc:#ffc95a;--pt:#1c1503;--mk:#a86c00}.vz.v4{--pc:#5a3fd6;--mk:#5a3fd6}
+[data-theme=dark] .vz{--mk:#ff7a3d}[data-theme=dark] .vz.v1{--mk:#4aa3ff}[data-theme=dark] .vz.v2{--mk:#45c26b}[data-theme=dark] .vz.v3{--mk:#ffc95a}[data-theme=dark] .vz.v4{--mk:#9c87ff}
+.vz-flip{background:var(--pc);color:var(--pt);padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:360px}
+.vz-flip small{display:block;font-size:14px;margin-bottom:8px}
+.vz-flip s{display:block;font:500 clamp(20px,2vw,26px)/1.25 var(--disp);letter-spacing:-.02em;text-decoration-thickness:2px;text-wrap:balance}
+.vz-flip b{display:block;font:600 clamp(34px,4.3vw,58px)/1 var(--disp);letter-spacing:-.04em;text-wrap:balance}
+.vz-ex{padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:34px}
+.vz-ex figure{margin:0}
+.vz-ex figure+figure{border-top:1px solid var(--line);padding-top:30px}
+.vz-ex figcaption{font-size:15px;color:var(--body);margin-bottom:16px}
+.vz-by{display:block;font-size:13px;color:var(--muted);margin-top:14px}
+.vz-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
+.vz-bar+.vz-bar{margin-top:16px}
+.vz-bar span{font-size:15px;color:var(--body)}
+.vz-bar strong{font:500 22px/1 var(--disp);color:var(--ink);letter-spacing:-.02em}
+.vz-bar i{grid-column:1/-1;display:block;height:20px;min-width:3px;border-radius:0 4px 4px 0;background:color-mix(in srgb,var(--muted) 55%,transparent)}
+.vz-bar:last-of-type strong{font-size:34px}
+.vz-bar:last-of-type i{background:var(--mk)}
+.vz-big{font:500 clamp(52px,6vw,80px)/.95 var(--disp);letter-spacing:-.05em;color:var(--ink);display:block}
+.vz-up{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:end}
+.vz-up figcaption{margin:12px 0 0}
+.vz-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.vz-cols div{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font-size:13px;color:var(--muted);text-align:center}
+.vz-cols i{display:block;flex:none;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--muted) 55%,transparent)}
+.vz-cols div:last-child i{background:var(--mk)}
+.vz-share{display:flex;gap:2px;height:44px;margin-top:18px}
+.vz-share i{flex:1;background:color-mix(in srgb,var(--muted) 38%,transparent)}
+.vz-share i.f{background:var(--mk)}
+.vz-share+figcaption{margin:12px 0 0}
+.vz-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px 28px}
+.vz-nums b{display:block;font:500 clamp(34px,3.6vw,48px)/1 var(--disp);letter-spacing:-.04em;color:var(--ink);margin-bottom:8px}
+.vz-nums span{font-size:15px;color:var(--body);display:block;line-height:1.4}
+.vz-time{list-style:none;margin:0;padding:0}
+.vz-time li{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:18px;padding:13px 0;border-top:1px solid var(--line);font-size:16px;color:var(--body);line-height:1.4}
+.vz-time li:first-child{border-top:0;padding-top:0}
+.vz-time b{font:500 17px/1.3 var(--disp);color:var(--ink)}
+.vz-q{margin:0;font:500 clamp(23px,2.5vw,32px)/1.22 var(--disp);letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.vz-beats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin:0}
+.vz-beats div{padding:26px clamp(20px,2.4vw,32px) 30px}
+.vz-beats div+div{border-left:1px solid var(--line)}
+.vz-beats dt{font-size:14px;color:var(--muted);margin-bottom:8px}
+.vz-beats dd{margin:0;font:500 19px/1.32 var(--disp);letter-spacing:-.015em;color:var(--ink);text-wrap:pretty}
+.vz.solo .vz-flip{grid-column:1/-1;min-height:0}
+@media(max-width:860px){.vz{grid-template-columns:minmax(0,1fr)}.vz-flip{min-height:300px}.vz-beats{order:2;grid-template-columns:minmax(0,1fr)}.vz-ex{order:3;border-top:1px solid var(--line)}.vz-beats div{padding:18px clamp(24px,3.4vw,44px)}.vz-beats div+div{border-left:0;border-top:1px solid var(--line)}.vz-beats dt{margin-bottom:4px}}
+@media(max-width:460px){.vz-time li{grid-template-columns:minmax(0,1fr);gap:2px}.vz-up{grid-template-columns:minmax(0,1fr) 112px;gap:16px}}
+@media(max-width:370px){.vz-up{grid-template-columns:minmax(0,1fr) 98px;gap:8px}.vz-cols{gap:6px}.vz-up .vz-big{font-size:42px}}
+@media(max-width:960px){.sbody .facts{order:2}}
+/* home: belief flips */
+.flipcard{align-self:stretch;min-height:320px;display:flex;align-items:center;padding:clamp(28px,5vw,64px);background:#c2410c;color:#fff}
+.fl-in{display:block;animation:flin .6s var(--ease)}
+.fl-in s{display:block;font:500 clamp(19px,2vw,25px)/1.25 var(--disp);letter-spacing:-.02em;text-decoration-thickness:2px}
+.fl-in b{display:block;font:600 clamp(36px,4.6vw,60px)/1 var(--disp);letter-spacing:-.04em;margin:18px 0 26px;text-wrap:balance}
+.fl-in small{font-size:15px}
+@keyframes flin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fl-in{animation:none}}
+[data-theme=dark] .sel select.set{background:var(--ink);color:#121212}
 </style>
 </head>
 <body>
@@ -557,7 +608,7 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
       <button class="icon menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
-  <div class="sheet" id="sheet"><a href="#strategist">AI Strategist</a><a href="#browse">Browse</a><a href="#steal">Steal templates</a><a href="#sectors">Sectors</a><a href="#eras">Eras</a><a href="#saved">Saved</a><a href="#about">About</a><a href="#submit">Submit a story</a></div>
+  <div class="sheet" id="sheet"><a href="#strategist">AI Strategist</a><a href="#era-fresh">Fresh stories</a><a href="#browse">Browse</a><a href="#steal">Steal templates</a><a href="#sectors">Sectors</a><a href="#eras">Eras</a><a href="#saved">Saved</a><a href="#about">About</a><a href="#submit">Submit a story</a></div>
 </nav>
 
 <main id="app">
@@ -570,21 +621,19 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
       <h1><span>Art is theft.</span><span>So is storytelling.</span></h1>
       <p class="lead">Great products don't sell themselves. Stories do.<br>Here are the ones that worked, built for you to steal.</p>
       <form class="scan" id="scan" role="search"><label for="scanQ" style="position:absolute;left:-9999px">Search the archive</label><input id="scanQ" type="search" placeholder="Try Nike, underdog or 1984" autocomplete="off"><button class="btn dark" type="submit">Steal</button></form>
-      <div class="subl"><a href="#browse">Browse all stories</a><a href="#steal">Steal a template</a><a href="#eras">Five centuries of stories</a></div>
+      <div class="subl"><a href="#era-fresh">Read the fresh ones</a><a href="#browse">Browse all stories</a><a href="#steal">Steal a template</a><a href="#eras">Five centuries of stories</a></div>
     </div>
     <div class="reel" role="img" aria-label="A moving film strip of successful founders speaking: Steve Jobs, Elon Musk, Jensen Huang, Aliko Dangote, Sara Blakely, Jack Ma, Jeff Bezos, Melanie Perkins, Brian Chesky, Mark Zuckerberg and Whitney Wolfe Herd"><div class="track" id="track"></div></div>
     <div class="logos wrap"><p class="muted" style="font-size:14px">Stories from Apple to Pedigree, from Lagos to Lima</p><div class="wm" id="wm"></div></div>
   </header>
 
   <section class="band"><div class="wrap ctr">
-    <span class="kick">New · The Collectors AI Strategist</span>
     <h2>Tell it what you're building.<br>Get three stories to steal.</h2>
     <p class="lead">The Strategist reads every story in the library and hands you the three proven mechanisms that fit your product, with the move, a headline and a first post.</p>
     <form class="scan" id="sgHome" style="max-width:640px"><label for="sgHomeQ" style="position:absolute;left:-9999px">What are you building?</label><input id="sgHomeQ" type="text" placeholder="e.g. an AI agent that books meetings for sales teams" autocomplete="off"><button class="btn dark" type="submit">Find my angles</button></form>
   </div></section>
 
   <section class="band"><div class="wrap ctr">
-    <span class="kick">The ranker</span>
     <h2>Which stories brought the most proof?</h2>
     <p class="lead">The best-sourced story in every sector. The number is how many independent sources back it up.</p>
     <div class="cta"><a class="btn dark" href="#browse">Open the archive</a><a class="btn light" href="#about">How we check sources</a></div>
@@ -594,17 +643,15 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
   <section class="band"><div class="wrap">
     <div class="feat">
       <div class="tx">
-        <span class="kick">Why this exists</span>
         <h2>Great technology. Terrible stories.</h2>
         <p>Religions, revolutions and brands all ran on the same code: someone put the right words in the right order. Most products today have the tech and skip the words. Each story here shows what worked, the source behind it, and the move you can steal.</p>
         <div class="cta"><a class="btn dark" href="#browse">Read the stories</a></div>
       </div>
-      <canvas id="cloud" aria-label="Loose letters drifting, then forming brand names like Pedigree, Apple and Guinness" role="img"></canvas>
+      <a class="flipcard" id="flipcard" href="#browse"></a>
     </div>
   </div></section>
 
   <section class="band"><div class="wrap">
-    <span class="kick t1">Who it's for</span>
     <h2>Made for the people<br>who tell brand stories.</h2>
     <p class="lead">Whether you write the ads, run the brand or build the company, the archive shows you what already worked and why.</p>
     <div class="who" id="whoRow"></div>
@@ -625,7 +672,6 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
       <div class="row"><em class="t2">The proof</em><span>Caramelo adoptions up 218% in the first month (Warc, Pedigree)</span></div>
     </div></div>
     <div>
-      <span class="kick t2">Every entry</span>
       <h2>Not company history. The belief that sold.</h2>
       <p class="lead">Each story is written in plain words and points back to a source. If a claim can't be grounded, it isn't in the library.</p>
       <ul class="ticks" id="ticks"></ul>
@@ -634,35 +680,32 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
   </div></section>
 
   <section class="band sand"><div class="wrap">
-    <div class="head"><div><span class="kick t0">Steal this</span><h2>Every story runs on a mechanism<br>you can reuse.</h2></div><a class="btn ghost" href="#steal">All 30 templates →</a></div>
+    <div class="head"><div><h2>Every story runs on a mechanism<br>you can reuse.</h2></div><a class="btn ghost" href="#steal">All 30 templates →</a></div>
     <div class="steal"><div class="tabs" id="tabs" role="tablist" aria-label="Templates"></div><div class="tpl" id="tpl" role="tabpanel"></div></div>
   </div></section>
 
   <section class="band"><div class="wrap">
-    <div class="head"><div><span class="kick t4">Latest in the archive</span><h2>Stories that made people buy.</h2></div><a class="btn light" href="#browse" id="allBtn">See all stories →</a></div>
+    <div class="head"><div><h2>Stories that made people buy.</h2><p class="lead" id="freshKick"></p></div><div class="fresh-btns"><a class="btn dark" href="#era-fresh" id="freshBtn">See fresh stories →</a><a class="btn light" href="#browse" id="allBtn">See all stories</a></div></div>
     <div class="cf" id="latest" tabindex="0" aria-roledescription="carousel" aria-label="Latest stories"><div class="cf-stage" id="cfStage"></div></div>
     <div class="cf-ctl"><button class="cf-btn" id="cfPrev" aria-label="Previous story">‹</button><span class="cf-now" id="cfNow"></span><button class="cf-btn" id="cfNext" aria-label="Next story">›</button></div>
-    <div class="cf-dots" id="cfDots"></div>
   </div></section>
 
   <section class="band sand"><div class="wrap">
-    <span class="kick t0">The library in numbers</span>
     <h2>Numbers we stand behind.</h2>
     <div class="bento" id="bento"></div>
   </div></section>
 
   <section class="band"><div class="wrap">
-    <div class="head"><div><span class="kick t1">Eras and sectors</span><h2>Read the library by century.</h2></div><p id="eraNote" style="max-width:380px"></p></div>
+    <div class="head"><div><h2>Read the library by century.</h2></div><p id="eraNote" style="max-width:380px"></p></div>
     <div class="eras" id="homeEras"></div>
     <div class="secs" id="homeSecs"></div>
   </div></section>
 
   <section class="band sand"><div class="wrap">
-    <span class="kick t2">Submit a story</span>
     <h2>Know a story that worked?</h2>
     <div class="steps">
       <div><div class="sv"><div class="pill"><span>Brand and campaign</span><small>Required</small></div><div class="pill"><span>Year it was told</span><small>Required</small></div><div class="pill"><span>Link to the proof</span><small>Required</small></div></div><h3>Send the story</h3><p>Name the campaign, ad, speech or text, and where it was told.</p></div>
-      <div><div class="sv"><div class="pill"><span><i class="dot" style="background:var(--ye)"></i>Source 1</span><small>Checking</small></div><div class="pill"><span><i class="dot" style="background:var(--gr)"></i>Source 2</span><small>Grounded</small></div><div class="pill"><span><i class="dot" style="background:var(--gr)"></i>Figure</span><small>Cited</small></div></div><h3>We check the sources</h3><p>Every claim needs a source. If it can't be grounded, it stays out.</p></div>
+      <div><div class="sv"><div class="pill"><span>Source 1</span><small>Checking</small></div><div class="pill"><span>Source 2</span><small>Grounded</small></div><div class="pill"><span>Figure</span><small>Cited</small></div></div><h3>We check the sources</h3><p>Every claim needs a source. If it can't be grounded, it stays out.</p></div>
       <div><div class="sv"><div class="pill"><span>Submitted</span><small>Day 1</small></div><div class="pill"><span>In review</span><small>Sources</small></div><div class="pill" style="background:#e3f7e8"><span>Published</span><small style="color:var(--gr2)">In the archive</small></div></div><h3>It joins the archive</h3><p>Your story sits beside Apple, Barbie and the rest, for anyone to learn from.</p></div>
     </div>
     <a class="btn dark" style="margin-top:44px" href="#submit">Submit a story →</a>
@@ -807,7 +850,7 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
 <footer><div class="wrap">
   <div class="ftg">
     <div><a class="logo" href="#home"><i>TC</i>The Collectors</a><p style="margin-top:14px;max-width:300px">Great products don't sell themselves. Stories do.</p></div>
-    <div><h4>Browse</h4><a href="#sectors">Sectors</a><a href="#eras">Eras</a><a href="#steal">Steal templates</a><a href="#browse">All stories</a></div>
+    <div><h4>Browse</h4><a href="#era-fresh">Fresh stories</a><a href="#sectors">Sectors</a><a href="#eras">Eras</a><a href="#steal">Steal templates</a><a href="#browse">All stories</a></div>
     <div><h4>Collectors</h4><a href="#about">About</a><a href="#submit">Submit a story</a><a href="#saved">Saved</a><a href="#join" data-join>Join the list</a></div>
     <div><h4>Contact</h4><a href="https://x.com/_biggids">X @_biggids</a><a href="https://biggids.netlify.app">Big Gids</a></div>
   </div>
@@ -830,6 +873,7 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="match.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -844,6 +888,10 @@ const TPL=[["Underdog","You are small, late or second, and you say so. People ro
 const SECT=[["Technology","tech","Software, hardware and the companies that built them"],["Finance","finance","Banks, markets and money at scale"],["Fintech & crypto","fintech-crypto","Payments, crypto and financial software"],["Food & drink","food-drink","What people eat, drink and remember"],["Fashion","fashion","Clothes, beauty houses and style"],["Automotive","auto","Cars, bikes and the road"],["Sports","sports","Teams, kit and the stories around the game"],["Entertainment","entertainment","Film, music, games and shows"],["Media","media","News, publishing and the press"],["Retail","retail","Shops, chains and how things are sold"],["Travel","travel","Hotels, airlines and getting there"],["Health","health","Medicine, care and public health"],["Education","education","Schools, books and how people learn"],["Nonprofit & public","nonprofit-political","Causes, campaigns and civic work"],["Consumer goods","consumer-goods","Everyday products and household names"],["Industrial","industrial","Making, shipping and heavy industry"]];
 const ERAS=[["pre-1700","Before 1700",0,1699],["1700s","The 1700s",1700,1799],["1800s","The 1800s",1800,1899],["1900-1949","1900–1949",1900,1949],["1950s","1950s",1950,1959],["1960s","1960s",1960,1969],["1970s","1970s",1970,1979],["1980s","1980s",1980,1989],["1990s","1990s",1990,1999],["2000s","2000s",2000,2009],["2010s","2010s",2010,2019],["2020s","2020s",2020,2099]];
 const short={"pre-1700":"Pre-1700","1900-1949":"1900–49"};
+/* Fresh = the newest year in the archive and the one before it. Not an era: it overlaps the 2020s. */
+const freshFrom=()=>Math.max(...S.map(s=>s.year))-1;
+const freshName=()=>`${freshFrom()} and ${freshFrom()+1}`;
+const inEra=(s,e)=>e==='fresh'?s.year>=freshFrom():eraOf(s.year)===e;
 const eraOf=y=>ERAS.find(e=>y>=e[2]&&y<=e[3])[0];
 const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const secIdx=name=>Math.max(0,SECT.findIndex(s=>s[0]===name));
@@ -859,15 +907,13 @@ persist();
 const coverflow=L=>{const st=$('cfStage'),box=$('latest');if(!st)return;let i=0;
   const bn=b=>b.replace(/\s*\(.*?\)\s*/g,' ').split(/\s*\/\s*/)[0].trim();
   st.innerHTML=L.map((s,k)=>`<article class="cf-card k${pal(s.sector)}" data-k="${k}" aria-label="${esc(s.brand)}"><div class="cf-art a${pal(s.sector)}"><span class="yr">${s.year}</span><span class="bn">${esc(bn(s.brand))}</span><span class="sc">${esc(s.sector)}</span></div><div class="cf-txt"><div class="chips"><span class="chip">${esc(s.type)}</span><span class="chip${s.status==='Verified'?' v':''}">${esc(s.status)}</span></div><h3>${esc(s.title)}</h3>${s.feel?`<p class="feel"><small>What it made people feel</small>“${esc(s.feel)}”</p>`:''}<div class="go"><a class="btn dark" href="#story-${esc(s.id)}" tabindex="-1">Read the story →</a><span>${s.nsrc} ${s.nsrc===1?'source':'sources'}</span></div></div></article>`).join('');
-  $('cfDots').innerHTML=L.map((s,k)=>`<button aria-label="Story ${k+1}: ${esc(bn(s.brand))}"></button>`).join('');
-  const cards=[...st.children],dots=[...$('cfDots').children];
+  const cards=[...st.children];
   const lay=()=>{const m=innerWidth<700,W=cards[0].offsetWidth;cards.forEach((c,k)=>{const d=k-i,a=Math.abs(d),sg=Math.sign(d);
     const x=a?sg*(W*(m?.62:.5)+(a-1)*(m?24:46)):0,ry=a?-sg*(m?40:58):0,sc=a?.88-(a-1)*.03:1,z=a?-160-a*40:0;
     c.style.transform=`translateX(${x}px) translateZ(${z}px) rotateY(${ry}deg) scale(${sc})`;c.style.zIndex=50-a;c.style.opacity=a>(m?2:4)?0:1;c.style.pointerEvents=a>(m?2:4)?'none':'';c.classList.toggle('on',!a);c.setAttribute('aria-hidden',a?'true':'false');c.querySelector('a').tabIndex=a?-1:0});
-    dots.forEach((d,k)=>d.classList.toggle('on',k===i));const s=L[i];$('cfNow').innerHTML=`${esc(bn(s.brand))}<small>${i+1} / ${L.length}</small>`};
+    const s=L[i];$('cfNow').innerHTML=`${esc(bn(s.brand))}<small>${i+1} / ${L.length}</small>`};
   const go=n=>{i=(n+L.length)%L.length;lay()};
   cards.forEach((c,k)=>c.addEventListener('click',e=>{if(box._sw){box._sw=0;e.preventDefault();return}if(k!==i){e.preventDefault();go(k)}else if(!e.target.closest('a'))location.hash='story-'+L[k].id}));
-  dots.forEach((d,k)=>d.addEventListener('click',()=>go(k)));
   $('cfPrev').onclick=()=>go(i-1);$('cfNext').onclick=()=>go(i+1);
   box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
   let sx=null;box.addEventListener('pointerdown',e=>{sx=e.clientX});box.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){box._sw=1;setTimeout(()=>box._sw=0,50);go(i+(dx<0?1:-1))}});
@@ -945,14 +991,14 @@ const st={q:'',sector:'',era:'',type:'',status:'',sort:'new',n:24};
 const opt=(v,l,sel)=>`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(l)}</option>`;
 const fillSelects=()=>{
   $('fSector').innerHTML=opt('','All sectors',st.sector)+SECT.map(s=>opt(s[1],s[0],st.sector)).join('');
-  $('fEra').innerHTML=opt('','All eras',st.era)+ERAS.map(e=>opt(e[0],e[1],st.era)).join('');
+  $('fEra').innerHTML=opt('','All eras',st.era)+(S.length?opt('fresh','Fresh: '+freshName(),st.era):'')+ERAS.map(e=>opt(e[0],e[1],st.era)).join('');
   const types=[...new Set(S.map(s=>s.type))].sort();
   $('fType').innerHTML=opt('','All story types',st.type)+types.map(t=>opt(slugify(t),t,st.type)).join('');
   for(const id of ['fSector','fEra','fType'])$(id).classList.toggle('set',!!$(id).value);
   $('fSort').value=st.sort;$('q').value=st.q;
   document.querySelectorAll('#fStatus button').forEach(b=>b.classList.toggle('on',b.dataset.v===st.status))};
 const filtered=()=>{const q=st.q.toLowerCase();const sec=SECT.find(s=>s[1]===st.sector);
-  let r=S.filter(s=>(!sec||s.sector===sec[0])&&(!st.era||eraOf(s.year)===st.era)&&(!st.type||slugify(s.type)===st.type)&&(!st.status||s.status===st.status)&&(!q||(s.brand+' '+s.title+' '+s.told+' '+s.type+' '+s.sector+' '+s.year).toLowerCase().includes(q)));
+  let r=S.filter(s=>(!sec||s.sector===sec[0])&&(!st.era||inEra(s,st.era))&&(!st.type||slugify(s.type)===st.type)&&(!st.status||s.status===st.status)&&(!q||(s.brand+' '+s.title+' '+s.told+' '+s.type+' '+s.sector+' '+s.year).toLowerCase().includes(q)));
   const so={new:(a,b)=>b.year-a.year,old:(a,b)=>a.year-b.year,src:(a,b)=>b.nsrc-a.nsrc,az:(a,b)=>a.brand.localeCompare(b.brand)}[st.sort];
   return st.sort==='new'?r:[...r].sort(so)};
 const drawBrowse=()=>{const r=filtered();
@@ -969,27 +1015,43 @@ $('fSort').addEventListener('change',e=>{st.sort=e.target.value;drawBrowse()});
 $('fStatus').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.status=b.dataset.v;st.n=24;document.querySelectorAll('#fStatus button').forEach(x=>x.classList.toggle('on',x===b));drawBrowse()});
 $('clear').addEventListener('click',()=>{Object.assign(st,{q:'',sector:'',era:'',type:'',status:'',n:24});fillSelects();setHeader();drawBrowse()});
 $('moreBtn').addEventListener('click',()=>{st.n+=24;drawBrowse()});
-const setHeader=()=>{const sec=SECT.find(s=>s[1]===st.sector),era=ERAS.find(e=>e[0]===st.era),ty=st.type&&S.find(s=>slugify(s.type)===st.type);
+const setHeader=()=>{const sec=SECT.find(s=>s[1]===st.sector),era=st.era==='fresh'&&S.length?['fresh',freshName()]:ERAS.find(e=>e[0]===st.era),ty=st.type&&S.find(s=>slugify(s.type)===st.type);
   const one=[sec,era,ty].filter(Boolean).length===1;
   $('bCrumb').hidden=!one;
   if(one&&sec){$('bKick').textContent='Sector';$('bKick').className='kick t'+pal(sec[0]);$('bTitle').textContent=sec[0];$('bLead').textContent=sec[2]+'.'}
-  else if(one&&era){$('bKick').textContent='Era';$('bKick').className='kick t1';$('bTitle').textContent=era[1];$('bLead').textContent='Every story in the archive told '+(era[0]==='pre-1700'?'before 1700':'in '+era[1].replace('The ','the '))+'.'}
+  else if(one&&era){$('bKick').textContent='Era';$('bKick').className='kick t1';$('bTitle').textContent=era[1];$('bKick').textContent=era[0]==='fresh'?'Fresh stories':'Era';$('bLead').textContent='Every story in the archive told '+(era[0]==='pre-1700'?'before 1700':'in '+era[1].replace('The ','the '))+'.'}
   else if(one&&ty){$('bKick').textContent='Story type';$('bKick').className='kick t0';$('bTitle').textContent=ty.type;const t=TPL.find(x=>x[0].toLowerCase()===ty.type.toLowerCase());$('bLead').textContent=t?t[1]:'Stories that run on this mechanism.'}
   else{$('bKick').textContent='The archive';$('bKick').className='kick t4';$('bTitle').textContent='All stories';$('bLead').textContent='Search by brand, campaign or idea, then narrow by sector, era and story type.'}};
 
 /* ---------- story page ---------- */
 const paras=t=>(t||'').split('\n').filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('');
 const lessons=t=>(t||'').split('\n').filter(Boolean).map(p=>{const m=p.match(/^([^:.]{3,60}):\s(.*)$/);return m?`<p><b>${esc(m[1])}.</b> ${esc(m[2].charAt(0).toUpperCase()+m[2].slice(1))}</p>`:`<p>${esc(p)}</p>`}).join('');
+/* ---------- visual summary: one per story, from visuals.json (see EDITORIAL.md) ---------- */
+let VIS={};
+const vzBy=e=>e.by?`<small class="vz-by">${esc(e.by)}</small>`:'';
+const vzDraw={
+  bars:e=>{const mx=Math.max(...e.d.map(x=>x[1]));return `<figure><figcaption>${esc(e.t)}</figcaption>${e.d.map(x=>`<div class="vz-bar"><span>${esc(x[0])}</span><strong>${esc(x[2])}</strong><i style="width:${(x[1]/mx*100).toFixed(2)}%"></i></div>`).join('')}${vzBy(e)}</figure>`},
+  up:e=>{const mx=Math.max(100,100+e.v),h=n=>(n/mx*126).toFixed(1);return `<figure><div class="vz-up"><div><strong class="vz-big">${e.v>0?'+':'−'}${Math.abs(e.v)}%</strong><figcaption>${esc(e.t)}</figcaption>${vzBy(e)}</div><div class="vz-cols" aria-hidden="true"><div><i style="height:${h(100)}px"></i>Before</div><div><i style="height:${h(100+e.v)}px"></i>After</div></div></div></figure>`},
+  share:e=>`<figure><strong class="vz-big">${e.v}%</strong><div class="vz-share" aria-hidden="true">${Array.from({length:50},(_,i)=>`<i${i<Math.round(e.v/2)?' class="f"':''}></i>`).join('')}</div><figcaption>${esc(e.t)}</figcaption>${vzBy(e)}</figure>`,
+  time:e=>`<figure><ol class="vz-time">${e.d.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ol>${vzBy(e)}</figure>`,
+  nums:e=>`<figure><div class="vz-nums">${e.d.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>${vzBy(e)}</figure>`,
+  quote:e=>`<figure><blockquote class="vz-q">“${esc(e.q)}”</blockquote>${vzBy(e)}</figure>`};
+const visual=s=>{const v=VIS[s.id];
+  /* a story with no visual yet still gets the belief it sold, never made-up figures */
+  if(!v)return s.belief?`<section class="vz solo card v${pal(s.sector)}" aria-label="The story at a glance"><div class="vz-flip"><div><small>The belief it sold</small><b>${esc(s.belief)}</b></div></div></section>`:'';
+  const x=v.x.map(e=>vzDraw[e.k]?vzDraw[e.k](e):'').join('');
+  return `<section class="vz card v${pal(s.sector)}" aria-label="The story at a glance"><div class="vz-flip"><div><small>Before</small><s>${esc(v.from)}</s></div><div><small>After</small><b>${esc(v.to)}</b></div></div><div class="vz-ex">${x}</div><dl class="vz-beats">${['The problem','The move','The result'].map((h,i)=>`<div><dt>${h}</dt><dd>${esc(v.beats[i])}</dd></div>`).join('')}</dl></section>`};
 const drawStory=id=>{const i=S.findIndex(s=>s.id===id);if(i<0)return false;const s=S[i];
   const prev=S[(i-1+S.length)%S.length],next=S[(i+1)%S.length];
   const sim=S.filter(x=>x.id!==id&&x.type===s.type).concat(S.filter(x=>x.id!==id&&x.type!==s.type&&x.sector===s.sector)).slice(0,3);
-  const sec=SECT.find(x=>x[0]===s.sector)||['', ''];const p=pal(s.sector);const isS=saved.includes(id);const hi=s.conf.startsWith('High');
+  const sec=SECT.find(x=>x[0]===s.sector)||['', ''];const p=pal(s.sector);const isS=saved.includes(id);
   $('story').innerHTML=`<header class="ph sh"><div class="wrap">
    <a class="crumb" href="#browse">← All stories</a>
    <div class="chips" style="margin-bottom:18px"><span class="chip">${s.year}</span><span class="chip${s.status==='Verified'?' v':''}">${esc(s.status)}</span><a class="chip" href="#type-${slugify(s.type)}">${esc(s.type)}</a></div>
    <span class="kick t${p}">${esc(s.brand)}</span><h1>${esc(s.title)}</h1>
    ${s.feel?`<p class="feel">“${esc(s.feel)}”</p>`:''}
    <div class="acts"><button class="btn ${isS?'light':'dark'}" id="saveBtn">${isS?'Saved ✓':'Save story'}</button><button class="btn ghost" id="linkBtn">Copy link</button></div></div></header>
+  <div class="wrap">${visual(s)}</div>
   <div class="wrap sbody">
    <aside class="card facts" aria-label="Story facts">
     <div class="row"><em>Told in</em><span>${esc(s.told)}</span></div>
@@ -997,7 +1059,7 @@ const drawStory=id=>{const i=S.findIndex(s=>s.id===id);if(i<0)return false;const
     <div class="row"><em>Sector</em><span><a href="#sector-${sec[1]}" style="text-decoration:underline;text-underline-offset:3px">${esc(s.sector)}</a></span></div>
     <div class="row"><em>Story type</em><span>${esc(s.type)}</span></div>
     <div class="row"><em>Sources</em><span>${s.nsrc} cited</span></div>
-    <div class="row"><em>Confidence</em><span class="conf"><i class="dot" style="background:${hi?'var(--gr)':'var(--ye)'}"></i>${esc(s.conf)}</span></div>
+    <div class="row"><em>Confidence</em><span class="conf">${esc(s.conf.replace(' — ',', '))}</span></div>
    </aside>
    <article class="art2">${s.brandIntro?`
     <section><h2>The brand</h2><div class="prose">${paras(s.brandIntro)}</div></section>
@@ -1023,7 +1085,7 @@ const drawStory=id=>{const i=S.findIndex(s=>s.id===id);if(i<0)return false;const
   $('linkBtn').addEventListener('click',()=>copy(location.href,'Link copied'));
   wireApply(s);
   $('stealCopy').addEventListener('click',()=>copy(s.steal+(s.cryptoAi?'\n\nHow a crypto or AI project could steal this: '+s.cryptoAi:''),'Copied'));
-  document.title=s.brand.replace(/\s*\(.*\)/,'')+' '+s.year+' · The Collectors';return true};
+  document.title=s.brand.replace(/\s*\(.*\)/,'')+' '+s.year+' | The Collectors';return true};
 
 /* ---------- data-driven home + index pages ---------- */
 const eraBars=(el,active)=>{const c=ERAS.map(e=>[e,S.filter(s=>eraOf(s.year)===e[0]).length]);const mx=Math.max(...c.map(x=>x[1]));const nar=matchMedia('(max-width:600px)').matches;
@@ -1033,9 +1095,10 @@ const drawHome=()=>{
   const years=S.map(s=>s.year),src=S.reduce((a,s)=>a+s.nsrc,0),lo=Math.min(...years),hi=Math.max(...years);
   if($('hstats'))$('hstats').innerHTML=[[S.length,'stories'],[src,'sources cited'],[114,'with a sourced figure'],[`${lo}–${hi}`,'years covered']].map(([b,s])=>`<div><b>${b}</b><small>${s}</small></div>`).join('');
   $('bento').innerHTML=`<div class="nb big g0"><b>${src}</b><span>sources cited across the archive</span></div><div class="nb g1"><b>${S.length}</b><span>stories</span></div><div class="nb g2"><b>${SECT.filter(x=>secCount(x[0])).length}</b><span>sectors covered</span></div><div class="nb wide g3"><b>${hi-lo} yrs</b><span>covered, from ${lo} to ${hi}</span></div>`;
-  $('allBtn').textContent=`See all ${S.length} stories →`;
+  $('freshKick').textContent='The newest are from '+freshName()+'.';$('freshBtn').textContent=`See all ${S.filter(s=>inEra(s,'fresh')).length} fresh stories →`;
+  $('allBtn').textContent=`See all ${S.length} stories`;
   const s=S[lagosDay()%S.length];
-  $('sotd').innerHTML=`<article class="sotd"><div class="art"><span>${esc(s.brand)}</span><b>${s.year}</b><span>${esc(s.sector)} · ${s.nsrc} sources</span></div><div class="txt"><div class="chips"><span class="chip">${esc(s.status)}</span><span class="chip">${esc(s.type)}</span></div><h3>${esc(s.title)}</h3><p class="muted">Told in ${esc(s.told)}</p><div class="next"><small>What happened next</small><p style="margin-top:4px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">${esc(s.ev.split('\n')[0])}</p></div><a class="btn dark" style="align-self:flex-start" href="#story-${esc(s.id)}">Read the story →</a></div></article>`;
+  $('sotd').innerHTML=`<article class="sotd"><div class="art"><span>${esc(s.brand)}</span><b>${s.year}</b><span>${esc(s.sector)}, ${s.nsrc} sources</span></div><div class="txt"><div class="chips"><span class="chip">${esc(s.status)}</span><span class="chip">${esc(s.type)}</span></div><h3>${esc(s.title)}</h3><p class="muted">Told in ${esc(s.told)}</p><div class="next"><small>What happened next</small><p style="margin-top:4px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">${esc(s.ev.split('\n')[0])}</p></div><a class="btn dark" style="align-self:flex-start" href="#story-${esc(s.id)}">Read the story →</a></div></article>`;
   coverflow(S.slice(0,8));
   eraBars($('homeEras'));
   const top=[...ERAS].map(e=>[e,S.filter(s=>eraOf(s.year)===e[0]).length]).sort((a,b)=>b[1]-a[1]);
@@ -1043,10 +1106,10 @@ const drawHome=()=>{
   $('homeSecs').innerHTML=SECT.map(x=>[x,secCount(x[0])]).sort((a,b)=>b[1]-a[1]).map(([x,n])=>`<a class="sec" href="#sector-${x[1]}">${x[0]}<span>${n} ${n===1?'story':'stories'}</span></a>`).join('')};
 const drawSectors=()=>{$('sx').innerHTML=SECT.map(x=>[x,secCount(x[0])]).sort((a,b)=>b[1]-a[1]).map(([x,n])=>{const ex=S.filter(s=>s.sector===x[0]).slice(0,3).map(s=>s.brand.replace(/\s*\(.*\)/,'')).join(', ');return `<a class="sxc g${pal(x[0])}" href="#sector-${x[1]}"><b>${n}</b><h3>${x[0]}</h3><p>${x[2]}</p><small>${n?esc(ex):'No stories yet. Submit the first.'}</small></a>`}).join('')};
 const drawEras=()=>{eraBars($('erasBig'));const lo=Math.min(...S.map(s=>s.year));$('erasLead').textContent=`From ${lo} to today. Pick a period to read every story told in it.`;
-  $('eraList').innerHTML=ERAS.map(e=>{const l=S.filter(s=>eraOf(s.year)===e[0]);return `<div class="erc"><b>${l.length}</b><h3><a href="#era-${e[0]}">${e[1]} →</a></h3><ul>${l.slice(0,3).map(s=>`<li><a href="#story-${esc(s.id)}">${s.year} · ${esc(s.brand.replace(/\s*\(.*\)/,''))}</a></li>`).join('')}</ul></div>`}).join('')};
+  $('eraList').innerHTML=ERAS.map(e=>{const l=S.filter(s=>eraOf(s.year)===e[0]);return `<div class="erc"><b>${l.length}</b><h3><a href="#era-${e[0]}">${e[1]} →</a></h3><ul>${l.slice(0,3).map(s=>`<li><a href="#story-${esc(s.id)}">${s.year} ${esc(s.brand.replace(/\s*\(.*\)/,''))}</a></li>`).join('')}</ul></div>`}).join('')};
 
 /* ---------- router ---------- */
-const TITLES={home:'The Collectors',browse:'All stories · The Collectors',steal:'Steal templates · The Collectors',sectors:'Sectors · The Collectors',eras:'Eras · The Collectors',saved:'Saved · The Collectors',about:'About · The Collectors',submit:'Submit a story · The Collectors',strategist:'AI Strategist · The Collectors',missing:'Not found · The Collectors'};
+const TITLES={home:'The Collectors',browse:'All stories | The Collectors',steal:'Steal templates | The Collectors',sectors:'Sectors | The Collectors',eras:'Eras | The Collectors',saved:'Saved | The Collectors',about:'About | The Collectors',submit:'Submit a story | The Collectors',strategist:'AI Strategist | The Collectors',missing:'Not found | The Collectors'};
 let lastView='';
 const show=v=>{document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==v);
   document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('on',a.dataset.r===v||(v==='browse'&&a.dataset.r==='browse')));
@@ -1062,7 +1125,7 @@ const route=()=>{const h=decodeURIComponent(location.hash.slice(1))||'home';let 
   if(v==='browse'){if(pre||lastView!=='browse'){Object.assign(st,{q:'',sector:'',era:'',type:'',status:'',n:24});if(pre)st[pre[1]]=pre[2]}fillSelects();setHeader();drawBrowse()}
   if(v==='steal')drawSteal();if(v==='strategist')drawStrategist();if(v==='sectors')drawSectors();if(v==='eras')drawEras();
   if(v==='saved'){const l=saved.map(id=>S.find(s=>s.id===id)).filter(Boolean);$('savedGrid').innerHTML=l.map(card).join('');$('savedEmpty').hidden=!!l.length}
-  show(v);if(v==='browse'&&$('bTitle').textContent!=='All stories')document.title=$('bTitle').textContent+' · The Collectors';lastView=v;window.scrollTo(0,0)};
+  show(v);if(v==='browse'&&$('bTitle').textContent!=='All stories')document.title=$('bTitle').textContent+' | The Collectors';lastView=v;window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);
 
 $('menuBtn').addEventListener('click',()=>{const o=$('nav').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',o)});
@@ -1131,35 +1194,21 @@ const EXAMPLES=["An AI agent that books meetings for sales teams","A stablecoin 
 let sgInit=false,sgPending='',sgBusy=false;
 const STOP=new Set('a an the and or for of to in on with my our your is are it its that this who what we i me be by at as from into app tool platform product build building built make makes help helps people users user using use new like than not but they them their'.split(' '));
 const words=t=>String(t||'').toLowerCase().match(/[a-z0-9]+/g)||[];
-const TECH=/\b(ai|agent|agents|llm|gpt|model|crypto|token|onchain|wallet|defi|stablecoin|blockchain|web3|nft|saas|api|software|startup|app|dev|developer|code)\b/i;
-const HINTS=[[/Fintech|Finance/,/\b(pay|pays|payment|payments|wallet|bank|banking|money|stablecoin|stablecoins|crypto|defi|lend|lending|loan|invest|investing|fintech|card|remit|remittance|savings|trading|token|onchain|bitcoin|ethereum|usdc)\b/],[/Health/,/\b(health|doctor|doctors|patient|patients|clinic|medical|medicine|fitness|therapy|wellness|nurse|hospital)\b/],[/Education/,/\b(learn|learning|student|students|school|course|courses|tutor|teach|teaching|education)\b/],[/Retail|Consumer/,/\b(shop|store|ecommerce|retail|commerce|brand|dtc|marketplace|sellers?)\b/],[/Entertainment|Media/,/\b(game|games|gaming|music|film|video|art|artists?|creators?|discord|podcast|content|newsletter|community)\b/],[/Food/,/\b(food|restaurant|coffee|drink|recipe|meal|meals|grocery)\b/],[/Travel/,/\b(travel|hotel|flights?|trip|trips|booking)\b/],[/Technology|Fintech/,/\b(ai|agent|agents|llm|gpt|model|models|software|saas|api|developer|developers|code|coding|data|automation|startup|chip|chips)\b/]];
 const TYPELINE={"Identity":"Sell who they become","Rebellion/enemy":"Pick a common enemy","Belonging/tribe":"Give them a tribe to join","Community lore":"Build lore your users retell","Underdog":"Be the underdog, out loud","Demystify the complex":"Make the complex obvious","Before and after":"Show the before and after","Curiosity gap":"Open a curiosity gap","Hope/optimism":"Sell the hopeful future","Fear/protection":"Protect them from a real fear","Vision/mission":"Recruit them into a mission"};
-let DF=null;
-const quickMatch=(product,audience)=>{
-  const text=product+' '+audience;
-  const q=[...new Set(words(text).filter(w=>w.length>2&&!STOP.has(w)))];
-  const docs=S.map(s=>({title:words(s.title+' '+s.brand),ctx:words(s.brandIntro+' '+s.context+' '+s.who),why:words(s.why+' '+s.steal+' '+s.belief),cai:words(s.cryptoAi)}));
-  if(!DF){DF={};docs.forEach(d=>new Set([...d.title,...d.ctx,...d.why,...d.cai]).forEach(w=>DF[w]=(DF[w]||0)+1))}
-  const idf=w=>Math.log(1+S.length/(1+(DF[w]||Object.keys(DF).filter(k=>w.length>4&&k.startsWith(w.slice(0,5))).reduce((a,k)=>a+DF[k],0))));
-  const secs=HINTS.filter(([,re])=>re.test(text)).map(([sec])=>sec);
-  const tech=TECH.test(text);
-  const scored=S.map((s,k)=>{const d=docs[k];let sc=0;
-    for(const w of q){const m=x=>x.some(y=>y===w||(w.length>4&&y.startsWith(w.slice(0,5))));const f=idf(w);if(m(d.title))sc+=1.6*f;if(m(d.why))sc+=1.1*f;if(m(d.ctx))sc+=.8*f;if(m(d.cai))sc+=(tech?1.3:.6)*f}
-    if(secs.some(re=>re.test(s.sector)))sc+=5;
-    if(tech&&s.cryptoAi)sc+=.5;
-    if(/Nonprofit/.test(s.sector)&&!secs.length)sc-=1;if(/Nonprofit/.test(s.sector)&&secs.length)sc-=3;
-    if(s.year<1950)sc-=1.5;if(tech&&s.year<1990)sc-=2.5;
-    sc+=Math.min(s.nsrc,6)*.15+(s.status==='Verified'?.5:0);return [s,sc]}).sort((a,b)=>b[1]-a[1]);
-  const pick=[],types=new Set();
-  for(const [s] of scored){if(pick.length===3)break;if(!types.has(s.type)){pick.push(s);types.add(s.type)}}
-  return {pick,pool:scored.slice(0,10).map(x=>x[0]).filter(s=>!pick.includes(s)).slice(0,5)}};
+const quickMatch=(product,audience)=>{const r=window.TCMatch.match(S,product,audience);return {...r,pick:r.pick.map(p=>p.story),why:r.pick.map(p=>p.transfer)}};
+const SELLS={business:'selling to businesses and professionals',consumer:'selling to consumers',developer:'selling to developers',creator:'selling to creators',public:'asking the public for support'};
+const fitNote=r=>{const Q=r.query,who=Q.customer?SELLS[Q.customer]:'';
+  if(r.fit==='unknown')return `I couldn't tell what kind of business this is, so these are broad picks. Say what it is and who pays for it (for example "a bookkeeping service for restaurants") for a closer match.`;
+  const as=`Reading this as ${/^[aeiou]/i.test(Q.label)?'an':'a'} ${esc(Q.label)}${who?`, ${who}`:''}${Q.problemLabel?`. The job: ${esc(Q.problemLabel)}`:''}.`;
+  if(r.fit==='close')return `${as} These stories come from businesses like yours, picked for the mechanism that fits.`;
+  return `${as} <b>Honest note: the library has no story from a business quite like yours yet.</b> These come from ${r.fit==='partial'?'nearby':'other'} industries, picked because the mechanism transfers. Steal the move, not the details.`};
 
 const libLine=s=>`[${s.id}] ${s.brand.replace(/\s*\(.*\)/,'')} (${s.year}), ${s.type}: ${cutT(s.title,150)}\n  Why it worked: ${cutT(s.why,230)}\n  The move: ${cutT(stealLines(s).join(' '),200)}${s.cryptoAi?`\n  For tech/crypto/AI: ${cutT(s.cryptoAi,160)}`:''}`;
 const strategistPrompt=(product,audience,stories)=>`You are The Collectors AI Strategist. The Collectors (${SITE}) is a library of real, sourced brand stories that made people buy. Its view: great products don't sell themselves, stories do.
 
 I'm building: ${product}${audience?`\nIt's for: ${audience}`:''}
 
-From the stories below, pick the three whose mechanism fits my product best (three different mechanisms) and show me how to steal each one. For each angle give me:
+First, in one or two lines, say what kind of business this is, who pays for it, and the hardest thing it has to make people believe. Then, from the stories below, pick the three whose mechanism answers that problem best (three different mechanisms). Judge fit on business model, customer and problem, not on shared words or on how famous the brand is, and prefer recent stories when two fit equally. If none of these stories comes from a business like mine, say so plainly and explain why each mechanism still transfers. For each angle give me:
 - the mechanism, in one line
 - the story it comes from, and why it fits my product
 - the move, specific to my product
@@ -1188,11 +1237,12 @@ const drawAngles=(read,list,note)=>{
   $('sgAll').addEventListener('click',()=>copy(list.map(([s,a],i)=>`ANGLE ${i+1}: ${a.mechanism}\nFrom: ${s.brand} (${s.year}), ${SITE}/#story-${s.id}\n${a.whyItFits?`Why it fits: ${a.whyItFits}\n`:''}The move: ${a.theMove}${a.headline?`\nHeadline: ${a.headline}`:''}${a.firstPost?`\nFirst post:\n${a.firstPost}`:''}`).join('\n\n'),'All three angles copied'));
   $('sgAgain').addEventListener('click',()=>{$('sgP').value='';$('sgA').value='';sgOut('');window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('sgP').focus(),300)})};
 
-const drawQuick=(product,audience)=>{const {pick,pool}=quickMatch(product,audience);
-  const list=pick.map(s=>[s,{mechanism:TYPELINE[s.type]||s.type,whyItFits:cutT(s.why,240),theMove:stealLines(s)[0]||'',headline:'',firstPost:''}]);
-  list.forEach(([s,a])=>{if(s.cryptoAi)a.theMove+=' '+s.cryptoAi.charAt(0).toUpperCase()+s.cryptoAi.slice(1)});
+const drawQuick=(product,audience)=>{const r=quickMatch(product,audience),{pick,pool}=r;
+  const tech=r.query.kinds.some(k=>['software','ai','crypto'].includes(k));
+  const list=pick.map((s,i)=>[s,{mechanism:TYPELINE[s.type]||s.type,whyItFits:r.why[i]+' What happened: '+cutT(s.why,200),theMove:stealLines(s)[0]||'',headline:'',firstPost:''}]);
+  if(tech)list.forEach(([s,a])=>{if(s.cryptoAi)a.theMove+=' '+s.cryptoAi.charAt(0).toUpperCase()+s.cryptoAi.slice(1)});
   const full=strategistPrompt(product,audience,pick.concat(pool));
-  drawAngles('',list,`Quick match: these three were picked by matching your words against the library. For angles written around your product, with headlines and first posts, <a href="${toClaude(full)}" target="_blank" rel="noopener">open the full Strategist prompt in Claude ↗</a> or <a href="#" id="sgCopyFull">copy it</a>.`);
+  drawAngles('',list,`${fitNote(r)}<br>This is the quick match. For angles written around your product, with headlines and first posts, <a href="${toClaude(full)}" target="_blank" rel="noopener">open the full Strategist prompt in Claude ↗</a> or <a href="#" id="sgCopyFull">copy it</a>.`);
   $('sgCopyFull').addEventListener('click',e=>{e.preventDefault();copy(full,'Strategist prompt copied')})};
 
 const STEPS=['Reading every story in the library…','Matching mechanisms to what you\'re building…','Writing your three angles…','Almost there: checking each angle against its source story…'];
@@ -1213,7 +1263,8 @@ const runStrategist=async(product,audience)=>{if(sgBusy)return;sgBusy=true;sgLas
     if(!out)throw new Error(err||'empty');
     const list=out.angles.map(a=>[BY[a.storyId],a]).filter(x=>x[0]);
     if(!list.length)throw new Error('empty');
-    bar(100);done();drawAngles(out.read,list,'Written by Claude from the stories in the library. Each angle links to its source story, so you can check the original.');
+    const far=list.filter(([,a])=>a.fit==='transfer').length;
+    bar(100);done();drawAngles(out.read,list,(far?`<b>Honest note: ${far===list.length?'none of these stories comes':far===1?'one of these stories doesn\'t come':'two of these stories don\'t come'} from a business like yours.</b> ${far===1?'It was':'They were'} picked because the mechanism transfers. `:'')+'Written by Claude from the stories in the library. Each angle links to its source story, so you can check the original.');
   }catch(e){done();drawQuick(product,audience)}
   const top=$('sgOut').getBoundingClientRect().top+scrollY-90;window.scrollTo({top,behavior:'smooth'})};
 
@@ -1227,7 +1278,7 @@ const drawStrategist=()=>{
 $('sgHome').addEventListener('submit',e=>{e.preventDefault();const p=$('sgHomeQ').value.trim();if(p.length<8){toast('Tell it a little more about what you\'re building');$('sgHomeQ').focus();return}keepProduct(p);sgPending=p;if(location.hash==='#strategist')route();else location.hash='strategist'});
 
 route();
-fetch('stories.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{S=d;S.forEach(s=>BY[s.id]=s);libReady();drawHome();if(location.hash&&location.hash!=='#home')route()}).catch(()=>{$('sotd').innerHTML='<p class="load">The archive could not be loaded. Refresh to try again.</p>';$('bCount').textContent='The archive could not be loaded.'});
+Promise.all([fetch('stories.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('visuals.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,v])=>{S=d;VIS=v;S.forEach(s=>BY[s.id]=s);libReady();drawHome();if(location.hash&&location.hash!=='#home')route()}).catch(()=>{$('sotd').innerHTML='<p class="load">The archive could not be loaded. Refresh to try again.</p>';$('bCount').textContent='The archive could not be loaded.'});
 }
 </script>
 <script>
@@ -1236,7 +1287,7 @@ function set(t){document.documentElement.dataset.theme=t;try{localStorage.setIte
 set(document.documentElement.dataset.theme||'dark');b.addEventListener('click',function(){set(document.documentElement.dataset.theme==='dark'?'light':'dark')})})();
 </script>
 <script>
-/* Ora-style layer: hero search, ranker, and the living type cloud */
+/* Ora-style layer: hero search, ranker, and the belief flips */
 (function(){
 var $=function(id){return document.getElementById(id)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
@@ -1251,48 +1302,16 @@ fetch('stories.json').then(function(r){return r.json()}).then(function(S){
     var top=S.filter(function(s){return s.sector===sec}).sort(function(a,b){return b.nsrc-a.nsrc||b.year-a.year}).slice(0,3);
     return '<div><h3>'+esc(sec)+'</h3><ol>'+top.map(function(s,i){return '<li><a href="#story-'+esc(s.id)+'"><span class="n">'+(i+1)+'</span><span class="ini">'+esc(ini(s.brand))+'</span><span class="nm">'+esc(nm(s.brand))+' <span class="n">'+esc(s.year)+'</span></span><span class="sc" title="Sources cited">'+s.nsrc+'</span></a></li>'}).join('')+'</ol></div>'}).join('');
 }).catch(function(){});
-/* the type cloud: loose letters drift like a crowd of half-told stories, then fall into a brand's name */
-var cv=$('cloud');if(!cv)return;
-var ctx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(2,window.devicePixelRatio||1);
-var WORDS=['PEDIGREE','APPLE','GUINNESS','NIKE','LUTHER','FRANKLIN','COCA-COLA','MILO','CANVA','VASELINE'];
-var CH='STORYTELLINGARTISTHEFTBELIEFSTEALPROOFFEELING0123456789&?!';
-var step0=11,N=window.innerWidth<700?520:900,P=[],wi=0,mode=0,t0=performance.now(),mx=-1e4,my=-1e4,run=false,rot=0;
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-function gauss(){return (Math.random()+Math.random()+Math.random()-1.5)/1.5}
-for(var i=0;i<N;i++){var th=Math.random()*6.283,ph=Math.acos(2*Math.random()-1),rr=.55+.45*Math.cbrt(Math.random());
-  P.push({c:CH[i%CH.length],sx:Math.sin(ph)*Math.cos(th)*rr,sy:Math.cos(ph)*rr*.82,sz:Math.sin(ph)*Math.sin(th)*rr,x:0,y:0,tx:null,ty:null,s:11+Math.random()*9,w:Math.random()})}
-function targets(word){
-  var o=document.createElement('canvas'),Wi=Math.round(W),Hi=Math.round(H),fs=Math.min(W/(word.length*.85),H*.3);o.width=Wi;o.height=Hi;var g=o.getContext('2d');
-  g.font='600 '+fs+'px "Inter Tight",Inter,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(word,W/2,H/2);
-  var d=g.getImageData(0,0,Wi,Hi).data,pts=[],step=Math.max(5,Math.round(fs/14));step0=step*1.25;
-  for(var y=0;y<Hi;y+=step)for(var x=0;x<Wi;x+=step)if(d[(y*Wi+x)*4+3]>128)pts.push([x,y]);
-  for(var k=pts.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),tmp=pts[k];pts[k]=pts[j];pts[j]=tmp}
-  P.forEach(function(p,i){if(i<pts.length){p.tx=pts[i][0];p.ty=pts[i][1]}else{p.tx=null}})}
-function frame(now){
-  if(!run)return;var el=(now-t0)/1000;
-  if(mode===0&&el>2.6){targets(WORDS[wi++%WORDS.length]);mode=1;t0=now}
-  else if(mode===1&&el>3.4){mode=0;t0=now;P.forEach(function(p){p.tx=null})}
-  rot+=.0025;var cr=Math.cos(rot),sr=Math.sin(rot),R=Math.min(W,H)*.66;
-  ctx.clearRect(0,0,W,H);ctx.textAlign='center';ctx.textBaseline='middle';
-  var ink=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#eae9e7';
-  for(var i=0;i<P.length;i++){var p=P[i];
-    var x3=p.sx*cr-p.sz*sr,z3=p.sx*sr+p.sz*cr,k=1/(1.6-z3*.6);
-    var cx=W/2+x3*R*k,cy=H/2+p.sy*R*k,form=mode===1&&p.tx!=null;
-    var gx=form?p.tx:cx,gy=form?p.ty:cy;
-    var dx=p.x-mx,dy=p.y-my,dd=dx*dx+dy*dy;if(dd<9000){var f2=(9000-dd)/9000*14;p.x+=dx/Math.sqrt(dd+1)*f2;p.y+=dy/Math.sqrt(dd+1)*f2}
-    var ease=form?.085:.05;p.x+=(gx-p.x)*ease;p.y+=(gy-p.y)*ease;
-    var a=form?1:Math.max(.16,(z3+1)/2)*(mode===1?.22:.9);
-    ctx.globalAlpha=a;ctx.fillStyle=form||p.w>.85?ink:'#9a968f';
-    ctx.font=(form?Math.max(9,step0):p.s*k).toFixed(1)+'px "IBM Plex Mono",ui-monospace,monospace';ctx.fillText(p.c,p.x,p.y)}
-  ctx.globalAlpha=1;requestAnimationFrame(frame)}
-function start(){if(run)return;run=true;requestAnimationFrame(frame)}
-size();P.forEach(function(p){p.x=W/2+p.sx*W*.3;p.y=H/2+p.sy*H*.3});
-addEventListener('resize',function(){size()});
-cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
-cv.addEventListener('pointerleave',function(){mx=my=-1e4});
-if(reduce){targets('STEAL');P.forEach(function(p){if(p.tx!=null){p.x=p.tx;p.y=p.ty}});mode=1;run=true;frame(performance.now());run=false;return}
-new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else run=false})}).observe(cv);
+/* belief flips: one story at a time, the old belief struck out and the new one under it */
+var fc=$('flipcard'),PICK=['pedigree-brazil-2025','chatgpt-2022','barbie-2023','savlon-india-2023','kfc-thailand-2024','thai-life-insurance-2024'];
+Promise.all(['stories.json','visuals.json'].map(function(u){return fetch(u).then(function(r){return r.json()})})).then(function(d){
+  var by={};d[0].forEach(function(s){by[s.id]=s});var L=PICK.filter(function(id){return by[id]&&d[1][id]}),n=0,vis=false;if(!L.length)return;
+  var draw=function(){var id=L[n%L.length],v=d[1][id];fc.href='#story-'+id;
+    fc.innerHTML='<span class="fl-in"><s>'+esc(v.from)+'</s><b>'+esc(v.to)+'</b><small>'+esc(by[id].brand.replace(/\s*\(.*?\)/g,''))+', '+esc(by[id].yearTold||by[id].year)+'</small></span>'};
+  draw();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(fc);
+  setInterval(function(){if(vis&&!fc.matches(':hover,:focus')){n++;draw()}},4200);
+}).catch(function(){fc.remove()});
 })();
 </script>
 <script>

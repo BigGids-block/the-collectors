@@ -558,9 +558,9 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
 .vz-big{font:500 clamp(52px,6vw,80px)/.95 var(--disp);letter-spacing:-.05em;color:var(--ink);display:block}
 .vz-up{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:end}
 .vz-up figcaption{margin:12px 0 0}
-.vz-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:150px;align-items:end}
-.vz-cols div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font-size:13px;color:var(--muted);text-align:center}
-.vz-cols i{display:block;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--muted) 55%,transparent)}
+.vz-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.vz-cols div{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font-size:13px;color:var(--muted);text-align:center}
+.vz-cols i{display:block;flex:none;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--muted) 55%,transparent)}
 .vz-cols div:last-child i{background:var(--mk)}
 .vz-share{display:flex;gap:2px;height:44px;margin-top:18px}
 .vz-share i{flex:1;background:color-mix(in srgb,var(--muted) 38%,transparent)}
@@ -1031,7 +1031,7 @@ let VIS={};
 const vzBy=e=>e.by?`<small class="vz-by">${esc(e.by)}</small>`:'';
 const vzDraw={
   bars:e=>{const mx=Math.max(...e.d.map(x=>x[1]));return `<figure><figcaption>${esc(e.t)}</figcaption>${e.d.map(x=>`<div class="vz-bar"><span>${esc(x[0])}</span><strong>${esc(x[2])}</strong><i style="width:${(x[1]/mx*100).toFixed(2)}%"></i></div>`).join('')}${vzBy(e)}</figure>`},
-  up:e=>{const mx=Math.max(100,100+e.v),h=n=>(n/mx*100).toFixed(2);return `<figure><div class="vz-up"><div><strong class="vz-big">${e.v>0?'+':'−'}${Math.abs(e.v)}%</strong><figcaption>${esc(e.t)}</figcaption>${vzBy(e)}</div><div class="vz-cols" aria-hidden="true"><div><i style="height:${h(100)}%"></i>Before</div><div><i style="height:${h(100+e.v)}%"></i>After</div></div></div></figure>`},
+  up:e=>{const mx=Math.max(100,100+e.v),h=n=>(n/mx*126).toFixed(1);return `<figure><div class="vz-up"><div><strong class="vz-big">${e.v>0?'+':'−'}${Math.abs(e.v)}%</strong><figcaption>${esc(e.t)}</figcaption>${vzBy(e)}</div><div class="vz-cols" aria-hidden="true"><div><i style="height:${h(100)}px"></i>Before</div><div><i style="height:${h(100+e.v)}px"></i>After</div></div></div></figure>`},
   share:e=>`<figure><strong class="vz-big">${e.v}%</strong><div class="vz-share" aria-hidden="true">${Array.from({length:50},(_,i)=>`<i${i<Math.round(e.v/2)?' class="f"':''}></i>`).join('')}</div><figcaption>${esc(e.t)}</figcaption>${vzBy(e)}</figure>`,
   time:e=>`<figure><ol class="vz-time">${e.d.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ol>${vzBy(e)}</figure>`,
   nums:e=>`<figure><div class="vz-nums">${e.d.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>${vzBy(e)}</figure>`,

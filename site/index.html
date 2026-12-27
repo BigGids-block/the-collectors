@@ -1315,13 +1315,14 @@ Promise.all(['stories.json','visuals.json'].map(function(u){return fetch(u).then
 })();
 </script>
 <script>
-/* email + story forms post to Netlify Forms; first-visit waitlist popup */
+/* email + story forms post to Netlify Forms; waitlist popup after the first finished story */
 (function(){
 var $=function(id){return document.getElementById(id)};
 var STORYTELLER='https://x.com/_biggids',HANDLE='@_biggids',SUBSTACK='https://gidsletter.substack.com';
 window.tcPost=function(name,data){data['form-name']=name;
   return fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data).toString()}).then(function(r){return r.ok}).catch(function(){return false})};
-var mark=function(v){try{localStorage.setItem('tc-pop',v)}catch(e){}};
+var seen=null;try{seen=localStorage.getItem('tc-pop')}catch(e){}
+var mark=function(v){seen=v;try{localStorage.setItem('tc-pop',v)}catch(e){}};
 window.tcJoin=function(email,source,msg,form){email=(email||'').trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='That email looks off. Mind checking it?';msg.style.color='var(--or)';return}
   /* Substack confirms every signup on its own page: open it with the email already filled in */
@@ -1337,8 +1338,23 @@ pop.addEventListener('click',function(e){if(e.target===pop)close('closed')});
 pop.addEventListener('keydown',function(e){if(e.key==='Escape')close('closed')});
 $('popForm').addEventListener('submit',function(e){e.preventDefault();tcJoin($('popEm').value,'popup',$('popMsg'),e.target)});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-join]');if(a){e.preventDefault();$('popMsg').textContent='';open()}});
-var seen=null;try{seen=localStorage.getItem('tc-pop')}catch(e){}
-if(!seen&&!/[?&]nopop/.test(location.search))setTimeout(open,1200);
+/* Ask only once a story is finished: read to the end of the lessons, or left after most of it.
+   MIN_SECS on the page keeps a quick look or a flick to the bottom from counting. */
+if(seen||/[?&]nopop/.test(location.search))return;
+var MIN_SECS=20,MOST=.6,at='',secs=0,far=0,ready=false;
+var tick=setInterval(function(){
+  try{seen=seen||localStorage.getItem('tc-pop')}catch(e){} /* may have been answered in another tab */
+  if(seen){clearInterval(tick);return}
+  if(document.hidden||!pop.hidden)return;
+  if(location.hash!==at){if(secs>=MIN_SECS&&far>=MOST)ready=true;at=location.hash;secs=0;far=0}
+  var art=document.querySelector('#story .art2');
+  if(!ready&&art&&art.offsetParent){
+    var boxes=art.querySelectorAll('.stl'),top=art.getBoundingClientRect().top,end=boxes[boxes.length-1].getBoundingClientRect().bottom;
+    secs++;far=Math.max(far,(innerHeight*.6-top)/(end-top));
+    if(secs>=MIN_SECS&&far>=1)ready=true}
+  /* never cut in while someone is typing or has a dialog open */
+  if(ready&&!$('dlg').open&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){clearInterval(tick);open()}
+},1000);
 })();
 </script>
 </body>

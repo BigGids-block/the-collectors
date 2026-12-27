@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "check": "node tools/check-visuals.mjs",
+    "test": "node --test tools/accounts.test.mjs",
     "dev": "node tools/build.mjs && wrangler dev",
     "deploy": "wrangler deploy"
   },

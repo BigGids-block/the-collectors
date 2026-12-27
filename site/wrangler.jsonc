@@ -8,7 +8,11 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/auth/*"]
   },
+  // Accounts. Cloudflare creates the database on the first deploy; the worker creates its tables.
+  "d1_databases": [{ "binding": "DB", "database_name": "the-collectors-accounts" }],
+  // Public, not a secret. Empty means login is switched off.
+  "vars": { "GOOGLE_CLIENT_ID": "" },
   "observability": { "enabled": true }
 }

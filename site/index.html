@@ -608,7 +608,7 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
       <button class="icon menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
-  <div class="sheet" id="sheet"><a href="#strategist">AI Strategist</a><a href="#era-fresh">Fresh stories</a><a href="#browse">Browse</a><a href="#steal">Steal templates</a><a href="#sectors">Sectors</a><a href="#eras">Eras</a><a href="#saved">Saved</a><a href="#about">About</a><a href="#submit">Submit a story</a></div>
+  <div class="sheet" id="sheet"><a href="#strategist">AI Strategist</a><a href="#era-fresh">Fresh stories</a><a href="#browse">Browse</a><a href="#steal">Steal templates</a><a href="#sectors">Sectors</a><a href="#eras">Eras</a><a href="#saved">Saved</a><a href="#about">About</a><a href="/signup">Weekly story by email</a><a href="#submit">Submit a story</a></div>
 </nav>
 
 <main id="app">
@@ -851,7 +851,7 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
   <div class="ftg">
     <div><a class="logo" href="#home"><i>TC</i>The Collectors</a><p style="margin-top:14px;max-width:300px">Great products don't sell themselves. Stories do.</p></div>
     <div><h4>Browse</h4><a href="#era-fresh">Fresh stories</a><a href="#sectors">Sectors</a><a href="#eras">Eras</a><a href="#steal">Steal templates</a><a href="#browse">All stories</a></div>
-    <div><h4>Collectors</h4><a href="#about">About</a><a href="#submit">Submit a story</a><a href="#saved">Saved</a><a href="#join" data-join>Join the list</a></div>
+    <div><h4>Collectors</h4><a href="#about">About</a><a href="#submit">Submit a story</a><a href="#saved">Saved</a><a href="/signup">Weekly story by email</a></div>
     <div><h4>Contact</h4><a href="https://x.com/_biggids">X @_biggids</a><a href="https://biggids.netlify.app">Big Gids</a></div>
   </div>
   <div class="copy"><span>© 2026 The Collectors</span><span>Made with ♥ by Big Gids</span></div>
@@ -1337,7 +1337,6 @@ $('popNo').addEventListener('click',function(){close('later')});
 pop.addEventListener('click',function(e){if(e.target===pop)close('closed')});
 pop.addEventListener('keydown',function(e){if(e.key==='Escape')close('closed')});
 $('popForm').addEventListener('submit',function(e){e.preventDefault();tcJoin($('popEm').value,'popup',$('popMsg'),e.target)});
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-join]');if(a){e.preventDefault();$('popMsg').textContent='';open()}});
 /* Ask only once a story is finished: read to the end of the lessons, or left after most of it.
    MIN_SECS on the page keeps a quick look or a flick to the bottom from counting. */
 if(seen||/[?&]nopop/.test(location.search))return;

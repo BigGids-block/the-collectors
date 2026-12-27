@@ -1,9 +1,12 @@
 // Cloudflare Worker for readthecollectors.com.
 // Static files (index.html, stories.json, images) are served from dist/ by Cloudflare.
-// Only /api/strategist runs here: the AI Strategist.
+// /api/strategist runs the AI Strategist; /auth/* and the other /api/* paths run accounts (lib/accounts.mjs).
 // Secret needed in Cloudflare (Settings > Variables and Secrets): ANTHROPIC_API_KEY.
 import { handleStrategist } from "./lib/strategist-core.mjs";
+import { handleAccounts, isAccountPath } from "./lib/accounts.mjs";
 import library from "./lib/library.generated.mjs";
+
+const storyIds = new Set(library.ids);
 
 // Light per-visitor limit (6 a minute) so nobody can drain the API key.
 // It lives in one Cloudflare instance's memory, so it is best effort, not exact.
@@ -26,6 +29,7 @@ export default {
       }
       return handleStrategist(request, { apiKey: env.ANTHROPIC_API_KEY, model: env.CLAUDE_MODEL, library });
     }
+    if (isAccountPath(url.pathname)) return handleAccounts(request, env, { storyIds });
     return env.ASSETS.fetch(request);
   },
 };

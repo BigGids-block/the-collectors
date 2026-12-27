@@ -593,6 +593,28 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
 @keyframes flin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.fl-in{animation:none}}
 [data-theme=dark] .sel select.set{background:var(--ink);color:#121212}
+/* ===== ACCOUNTS: log in, and the shelf of saved stories ===== */
+.lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center;min-height:min(720px,calc(100svh - 72px));padding-top:48px;padding-bottom:72px}
+.lg h1{font-size:clamp(42px,5.6vw,74px)}
+.gbtn{min-height:54px;padding:0 26px 0 20px;margin-top:32px;font-size:16px;gap:12px;background:#fff!important;color:#1f1f1f!important;box-shadow:0 0 0 1px #0000001f}
+.lg .fine{margin-top:18px;max-width:440px;font-size:15px;color:var(--muted)}
+.lg .err{margin-top:22px;color:var(--ink);max-width:440px;padding-left:14px;border-left:2px solid var(--or)}
+.shelf{position:relative;height:440px}
+.shelf a{position:absolute;width:min(330px,82%);height:250px;border-radius:20px;padding:24px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 60px #0006,inset 0 0 0 1px #ffffff26;transition:transform .6s var(--ease)}
+.shelf a:nth-child(1){left:18%;top:0;transform:rotate(5deg);background:linear-gradient(165deg,#7d66ee,#5a3fd6 50%,#1f1257)}
+.shelf a:nth-child(2){left:0;top:86px;transform:rotate(-4deg);background:linear-gradient(165deg,#2f9a53,#1b7a37 50%,#0a2b15)}
+.shelf a:nth-child(3){left:14%;top:184px;transform:rotate(1.5deg);background:linear-gradient(165deg,#e2622a,#a92e09 55%,#4a1404)}
+.shelf a:is(:hover,:focus-visible){transform:translateY(-14px)}
+.shelf small{font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.shelf s{display:block;font:500 17px/1.3 var(--disp);margin-bottom:6px}
+.shelf b{display:block;font:600 32px/1.02 var(--disp);letter-spacing:-.035em;text-wrap:balance}
+.nav-r .btn.lgn{padding:0 16px}
+.ini-btn{font:600 13px var(--disp)}
+.acct{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:26px;font-size:15px}
+.txtbtn{background:none;border:0;padding:0;min-height:44px;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(max-width:860px){.lg{grid-template-columns:minmax(0,1fr);min-height:0;gap:56px}}
+@media(max-width:600px){.nav-r .btn.lgn{display:inline-flex}#navSearch{display:none}}
+@media(max-width:360px){.logo i{display:none}}
 </style>
 </head>
 <body>
@@ -604,6 +626,8 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
       <button class="icon theme" id="themeBtn" aria-label="Switch dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="icon" href="#browse" id="navSearch" aria-label="Search stories"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
       <a class="icon" href="#saved" aria-label="Saved stories"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><b id="savedN" hidden></b></a>
+      <a class="btn light sm lgn" href="#login" id="navLogin">Log in</a>
+      <a class="icon ini-btn" href="#saved" id="navMe" hidden></a>
       <a class="btn dark sm" href="#submit">Submit a story</a>
       <button class="icon menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
@@ -788,9 +812,26 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
 
 <!-- SAVED -->
 <div data-view="saved" hidden>
-  <header class="ph"><div class="wrap"><span class="kick t0">Saved</span><h1>Your saved stories.</h1><p class="lead">Stories you bookmark are kept in this browser.</p></div></header>
+  <header class="ph"><div class="wrap"><span class="kick t0">Saved</span><h1>Your saved stories.</h1><p class="lead" id="savedLead">Kept in this browser only. <a href="#login" style="color:var(--ink);text-decoration:underline;text-underline-offset:4px">Log in</a> to have them on your phone and laptop too.</p><div class="acct" id="acct" hidden><span id="acctWho"></span><button class="btn light sm" id="logout" type="button">Log out</button><button class="txtbtn" id="acctDel" type="button">Delete my account</button></div></div></header>
   <section class="wrap" style="padding-bottom:88px"><div class="grid" id="savedGrid"></div><div class="empty" id="savedEmpty" hidden><h3>Nothing saved yet.</h3><p>Tap Save on any story to keep it here.</p><a class="btn dark" style="margin-top:20px" href="#browse">Browse the archive →</a></div></section>
 </div>
+
+<!-- LOG IN -->
+<div data-view="login" hidden><div class="wrap lg">
+  <div>
+    <h1>Keep the stories you steal.</h1>
+    <p class="lead">Save a story on your phone and find it on your laptop when it's time to write.</p>
+    <p class="err" id="loginErr" role="alert" hidden></p>
+    <a class="btn gbtn" id="google" href="/auth/google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</a>
+    <p class="fine">New here? The same button makes your account. We keep your name, your email and your saved stories, and you can delete all of it any time.</p>
+    <p class="fine"><a href="#browse" style="text-decoration:underline;text-underline-offset:4px">Keep reading without an account</a>. Every story stays open.</p>
+  </div>
+  <div class="shelf" aria-label="Stories you could save">
+    <a href="#story-kfc-thailand-2024"><small><span>KFC Thailand</span><span>2024</span></small><span><s>Order KFC and patients flood in</s><b>The spirits won't know it's KFC</b></span></a>
+    <a href="#story-patagonia-2011"><small><span>Patagonia</span><span>2011</span></small><span><s>Buy more, it's Black Friday</s><b>Don't buy this jacket</b></span></a>
+    <a href="#story-pedigree-brazil-2025"><small><span>Pedigree Brazil</span><span>2025</span></small><span><s>Just a street mutt</s><b>A breed worth adopting</b></span></a>
+  </div>
+</div></div>
 
 <!-- ABOUT -->
 <div data-view="about" hidden>
@@ -1081,7 +1122,7 @@ const drawStory=id=>{const i=S.findIndex(s=>s.id===id);if(i<0)return false;const
   </div>
   <section class="wrap" style="padding-bottom:24px"><div class="pn"><a href="#story-${esc(prev.id)}"><small>← Previous</small><b>${esc(prev.brand)}</b></a><a href="#story-${esc(next.id)}"><small>Next →</small><b>${esc(next.brand)}</b></a></div></section>
   <section class="band" style="padding-top:64px"><div class="wrap"><div class="head"><h2 style="font-size:36px">Similar stories</h2><a class="btn light" href="#type-${slugify(s.type)}">More ${esc(s.type.toLowerCase())} stories →</a></div><div class="grid">${sim.map(card).join('')}</div></div></section>`;
-  $('saveBtn').addEventListener('click',()=>{const k=saved.indexOf(id);if(k<0){saved.push(id);toast('Saved to this browser')}else{saved.splice(k,1);toast('Removed from saved')}persist();const on=saved.includes(id);$('saveBtn').textContent=on?'Saved ✓':'Save story';$('saveBtn').className='btn '+(on?'light':'dark')});
+  $('saveBtn').addEventListener('click',()=>{const k=saved.indexOf(id);if(k<0){saved.push(id);toast(me?'Saved to your account':'Saved to this browser')}else{saved.splice(k,1);toast('Removed from saved')}persist();if(me)syncSaved(k<0?{add:[id]}:{remove:[id]});const on=saved.includes(id);$('saveBtn').textContent=on?'Saved ✓':'Save story';$('saveBtn').className='btn '+(on?'light':'dark')});
   $('linkBtn').addEventListener('click',()=>copy(location.href,'Link copied'));
   wireApply(s);
   $('stealCopy').addEventListener('click',()=>copy(s.steal+(s.cryptoAi?'\n\nHow a crypto or AI project could steal this: '+s.cryptoAi:''),'Copied'));
@@ -1108,22 +1149,50 @@ const drawSectors=()=>{$('sx').innerHTML=SECT.map(x=>[x,secCount(x[0])]).sort((a
 const drawEras=()=>{eraBars($('erasBig'));const lo=Math.min(...S.map(s=>s.year));$('erasLead').textContent=`From ${lo} to today. Pick a period to read every story told in it.`;
   $('eraList').innerHTML=ERAS.map(e=>{const l=S.filter(s=>eraOf(s.year)===e[0]);return `<div class="erc"><b>${l.length}</b><h3><a href="#era-${e[0]}">${e[1]} →</a></h3><ul>${l.slice(0,3).map(s=>`<li><a href="#story-${esc(s.id)}">${s.year} ${esc(s.brand.replace(/\s*\(.*\)/,''))}</a></li>`).join('')}</ul></div>`}).join('')};
 
+/* ---------- accounts ---------- */
+/* Signed in, the account's list is the real one and this browser keeps a copy. Signed out, saves stay in this browser. */
+let me=null,cameFrom='';
+const api=(path,method='GET',body)=>fetch(path,{method,headers:body?{'content-type':'application/json'}:{},body:body&&JSON.stringify(body)}).then(async r=>{if(r.status===401){try{localStorage.removeItem('tc-saved-owner')}catch(e){}setMe(null);throw new Error('signed out')}if(!r.ok)throw new Error(r.status);return r.json()});
+const setMe=u=>{me=u;$('navLogin').hidden=!!u;$('navMe').hidden=!u;$('acct').hidden=!u;$('savedLead').hidden=!!u;
+  if(u){const ini=u.name.split(/\s+/).filter(Boolean).map(w=>w[0]);$('navMe').textContent=(ini[0]+(ini.length>1?ini.at(-1):'')).toUpperCase();$('navMe').setAttribute('aria-label','Your account and saved stories');$('acctWho').textContent=`Signed in as ${u.email}`}};
+const setSaved=l=>{saved=l;persist();if(location.hash==='#saved'&&S.length)route();
+  const b=$('saveBtn');if(b&&location.hash.startsWith('#story-')){const on=l.includes(decodeURIComponent(location.hash.slice(7)));b.textContent=on?'Saved ✓':'Save story';b.className='btn '+(on?'light':'dark')}};
+const syncSaved=change=>api('/api/saved','POST',change).catch(()=>toast(me?"Couldn't reach your account. Try again.":'You were logged out. Saved to this browser.'));
+const drawLogin=()=>{const why=new URLSearchParams(location.search).get('login');
+  $('loginErr').hidden=!why;$('loginErr').textContent=why==='off'?"Log in isn't switched on yet. Saved stories still work in this browser.":"That didn't go through. Try the button again.";
+  $('google').href='/auth/google?next='+encodeURIComponent(/^story-[\w-]+$/.test(cameFrom)?cameFrom:'saved')};
+window.addEventListener('hashchange',e=>{cameFrom=decodeURIComponent((e.oldURL.split('#')[1]||''))});
+const signOut=()=>{try{localStorage.removeItem('tc-saved-owner')}catch(e){}setMe(null);setSaved([]);location.hash='home'};
+$('logout').addEventListener('click',()=>api('/api/logout','POST').then(()=>{signOut();toast('Logged out')}).catch(()=>toast("That didn't go through. Try again.")));
+$('acctDel').addEventListener('click',()=>{const b=$('acctDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete it for good';setTimeout(()=>{delete b.dataset.sure;b.textContent='Delete my account'},5000);return}
+  api('/api/me','DELETE').then(()=>{signOut();toast('Your account is deleted')}).catch(()=>toast("That didn't go through. Try again."))});
+const loadMe=()=>{if(!/(^|; )tc-in=1/.test(document.cookie))return;
+  api('/api/me').then(async r=>{setMe(r.user);
+    /* first visit after logging in on this browser: carry over what was saved here */
+    let owner='';try{owner=localStorage.getItem('tc-saved-owner')||''}catch(e){}
+    const mine=owner===r.user.email?[]:saved.filter(id=>!r.saved.includes(id));
+    const list=mine.length&&!owner?(await api('/api/saved','POST',{add:mine})).saved:r.saved;
+    try{localStorage.setItem('tc-saved-owner',r.user.email)}catch(e){}
+    setSaved(list);if(location.hash==='#login')location.replace('#saved')}).catch(()=>{})};
+
 /* ---------- router ---------- */
-const TITLES={home:'The Collectors',browse:'All stories | The Collectors',steal:'Steal templates | The Collectors',sectors:'Sectors | The Collectors',eras:'Eras | The Collectors',saved:'Saved | The Collectors',about:'About | The Collectors',submit:'Submit a story | The Collectors',strategist:'AI Strategist | The Collectors',missing:'Not found | The Collectors'};
+const TITLES={home:'The Collectors',browse:'All stories | The Collectors',steal:'Steal templates | The Collectors',sectors:'Sectors | The Collectors',eras:'Eras | The Collectors',saved:'Saved | The Collectors',login:'Log in | The Collectors',about:'About | The Collectors',submit:'Submit a story | The Collectors',strategist:'AI Strategist | The Collectors',missing:'Not found | The Collectors'};
 let lastView='';
 const show=v=>{document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==v);
   document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('on',a.dataset.r===v||(v==='browse'&&a.dataset.r==='browse')));
   $('nav').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false');
+  $('joinBand').hidden=v==='login';
   if(TITLES[v])document.title=TITLES[v]};
 const route=()=>{const h=decodeURIComponent(location.hash.slice(1))||'home';let v=h;
   if(dlg.open)dlg.close();
   const pre=h.match(/^(sector|era|type)-(.+)$/);
   if(h.startsWith('story-'))v='story';else if(pre||h==='browse')v='browse';
   if(!document.querySelector(`[data-view="${v}"]`))v='missing';
-  if(!S.length&&v!=='home'&&v!=='about'&&v!=='submit'&&v!=='missing'){show(v);return}
+  if(!S.length&&v!=='home'&&v!=='about'&&v!=='login'&&v!=='submit'&&v!=='missing'){show(v);return}
   if(v==='story'&&!drawStory(h.slice(6)))v='missing';
   if(v==='browse'){if(pre||lastView!=='browse'){Object.assign(st,{q:'',sector:'',era:'',type:'',status:'',n:24});if(pre)st[pre[1]]=pre[2]}fillSelects();setHeader();drawBrowse()}
   if(v==='steal')drawSteal();if(v==='strategist')drawStrategist();if(v==='sectors')drawSectors();if(v==='eras')drawEras();
+  if(v==='login'){if(me){location.replace('#saved');return}drawLogin()}
   if(v==='saved'){const l=saved.map(id=>S.find(s=>s.id===id)).filter(Boolean);$('savedGrid').innerHTML=l.map(card).join('');$('savedEmpty').hidden=!!l.length}
   show(v);if(v==='browse'&&$('bTitle').textContent!=='All stories')document.title=$('bTitle').textContent+' | The Collectors';lastView=v;window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);
@@ -1277,7 +1346,7 @@ const drawStrategist=()=>{
   if(sgPending){const p=sgPending;sgPending='';$('sgP').value=p;runStrategist(p,'')}};
 $('sgHome').addEventListener('submit',e=>{e.preventDefault();const p=$('sgHomeQ').value.trim();if(p.length<8){toast('Tell it a little more about what you\'re building');$('sgHomeQ').focus();return}keepProduct(p);sgPending=p;if(location.hash==='#strategist')route();else location.hash='strategist'});
 
-route();
+route();loadMe();
 Promise.all([fetch('stories.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('visuals.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,v])=>{S=d;VIS=v;S.forEach(s=>BY[s.id]=s);libReady();drawHome();if(location.hash&&location.hash!=='#home')route()}).catch(()=>{$('sotd').innerHTML='<p class="load">The archive could not be loaded. Refresh to try again.</p>';$('bCount').textContent='The archive could not be loaded.'});
 }
 </script>

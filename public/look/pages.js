@@ -38,7 +38,8 @@ const run=async(p,a)=>{const out=$('#sgo'),b=$('#sgf button[type=submit]');mem('
     <div class="rd end"><p class="big2">Want headlines and first posts, written for your product?</p><p>This page matches you to stories. Claude does the writing: the button opens a chat with your product and ten matching stories already filled in.</p><div class="bt"><a class="box" target="_blank" rel="noopener" href="${esc(claude(fp))}">Open it all in Claude</a><button class="box" type="button" id="fpc">Copy the prompt</button></div></div>`;
     $('#fpc').onclick=()=>copy(fp,'Copied. Paste it into Claude or ChatGPT.');out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})
   }catch(e){oops(out)()}b.disabled=false;b.textContent='Find my three stories'};
-const strategist=()=>{dark();
+const warm=()=>{loadMatch().catch(()=>{});get('lib.json').catch(()=>{})};
+const strategist=()=>{dark();warm();
   main.innerHTML=`<section class="sg"><form id="sgf"><h1><label for="sgq">I’m building</label></h1><textarea id="sgq" rows="1" maxlength="300" placeholder="an AI agent that books meetings"></textarea><div class="for"><label for="sga">for</label><input id="sga" type="text" maxlength="120" autocomplete="off" placeholder="sales teams"></div><div class="fo"><p>Tell the AI Strategist what you’re making. It goes through all ${D.length} stories and hands you three that worked for a business like yours, with the move to copy from each.</p><button class="box" type="submit">Find my three stories</button></div></form><div id="sgo" aria-live="polite"></div></section>${foot}`;
   const q=$('#sgq'),grow=()=>{q.style.height='auto';q.style.height=q.scrollHeight+'px'};q.oninput=grow;listen(window,'resize',grow);document.fonts.ready.then(()=>q.isConnected&&grow());
   q.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#sgf').requestSubmit()}};
@@ -90,5 +91,5 @@ const submit=()=>{dark();page('Know a story that worked?','Send the campaign, th
 /* ---------- about ---------- */
 const about=()=>{dark();page('Great products don’t sell themselves. Stories do.','I collect the stories that worked, from Nike to the Bitcoin whitepaper, so we can tell better ones.',`<div class="two"><h2>What’s in here</h2><div><p>${D.length} real campaigns, speeches, founding tales and launches, from ${Math.min(...D.map(s=>s.y))} to this year. Each one is in plain words, points back to its sources, and ends with the move you can steal.</p><p>If a claim has no source, it stays out.</p></div></div><div class="two"><h2>Made by Big Gids</h2><div><p>I tell a story every day on X: one that worked, and how today’s companies could use it. If your product is ahead of its story, that’s the work I do.</p><div class="bt"><a class="box" href="https://x.com/_biggids" target="_blank" rel="noopener">Message me on X</a><a class="box" href="#submit">Submit a story</a></div></div></div>`)};
 
-return {strategist,ask,templates,sources,proof,connect,pass,saved,submit,about};
+return {warm,strategist,ask,templates,sources,proof,connect,pass,saved,submit,about};
 };

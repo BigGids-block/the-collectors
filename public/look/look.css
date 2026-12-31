@@ -20,9 +20,9 @@ body.solid #nav{background:linear-gradient(var(--bg),color-mix(in srgb,var(--bg)
 /* hero */
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--pad)}
 .reel,.reel>*{position:absolute;inset:0}/* the still sits exactly where the clip will be, so the clip can fade in over it */
-.reel>img{inset:auto;top:-7svh;left:50%;width:max(129vw,231svh);max-width:none;height:max(72.6vw,130svh);object-fit:cover;transform:translateX(-50%) var(--t,);animation:push 14s linear both}@keyframes push{to{scale:1.07}}
+.reel>img{inset:auto;top:-7svh;left:50%;width:max(129vw,231svh);max-width:none;height:max(72.6vw,130svh);object-fit:cover;transform:translateX(calc(-50% + var(--x,0%))) var(--t,);animation:push 14s linear both}@keyframes push{to{scale:1.07}}
 /* taller than the screen, so YouTube's title, captions and links fall outside it */
-.reel iframe{border:0;inset:auto;top:-7svh;left:50%;width:max(129vw,231svh);height:max(72.6vw,130svh);transform:translateX(-50%);opacity:0;transition:opacity .9s;pointer-events:none}.reel iframe.on{opacity:1}
+.reel iframe{border:0;inset:auto;top:-7svh;left:50%;width:max(129vw,231svh);height:max(72.6vw,130svh);transform:translateX(calc(-50% + var(--x,0%)));opacity:0;transition:opacity .9s;pointer-events:none}.reel iframe.on{opacity:1}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.5),transparent 20%,transparent 42%,rgba(0,0,0,.78));pointer-events:none}
 .hero>*:not(.reel){position:relative;z-index:2}
 .hero h1{font-size:clamp(50px,min(10.6vw,21svh),230px);line-height:.88;margin:0 0 0 -.035em;padding-bottom:.14em;text-wrap:balance}.hero h1 span{display:block}

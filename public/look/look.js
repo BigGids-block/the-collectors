@@ -25,7 +25,9 @@ const foot=`<footer><div class="lk">${[['strategist','AI Strategist'],['template
 /* ---------- home ---------- */
 /* clip, still (a frame YouTube itself serves, so it is sharp and matches the clip), name, company, start second, still position */
 const YT=(id,n)=>`https://i.ytimg.com/vi/${id}/${n}.jpg`;
-const F=[['3hCtukSt_e0','maxres2','Sara Blakely','Spanx',25],['V6h_EDcj12k','maxres2','Brian Chesky','Airbnb',240],['kYfNvmF0Bqw','sd2','Steve Jobs','Apple',20],['lXLBTBBil2U','maxresdefault','Jensen Huang','NVIDIA',240,'scale(1.32) translate(-7%,5%)'],['mFZLAEyoDEU','maxres1','Jeff Bezos','Amazon',25],['GUjt0iRJ3eo','maxres1','Melanie Perkins','Canva',240]];
+const FO=[['3hCtukSt_e0','maxres2','Sara Blakely','Spanx',25],['V6h_EDcj12k','maxres2','Brian Chesky','Airbnb',240,'',-16.8],['kYfNvmF0Bqw','sd2','Steve Jobs','Apple',20,'',-12],['lXLBTBBil2U','maxresdefault','Jensen Huang','NVIDIA',240,'scale(1.32) translate(-7%,5%)',2.8],['mFZLAEyoDEU','maxres1','Jeff Bezos','Amazon',25,'',5.5],['GUjt0iRJ3eo','maxres1','Melanie Perkins','Canva',240,'',13]];
+/* a phone only shows a narrow slice of each clip: the last number slides it so the founder is in that slice. Sara Blakely's clip cuts to a wide shot, so phones start with Jensen Huang instead */
+const F=window.PHONE?[3,1,2,4,5].map(k=>FO[k]):FO;
 const ic={next:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',prev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',pause:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',play:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>'};
 const panel=(id,fs,line)=>{const s=BY[id];return `<a class="pan${s.img?' sh':' po'}" href="#story-${id}" style="${vars(s)};--fs:${fs}vw">${s.img?`<img class="im" src="img/${s.img}.jpg" alt="" style="object-position:${s.pos}" loading="lazy">`:`<span class="poster f-${s.f}">${esc(s.line)}</span>`}<span class="tx"><h2 class="f-${s.f}">${esc(s.n)}</h2><span class="row"><p>${esc(line)}</p><span class="box" style="--ink:${s.ink};--bg:${s.bg}">Read the story</span></span></span></a>`};
 const home=()=>{theme('#0b0b0a','#f4f1ea');
@@ -39,21 +41,23 @@ const home=()=>{theme('#0b0b0a','#f4f1ea');
   <a class="tease" href="#explore"><span class="rows" aria-hidden="true">${rw(half.slice(0,8))}${rw(half.slice(8,16))}${rw(half.slice(16,24))}</span><span class="ov"><span class="big">Wander the wall</span><span class="box">Open Explore</span></span></a>
   ${panel('henry-dunant-red-cross-1862',14.2,'He saw thousands of wounded soldiers left to die after one battle, and wrote a book about it. That book started the Red Cross.')}${foot}`);
   /* each clip starts hidden, one ahead of time, so YouTube's own buttons and loading ring are gone before anyone sees it */
-  let i=0,run=!still,t,cur=null;const reel=$('#reel'),HOLD=13000,CLEAR=3000;
+  let i=0,run=!still,t,cur=null;const reel=$('#reel'),HOLD=13000,CLEAR=3400;
   const cmd=(c,f,...a)=>{try{c.v.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a}),'*')}catch(e){}};
   const make=k=>{const f=F[k],own=k===0&&early&&early.v&&early.v.isConnected,c={k,ready:false,v:own?early.v:CLIP(f[0],f[4]),im:own?early.im:new Image()};if(own)early.v=null;else{c.im.alt='';c.im.src=YT(f[0],f[1]);if(f[5])c.im.style.setProperty('--t',f[5]);reel.append(c.v)}
+    if(window.PHONE&&f[6])for(const e of [c.im,c.v])e.style.setProperty('--x',f[6]+'%');
     /* keep asking until the player answers, so no time is lost once it starts */
     const ask=setInterval(()=>{if(c.seen||!c.v.isConnected)return clearInterval(ask);try{c.v.contentWindow.postMessage(JSON.stringify({event:'listening',id:f[0],channel:'widget'}),'*')}catch(e){}},200);later(()=>clearInterval(ask));return c};
   let nxt=null;const drop=c=>{if(c){c.v.remove();c.im.remove()}};
   const reveal=c=>{c.v.classList.add('on');clearTimeout(t);if(run)t=setTimeout(step,HOLD);if(!nxt&&run)setTimeout(()=>{if(cur===c&&!nxt&&run&&reel.isConnected)nxt=make((c.k+1)%F.length)},1500)};
   const show=()=>{clearTimeout(t);const f=F[i],old=cur;$('#who').innerHTML=`<b>${f[2]}</b><span>${f[3]}</span>`;
-    if(!run){drop(old);cur=null;reel.innerHTML=`<img src="${YT(f[0],f[1])}" alt=""${f[5]?` style="--t:${f[5]}"`:''}>`;return}
+    if(!run){drop(old);cur=null;reel.innerHTML=`<img src="${YT(f[0],f[1])}" alt="" style="${f[5]?`--t:${f[5]};`:''}${window.PHONE&&f[6]?`--x:${f[6]}%`:''}">`;return}
     if(nxt&&nxt.k===i){cur=nxt;nxt=null}else{drop(nxt);nxt=null;cur=make(i)}
     if(!cur.im.isConnected)reel.prepend(cur.im);if(cur.ready)reveal(cur);setTimeout(()=>drop(old),cur.ready?950:0);if(!cur.ready&&old)drop(old);
     if(!cur.ready)t=setTimeout(step,HOLD+9000)};
   const step=()=>{i=(i+1)%F.length;show()};
-  listen(window,'message',e=>{let h='';try{h=new URL(e.origin).hostname}catch(x){}if(!/(^|\.)youtube(-nocookie)?\.com$/.test(h))return;const c=[cur,nxt].find(c=>c&&c.v.contentWindow===e.source);if(!c||c.seen)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
-    const st=d.event==='onStateChange'?d.info:d.info&&d.info.playerState;if(d.info&&d.info.currentTime!==undefined)c.at=d.info.currentTime;if(st===1){c.seen=true;cmd(c,'unloadModule','captions');setTimeout(()=>{c.ready=true;if(c===cur)reveal(c)},Math.max(0,CLEAR-1000*Math.max(0,(c.at||F[c.k][4])-F[c.k][4])))}});
+  listen(window,'message',e=>{let h='';try{h=new URL(e.origin).hostname}catch(x){}if(!/(^|\.)youtube(-nocookie)?\.com$/.test(h))return;const c=[cur,nxt].find(c=>c&&c.v.contentWindow===e.source);if(!c)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
+    const st=d.event==='onStateChange'?d.info:d.info&&d.info.playerState;if(c.seen){/* if the clip stalls, show the still again until it plays */if(c.ready&&c===cur&&run){if(st===2||st===3){c.v.classList.remove('on');clearTimeout(c.bk);if(st===2)cmd(c,'playVideo')}else if(st===1){clearTimeout(c.bk);c.bk=setTimeout(()=>c===cur&&c.v.classList.add('on'),1200)}}return}
+    if(d.info&&d.info.currentTime!==undefined)c.at=d.info.currentTime;if(st===1){c.seen=true;cmd(c,'unloadModule','captions');setTimeout(()=>{c.ready=true;if(c===cur)reveal(c)},CLEAR-Math.min(500,1000*Math.max(0,(c.at||0)-F[c.k][4])))}});
   $('#nx').onclick=step;
   $('#pz').onclick=()=>{run=!run;$('#pz').innerHTML=run?ic.pause:ic.play;$('#pz').setAttribute('aria-label',run?'Pause the videos':'Play the videos');clearTimeout(t);if(run){if(cur){cmd(cur,'playVideo');t=setTimeout(step,HOLD)}else{reel.innerHTML='';show()}}else{if(cur)cmd(cur,'pauseVideo');drop(nxt);nxt=null}};
   if(!run)$('#pz').innerHTML=ic.play;
@@ -188,6 +192,7 @@ const nav=$('#nav'),menu=o=>{$('#menu').hidden=!o;$('#menuB').textContent=o?'Clo
 $('#menuB').onclick=()=>menu($('#menu').hidden);
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
   if(h.startsWith('#story-')&&!BY[h.slice(7)]){e.preventDefault();toast('That story isn’t in the library.')}else if(h===location.hash){menu(false);scrollTo({top:0,behavior:'smooth'})}});
+for(const v of ['pointerenter','focusin'])$('.sgw').addEventListener(v,()=>PG.warm(),{once:true});
 $('.sgx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();PG.ask(b.dataset.ask)});
 let ly=0;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)>6){nav.classList.toggle('up',y>ly&&y>140);ly=y}},{passive:true});
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});

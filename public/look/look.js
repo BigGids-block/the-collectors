@@ -156,16 +156,16 @@ const story=id=>{const s=BY[id];if(!s)return false;theme(s.bg,s.ink,s.ac);const 
 /* ---------- cards ---------- */
 let ci=0,ct='';
 const cards=()=>{theme('#0b0b0a','#f4f1ea');
-  main.innerHTML=`<section class="dk"><h1 class="dq">Deal me moves about <select aria-label="What the move is about"><option value="">anything</option>${[...new Set(D.map(s=>s.ty))].map(t=>`<option value="${esc(t)}"${ct===t?' selected':''}>${esc(ABOUT[t]||t)}</option>`).join('')}</select></h1><div class="pile" id="pile" tabindex="0" aria-label="Cards. Use the left and right arrow keys."></div><div class="ctl"><button class="rb" id="cp" type="button" aria-label="Previous card">${ic.prev}</button><output id="cn" aria-live="polite"></output><button class="rb" id="cx" type="button" aria-label="Next card">${ic.next}</button></div></section>`;
+  main.innerHTML=`<section class="dk"><h1 class="dq">Show me ideas to steal about <select aria-label="What the idea is about"><option value="">anything</option>${[...new Set(D.map(s=>s.ty))].map(t=>`<option value="${esc(t)}"${ct===t?' selected':''}>${esc(ABOUT[t]||t)}</option>`).join('')}</select></h1><div class="pile" id="pile" tabindex="0" aria-label="Cards. Use the left and right arrow keys."></div><div class="ctl"><button class="rb" id="cp" type="button" aria-label="Previous card">${ic.prev}</button><output id="cn" aria-live="polite"></output><button class="rb" id="cx" type="button" aria-label="Next card">${ic.next}</button></div></section>`;
   const pile=$('#pile');get('moves.json').then(a=>{if(pile.isConnected)deal(a)}).catch(()=>{if(pile.isConnected)pile.innerHTML='<p>The cards didn’t load. Check your connection and refresh the page.</p>'})};
 const deal=ALL=>{let M=[];const pick=()=>M=ALL.map(m=>({s:BY[m[0]],h:m[1],p:m[2]})).filter(m=>!ct||m.s.ty===ct);pick();
   const P=$('#pile'),at=k=>M[(k%M.length+M.length)%M.length];
-  const mk=k=>{const m=at(k),s=m.s,e=document.createElement('div');e.className='card'+(s.img?'':' flat');e.style.cssText=vars(s);e.innerHTML=`${art(s)}<div class="bd"><div><h2 class="f-${s.f==='p'||s.f==='a'?'s':s.f}">${esc(m.h)}</h2><p>${esc(m.p)}</p></div><div class="ft"><a href="#story-${s.id}">${esc(s.n)}<br>${s.y}</a><button class="box" type="button">Copy as a prompt</button></div></div>`;e.querySelector('button').onclick=()=>{const t=`Use this move from The Collectors on my product.\n\nThe move: ${m.h}. ${m.p}\nWhere it comes from: ${s.n}, ${s.y}. ${s.t}\n\nMy product: [what you sell, and to whom]\n\nGive me three ideas built only on this move.`;navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into Claude or ChatGPT.'),()=>toast('Your browser blocked copying.'))};return e};
-  let q=[];const place=()=>{q.forEach((e,p)=>{e.dataset.p=p;e.inert=p>0;e.style.transform=''});$('#cn').textContent=`${(ci%M.length+M.length)%M.length+1} of ${M.length}`};
+  const mk=k=>{const m=at(k),s=m.s,e=document.createElement('div');e.className='card'+(s.img?'':' flat');e.style.cssText=vars(s);e.innerHTML=`${art(s)}<div class="bd"><div><h2 class="f-${s.f==='p'||s.f==='a'?'s':s.f}">${esc(m.h)}</h2><p>${esc(m.p)}</p></div><div class="ft"><a href="#story-${s.id}">${esc(s.n)}<br>${s.y}</a><button class="box" type="button">Copy as a prompt</button></div></div>`;e.querySelector('button').onclick=()=>{const t=`Use this idea from The Collectors on my product.\n\nThe idea: ${m.h}. ${m.p}\nWhere it comes from: ${s.n}, ${s.y}. ${s.t}\n\nMy product: [what you sell, and to whom]\n\nGive me three ideas built only on this idea.`;navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into Claude or ChatGPT.'),()=>toast('Your browser blocked copying.'))};return e};
+  let q=[];const place=()=>{q.forEach((e,p)=>{e.dataset.p=p;e.inert=p>0;e.style.transform=''});$('#cn').textContent=`${(ci%M.length+M.length)%M.length+1} of ${M.length} ideas`};
   const fill=()=>{P.innerHTML='';q=[];for(let k=0;k<5;k++){const e=mk(ci+k);q.push(e);P.append(e)}place()};fill();$('.dq select').onchange=e=>{ct=e.target.value;ci=0;pick();fill()};
   const step=d=>{if(d>0){const o=q.shift();o.style.transform='';o.classList.add('out');o.inert=true;setTimeout(()=>o.remove(),650);ci++;const e=mk(ci+4);e.dataset.p=4;P.append(e);q.push(e)}else{ci--;const e=mk(ci);e.classList.add('outr');P.append(e);e.getBoundingClientRect();q.unshift(e);q.pop().remove();requestAnimationFrame(()=>e.classList.remove('outr'))}place()};
   $('#cx').onclick=()=>step(1);$('#cp').onclick=()=>step(-1);
-  listen(window,'keydown',e=>{if(e.target.matches('select,input'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+  listen(window,'keydown',e=>{if(e.target.closest('select,input,.dd,.ddl'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
   let s0=null;P.style.touchAction='pan-y';listen(P,'pointerdown',e=>{if(!e.target.closest('button,a'))s0=e.clientX});listen(window,'pointermove',e=>{if(s0===null)return;const d=e.clientX-s0;q[0].style.transition='none';q[0].style.transform=`translateX(${d}px) rotate(${d*.012}deg)`});
   const end=e=>{if(s0===null)return;const d=e.clientX-s0;s0=null;q[0].style.transition='';if(Math.abs(d)>90)step(d<0?1:-1);else q[0].style.transform=''};listen(window,'pointerup',end);listen(window,'pointercancel',end)};
 
@@ -178,8 +178,32 @@ const research=()=>{paper();const c=(k,l)=>`<a class="${l?'ld':''}" href="#resea
   main.innerHTML=`<section class="rs"><h1 class="mast">Research</h1><div class="sub"><span>Three reports</span><span>Counted from 195 stories</span><a href="#proof">How we grade proof</a></div><div class="mag">${c('five-rules-checked')}${c('who-says-it-worked',1)}${c('ai-and-crypto')}</div></section>${foot}`};
 const report=k=>{if(!R[k])return false;paper();main.innerHTML=`<article class="rep"><header><h1>${esc(R[k].h)}</h1><p>${esc(R[k].d)}</p></header>${RK[k]?`<figure><img src="img/${RK[k]}.jpg" alt=""></figure>`:''}<div class="art-b">${R[k].a}</div></article>${foot}`;return true};
 
+/* ---------- our own dropdown ----------
+   every <select> stays in the page as the source of truth; this draws the button and the list in the site's type */
+let ddOpen=null;
+const dress=s=>{s.dataset.dd=1;s.tabIndex=-1;s.setAttribute('aria-hidden','true');const b=document.createElement('button');b.type='button';b.className='dd';b.setAttribute('role','combobox');b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');
+  const name=s.getAttribute('aria-label')||'Choose';s.removeAttribute('aria-label');
+  const sync=()=>{b.innerHTML=`<span>${esc(s.options[s.selectedIndex].text)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>`;b.setAttribute('aria-label',`${name}: ${s.options[s.selectedIndex].text}`)};sync();s.addEventListener('change',sync);s.after(b);
+  let L,back,at,typed='',tt;
+  const close=f=>{if(!L)return;L.remove();back.remove();L=back=null;ddOpen=null;b.setAttribute('aria-expanded','false');b.removeAttribute('aria-controls');b.removeAttribute('aria-activedescendant');removeEventListener('resize',shut);removeEventListener('scroll',shut);if(f)b.focus({preventScroll:true})};
+  const shut=()=>close();
+  const mark=(k,scroll)=>{at=(k+s.options.length)%s.options.length;[...L.children].forEach((o,j)=>o.classList.toggle('at',j===at));b.setAttribute('aria-activedescendant',L.children[at].id);if(scroll)L.children[at].scrollIntoView({block:'nearest'})};
+  const choose=k=>{const ch=s.selectedIndex!==k;s.selectedIndex=k;close(true);if(ch)s.dispatchEvent(new Event('change',{bubbles:true}))};
+  const open=()=>{if(ddOpen)ddOpen();back=document.createElement('div');back.className='ddb';back.onclick=()=>close(true);L=document.createElement('div');L.className='ddl';L.id='ddl';L.setAttribute('role','listbox');L.setAttribute('aria-label',name);
+    L.innerHTML=[...s.options].map((o,k)=>`<div role="option" id="ddo${k}" aria-selected="${k===s.selectedIndex}"><span>${esc(o.text)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>`).join('');
+    L.onpointerdown=e=>e.preventDefault();L.onpointermove=e=>{const o=e.target.closest('[role=option]');if(o&&e.pointerType==='mouse')mark([...L.children].indexOf(o))};L.onclick=e=>{const o=e.target.closest('[role=option]');if(o)choose([...L.children].indexOf(o))};
+    document.body.append(back,L);b.setAttribute('aria-expanded','true');b.setAttribute('aria-controls','ddl');ddOpen=close;
+    if(innerWidth>820){const r=b.getBoundingClientRect(),h=L.offsetHeight,below=innerHeight-r.bottom-24,above=r.top-24,up=below<Math.min(h,380)&&above>below;L.style.maxHeight=(up?above:below)+'px';L.style.left=Math.max(16,Math.min(r.left,innerWidth-L.offsetWidth-16))+'px';if(up)L.style.bottom=innerHeight-r.top+8+'px';else L.style.top=r.bottom+8+'px'}
+    mark(s.selectedIndex,true);addEventListener('resize',shut);addEventListener('scroll',shut,{passive:true})};
+  b.onclick=()=>L?close(true):open();b.onblur=()=>setTimeout(()=>{if(L&&document.activeElement!==b)close()},120);
+  b.onkeydown=e=>{const k=e.key;if(!L){if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();open()}return}
+    if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();mark(at+(k==='ArrowDown'?1:-1),true)}else if(k==='Home'||k==='End'){e.preventDefault();mark(k==='Home'?0:s.options.length-1,true)}else if(k==='Enter'||k===' '){e.preventDefault();choose(at)}else if(k==='Escape'){e.preventDefault();close(true)}else if(k==='Tab')close();
+    else if(k.length===1){typed+=k.toLowerCase();clearTimeout(tt);tt=setTimeout(()=>typed='',600);const j=[...s.options].findIndex(o=>o.text.toLowerCase().startsWith(typed));if(j>=0)mark(j,true)}}};
+const dressAll=()=>main.querySelectorAll('select:not([data-dd])').forEach(dress);
+new MutationObserver(dressAll).observe(main,{childList:true,subtree:true});
+
 /* ---------- routes ---------- */
-const route=()=>{const h=decodeURIComponent(location.hash.slice(1))||'home';stop.forEach(f=>f());stop=[];
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1))||'home';stop.forEach(f=>f());stop=[];if(ddOpen)ddOpen();
   document.body.className='';let ok=true;const v=h.split('-')[0];
   if(h==='explore')wall();else if(h==='stories')list();else if(h==='cards')cards();else if(h==='research')research();
   else if(h!=='ask'&&Object.hasOwn(PG,h))PG[h]();

@@ -74,6 +74,16 @@ for l in open(R+'/scripts/look/designs.txt'):
     REST.append(mk(ids[0],x[1],x[8],x[9],x[2],x[3],x[4],x[5],x[6],'50% 30%',x[7]))
 assert len(done)==len(S)
 REST.sort(key=lambda o:-o['y']);out+=REST
+# campaign stills and press photos: one line per picture in pictures.txt, which is also the list of sources.
+# To take a picture down, delete its line and run this again; the story goes back to words and colour.
+O={o['id']:o for o in out};PICS=[]
+for l in open(R+'/scripts/look/pictures.txt'):
+    if l[0]=='#' or '|' not in l: continue
+    x=l.rstrip('\n').split('|');PICS.append(x);O[x[0]].update(img=x[1],pos=x[2],cr=x[3])
+keep={o['img'] for o in out if o['img']}
+for d in('/public/look/img/','/public/look/img/t/'):
+    for f in os.listdir(R+d):
+        if f.startswith('x-') and f[:-4] not in keep: os.remove(R+d+f)
 def q(o):
     if isinstance(o,str): return re.sub(r"(^|[\s(\[—/])'",lambda m:m.group(1)+'‘',o,flags=re.M).replace("'",'’') if not o.startswith('http') else o
     if isinstance(o,list): return [q(x) for x in o]

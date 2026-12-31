@@ -63,7 +63,7 @@ const home=()=>{theme('#0b0b0a','#f4f1ea');
   if(!run)$('#pz').innerHTML=ic.play;
   show();later(()=>clearTimeout(t));
   /* the picture beside the text: one real picture at a time */
-  const film=$('#film'),P=['tongnip-sinmun-korea-1896','the-north-star-1847','seneca-falls-declaration-of-sentiments-1848','montgomery-bus-boycott-leaflet-don-t-ride-the-bus-1955','abraham-lincoln-s-cooper-union-address-1860','the-communist-manifesto-1848','ford-motor-company-1914'].map(k=>BY[k]);let fi=0,ft;
+  const film=$('#film'),P=['cadbury-dairy-milk-fallon-london-2007','montgomery-bus-boycott-leaflet-don-t-ride-the-bus-1955','nike-2018','the-north-star-1847','oatly-2014','state-street-global-advisors-2017','marlboro-1954'].map(k=>BY[k]);let fi=0,ft;
   if(getComputedStyle(film).display!=='none'){const next=()=>{const s=P[fi++%P.length],o=[...film.children],im=new Image();im.alt='';im.src=`img/${s.img}.jpg`;im.style.objectPosition=s.pos;const put=()=>{if(!film.isConnected)return;const w=document.createElement('span');w.className='fr';w.append(im);const c=document.createElement('span');c.className='cap';c.innerHTML=`<b>${esc(s.n)}</b><span>${s.y}</span>`;w.append(c);film.append(w);film.href='#story-'+s.id;film.setAttribute('aria-label',`${s.n}, ${s.y}. Read the story`);requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('on')));setTimeout(()=>o.forEach(x=>x.remove()),1100);if(!still)ft=setTimeout(next,4200)};im.decode().then(put,put)};next();later(()=>clearTimeout(ft))}};
 
 /* ---------- the sentence filter ---------- */
@@ -137,7 +137,7 @@ const kept=()=>{try{const a=JSON.parse(mem('tc-saved')||'[]');return Array.isArr
 const story=id=>{const s=BY[id];if(!s)return false;theme(s.bg,s.ink,s.ac);const i=D.indexOf(s),at=k=>D[(i+k+D.length)%D.length],n=at(1),hf=s.f==='p'||s.f==='a'?'s':s.f,nb=(o,c)=>`<a class="f-${o.f} ${c}" href="#story-${o.id}">${esc(o.n)}</a>`;
   main.innerHTML=`<article class="st"><div class="strip">${nb(at(-2),'')}${nb(at(-1),'')}<h1 class="f-${s.f}">${esc(s.n)}</h1>${nb(n,'nx')}${nb(at(2),'')}</div>
   ${art(s,'div','stage',1).replace('<img ','<img class="kb" ').replace('loading="lazy" ','')}
-  <div class="cred"><span>${esc(s.cr||'Words from the campaign or the story. No free picture found yet.')}</span><span>${logo(s)}</span></div>
+  <div class="cred"><span>${esc(s.cr||'Words from the campaign or the story')}</span><span>${logo(s)}</span></div>
   <section class="lead"><h2 class="f-${hf}">${esc(s.t)}</h2><div><dl><div><dt>Year</dt><dd>${s.y}</dd></div><div><dt>Field</dt><dd>${esc(s.sec)}</dd></div><div><dt>It’s about</dt><dd>${esc(ABOUT[s.ty]||s.ty)}</dd></div><div><dt>Proof</dt><dd><a href="#proof">${G[s.g]}</a></dd></div></dl><button class="box sv" type="button"></button></div></section>
   <div id="body" aria-busy="true"></div></article>
   <a class="nxt" href="#story-${n.id}" style="${vars(n)}"><span>Next story</span><h2 class="f-${n.f}">${esc(n.n)}</h2></a>`;

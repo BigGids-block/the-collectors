@@ -30,31 +30,32 @@ const ic={next:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stro
 const panel=(id,fs,line)=>{const s=BY[id];return `<a class="pan${s.img?' sh':' po'}" href="#story-${id}" style="${vars(s)};--fs:${fs}vw">${s.img?`<img class="im" src="img/${s.img}.jpg" alt="" style="object-position:${s.pos}" loading="lazy">`:`<span class="poster f-${s.f}">${esc(s.line)}</span>`}<span class="tx"><h2 class="f-${s.f}">${esc(s.n)}</h2><span class="row"><p>${esc(line)}</p><span class="box" style="--ink:${s.ink};--bg:${s.bg}">Read the story</span></span></span></a>`};
 const home=()=>{theme('#0b0b0a','#f4f1ea');
   const half=D.slice(0,24),rw=a=>`<div class="rw">${(a.concat(a)).map(s=>art(s)).join('')}</div>`;
-  main.innerHTML=`<section class="hero"><div class="reel" id="reel"></div><div class="hbar"><div class="who"><button class="rb" id="pz" type="button" aria-label="Pause the videos">${ic.pause}</button><button class="rb" id="nx" type="button" aria-label="Next founder">${ic.next}</button><span id="who"></span></div><div class="go"><a class="box ai" href="#strategist">Ask the AI Strategist</a><a class="box" href="#explore">Explore the stories</a></div></div><h1 class="f-s"><span>Art is theft.</span><span>So is storytelling.</span></h1></section>
-  <section class="say"><div><p>Great products don’t sell themselves. Stories do. Here are ${D.length} that worked, taken apart so you can steal them.</p><a class="box" href="#stories">See all ${D.length}</a></div><a class="film" id="film" href="#stories"></a></section>
+  const early=window.EARLY;window.EARLY=null;if(!early)main.innerHTML='<section class="hero"><div class="reel" id="reel"></div></section>';
+  const hero=main.firstElementChild;hero.insertAdjacentHTML('beforeend',`<div class="hbar"><div class="who"><button class="rb" id="pz" type="button" aria-label="Pause the videos">${ic.pause}</button><button class="rb" id="nx" type="button" aria-label="Next founder">${ic.next}</button><span id="who"></span></div><div class="go"><a class="box ai" href="#strategist">Ask the AI Strategist</a><a class="box" href="#explore">Explore the stories</a></div></div><h1 class="f-s"><span>Art is theft.</span><span>So is storytelling.</span></h1>`);
+  hero.insertAdjacentHTML('afterend',`  <section class="say"><div><p>Great products don’t sell themselves. Stories do. Here are ${D.length} that worked, taken apart so you can steal them.</p><a class="box" href="#stories">See all ${D.length}</a></div><a class="film" id="film" href="#stories"></a></section>
   ${panel('kodak-1888',29,'In 1888 a camera was a job for experts. Then George Eastman wrote eight words, and anyone could take a picture.')}
   ${panel('frederick-douglass-s-fourth-of-july-oration-at-corinthian-hall-rochester',11.4,'They invited him to give a Fourth of July speech. He asked them whose holiday it was.')}
   ${panel('liquid-death-2018',19,'Plain water in a beer can. Five years later investors valued it at $1.4 billion.')}
   <a class="tease" href="#explore"><span class="rows" aria-hidden="true">${rw(half.slice(0,8))}${rw(half.slice(8,16))}${rw(half.slice(16,24))}</span><span class="ov"><span class="big">Wander the wall</span><span class="box">Open Explore</span></span></a>
-  ${panel('henry-dunant-red-cross-1862',14.2,'He saw thousands of wounded soldiers left to die after one battle, and wrote a book about it. That book started the Red Cross.')}${foot}`;
+  ${panel('henry-dunant-red-cross-1862',14.2,'He saw thousands of wounded soldiers left to die after one battle, and wrote a book about it. That book started the Red Cross.')}${foot}`);
   /* each clip starts hidden, one ahead of time, so YouTube's own buttons and loading ring are gone before anyone sees it */
-  let i=0,run=!still,t,cur=null;const reel=$('#reel'),HOLD=13000,CLEAR=+(new URLSearchParams(location.search).get('clear')||2600);
+  let i=0,run=!still,t,cur=null;const reel=$('#reel'),HOLD=13000,CLEAR=3000;
   const cmd=(c,f,...a)=>{try{c.v.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a}),'*')}catch(e){}};
-  const make=k=>{const f=F[k],c={k,ready:false,v:document.createElement('iframe'),im:new Image()},v=c.v;c.im.alt='';c.im.src=YT(f[0],f[1]);if(f[5])c.im.style.setProperty('--t',f[5]);v.tabIndex=-1;v.title='';v.setAttribute('aria-hidden','true');v.allow='autoplay; encrypted-media';
-    v.src=`https://www.youtube-nocookie.com/embed/${f[0]}?autoplay=1&mute=1&controls=0&start=${f[4]}&playsinline=1&disablekb=1&modestbranding=1&rel=0&iv_load_policy=3&fs=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
-    v.onload=()=>[0,700,1800].forEach(ms=>setTimeout(()=>{try{v.contentWindow.postMessage(JSON.stringify({event:'listening',id:f[0],channel:'widget'}),'*')}catch(e){}},ms));reel.append(v);return c};
+  const make=k=>{const f=F[k],own=k===0&&early&&early.v&&early.v.isConnected,c={k,ready:false,v:own?early.v:CLIP(f[0],f[4]),im:own?early.im:new Image()};if(own)early.v=null;else{c.im.alt='';c.im.src=YT(f[0],f[1]);if(f[5])c.im.style.setProperty('--t',f[5]);reel.append(c.v)}
+    /* keep asking until the player answers, so no time is lost once it starts */
+    const ask=setInterval(()=>{if(c.seen||!c.v.isConnected)return clearInterval(ask);try{c.v.contentWindow.postMessage(JSON.stringify({event:'listening',id:f[0],channel:'widget'}),'*')}catch(e){}},200);later(()=>clearInterval(ask));return c};
   let nxt=null;const drop=c=>{if(c){c.v.remove();c.im.remove()}};
   const reveal=c=>{c.v.classList.add('on');clearTimeout(t);if(run)t=setTimeout(step,HOLD);if(!nxt&&run)setTimeout(()=>{if(cur===c&&!nxt&&run&&reel.isConnected)nxt=make((c.k+1)%F.length)},1500)};
   const show=()=>{clearTimeout(t);const f=F[i],old=cur;$('#who').innerHTML=`<b>${f[2]}</b><span>${f[3]}</span>`;
     if(!run){drop(old);cur=null;reel.innerHTML=`<img src="${YT(f[0],f[1])}" alt=""${f[5]?` style="--t:${f[5]}"`:''}>`;return}
     if(nxt&&nxt.k===i){cur=nxt;nxt=null}else{drop(nxt);nxt=null;cur=make(i)}
-    reel.prepend(cur.im);if(cur.ready)reveal(cur);setTimeout(()=>drop(old),cur.ready?950:0);if(!cur.ready&&old)drop(old);
+    if(!cur.im.isConnected)reel.prepend(cur.im);if(cur.ready)reveal(cur);setTimeout(()=>drop(old),cur.ready?950:0);if(!cur.ready&&old)drop(old);
     if(!cur.ready)t=setTimeout(step,HOLD+9000)};
   const step=()=>{i=(i+1)%F.length;show()};
   listen(window,'message',e=>{let h='';try{h=new URL(e.origin).hostname}catch(x){}if(!/(^|\.)youtube(-nocookie)?\.com$/.test(h))return;const c=[cur,nxt].find(c=>c&&c.v.contentWindow===e.source);if(!c||c.seen)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
-    const st=d.event==='onStateChange'?d.info:d.info&&d.info.playerState;if(st===1){c.seen=true;cmd(c,'unloadModule','captions');setTimeout(()=>{c.ready=true;if(c===cur)reveal(c)},CLEAR)}});
+    const st=d.event==='onStateChange'?d.info:d.info&&d.info.playerState;if(d.info&&d.info.currentTime!==undefined)c.at=d.info.currentTime;if(st===1){c.seen=true;cmd(c,'unloadModule','captions');setTimeout(()=>{c.ready=true;if(c===cur)reveal(c)},Math.max(0,CLEAR-1000*Math.max(0,(c.at||F[c.k][4])-F[c.k][4])))}});
   $('#nx').onclick=step;
-  $('#pz').onclick=()=>{run=!run;$('#pz').innerHTML=run?ic.pause:ic.play;$('#pz').setAttribute('aria-label',run?'Pause the videos':'Play the videos');clearTimeout(t);if(run){if(cur){cmd(cur,'playVideo');t=setTimeout(step,HOLD)}else show()}else{if(cur)cmd(cur,'pauseVideo');drop(nxt);nxt=null}};
+  $('#pz').onclick=()=>{run=!run;$('#pz').innerHTML=run?ic.pause:ic.play;$('#pz').setAttribute('aria-label',run?'Pause the videos':'Play the videos');clearTimeout(t);if(run){if(cur){cmd(cur,'playVideo');t=setTimeout(step,HOLD)}else{reel.innerHTML='';show()}}else{if(cur)cmd(cur,'pauseVideo');drop(nxt);nxt=null}};
   if(!run)$('#pz').innerHTML=ic.play;
   show();later(()=>clearTimeout(t));
   /* the picture beside the text: one real picture at a time */

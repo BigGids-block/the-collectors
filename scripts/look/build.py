@@ -1,5 +1,5 @@
 """Builds public/look/data.js for the design preview from the library files. Preview only: public/look is never served by the live site."""
-import json,re,os
+import json,re,os,random,shutil,subprocess
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 J=lambda p:json.load(open(R+'/site/'+p))
 S={s['id']:s for s in J('stories.json')};V=J('visuals.json');P=J('proof.json')
@@ -57,23 +57,59 @@ def move(l):
     if not m: return [l.rstrip('.'),'']
     b=m.group(2);return [m.group(1),b[0].upper()+b[1:]]
 def mk(id,name,img,credit,line,bg,ink,ac,font,pos,ic):
-    s=S[id];v=V.get(id,{});p=P[id]
-    return dict(id=id,n=name,y=s['year'],sec=s['sector'],ty=s['type'],t=s['title'],img=img,cr=credit,line=line or v.get('to',''),bg=bg,ink=ink,ac=ac,f=font,pos=pos,ic=icon(ic),
-      fr=v.get('from',''),to=v.get('to',''),beats=v.get('beats',[]),brand=s['brandIntro'],ctx=s['context'],story=s['story'],why=s['why'],who=s['who'],steal=[move(l) for l in s['steal'].split('\n') if l.strip()],
-      g=p['g'],say=p['say'],no=p['not'],src=s['src'])
+    s=S[id]
+    return dict(id=id,n=name,y=s['year'],sec=s['sector'],ty=s['type'],t=s['title'],img=img,cr=credit,line=line or V.get(id,{}).get('to',''),bg=bg,ink=ink,ac=ac,f=font,pos=pos,ic=icon(ic),g=P[id]['g'])
 A=[mk(i,n,im,c,'',bg,k,a,f,pos,ic) for i,n,im,c,bg,k,a,f,pos,ic in PHOTO]
 B=[mk(i,n,'','',l,bg,k,a,f,'',ic) for i,n,l,bg,k,a,f,ic in TYPE]
 out=[]
-# chequered over 8 columns so no two pictures or two posters share an edge
+# the first 40 are chequered over 8 columns so no two pictures or two posters share an edge
 for r in range(5):
     for c in range(8): out.append((A if (r+c)%2==0 else B).pop(0))
+done={o['id'] for o in out};REST=[]
+for l in open(R+'/scripts/look/designs.txt'):
+    l=l.rstrip('\n')
+    if not l or l[0]=='#': continue
+    x=l.split('|')+['']*4
+    ids=[i for i in S if i.startswith(x[0]) and i not in done];assert len(ids)==1,(x[0],ids);done.add(ids[0])
+    REST.append(mk(ids[0],x[1],x[8],x[9],x[2],x[3],x[4],x[5],x[6],'50% 30%',x[7]))
+assert len(done)==len(S)
+REST.sort(key=lambda o:-o['y']);out+=REST
 def q(o):
     if isinstance(o,str): return re.sub(r"(^|[\s(\[—/])'",lambda m:m.group(1)+'‘',o,flags=re.M).replace("'",'’') if not o.startswith('http') else o
     if isinstance(o,list): return [q(x) for x in o]
     if isinstance(o,dict): return {k:(v if k in('id','u','ty','ic') else q(v)) for k,v in o.items()}
     return o
-out=q(out)
-open(R+'/public/look/data.js','w').write('window.LOOK='+json.dumps(out,ensure_ascii=False,separators=(',',':'))+';\n')
-print(len(out),os.path.getsize(R+'/public/look/data.js'))
+# the wall: 15 across, 13 down. The first 40 keep their block in the middle; the rest fill in so that
+# neighbours differ in colour and pictures stay apart.
+random.seed(7);W,H=15,13;grid={}
+for k in range(40): grid[(4+k%8,4+k//8)]=k
+free=[(x,y) for y in range(H) for x in range(W) if (x,y) not in grid]
+rest=list(range(40,len(out)));random.shuffle(rest)
+rgb=lambda h:[int(h[i:i+2],16) for i in(1,3,5)]
+def cost(a,b):
+    p,r=out[a],out[b];d=sum((m-n)**2 for m,n in zip(rgb(p['bg']),rgb(r['bg'])))**.5
+    return max(0,150-d)/50+(4 if p['img'] and r['img'] else 0)+(.5 if p['f']==r['f'] else 0)
+nb=lambda c:[((c[0]+dx)%W,(c[1]+dy)%H) for dx,dy in((1,0),(-1,0),(0,1),(0,-1))]
+for c,k in zip(free,rest): grid[c]=k
+loc=lambda c:sum(cost(grid[c],grid[n]) for n in nb(c))
+for _ in range(60000):
+    a,b=random.sample(free,2);o=loc(a)+loc(b);grid[a],grid[b]=grid[b],grid[a]
+    if loc(a)+loc(b)>o: grid[a],grid[b]=grid[b],grid[a]
+wall=[grid[(x,y)] for y in range(H) for x in range(W)]
+D=R+'/public/look/';os.makedirs(D+'s',exist_ok=True)
+js=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
+light=q(out)
+open(D+'data.js','w').write('window.LOOK='+js(light)+';\nwindow.WALL='+js(wall)+';\n')
+moves=[]
 for o in out:
-    if not o['img']: print(o['n'],'|',o['line'])
+    s=S[o['id']];v=V.get(o['id'],{});p=P[o['id']];st=[move(l) for l in s['steal'].split('\n') if l.strip()]
+    body=dict(brand=s['brandIntro'],fr=v.get('from',''),to=v.get('to',''),ctx=s['context'],story=s['story'],ev=s.get('ev',''),why=s['why'],steal=st,by=p.get('by',''),say=p['say'],no=p['not'],src=s['src'])
+    open(D+'s/'+o['id']+'.json','w').write(js(q(body)))
+    moves+=[[o['id'],k]+q(m) for k,m in enumerate(st)]
+moves.sort(key=lambda m:m[1])
+open(D+'moves.json','w').write(js([[m[0],m[2],m[3]] for m in moves]))
+# what the strategist's matcher needs (site/match.js), loaded only on that page
+open(D+'lib.json','w').write(js([{k:S[o['id']].get(k,'') for k in('id','brand','year','status','title','sector','type','nsrc','brandIntro','context','cryptoAi','why','steal')} for o in out]))
+shutil.copy(R+'/site/match.js',D+'match.js')
+subprocess.run(['node',R+'/scripts/look/sources.mjs'],check=True)
+print(len(out),len(moves),sum(1 for o in out if o['img']),{f:os.path.getsize(D+f) for f in('data.js','moves.json','lib.json','sources.json','templates.json')})

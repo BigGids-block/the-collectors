@@ -5,13 +5,13 @@ canva-2013|2|Canva and its agency|Canva and its agency report a 33% rise in user
 goel-tmt-2026|2|The brand's award entry|The brand reports 6 to 8 million unpaid views.|That it sold more steel.|v|en
 vaseline-kenya-2026|2|Unilever|Unilever says it is Vaseline East Africa's most-viewed film.|Any effect on sales.|v|
 duolingo-dead-duo-2025|2|Duolingo|Duolingo reports 1.7 billion impressions on almost no spend, and an outside tracker saw its best download day of the year so far.|That killing the owl caused the 49% growth in daily users. It was already growing fast.|$|cp
-columbia-expedition-impossible-2025|2|Columbia|Columbia reports more than 10 million unpaid views and hundreds of entries.|That the whole company was up for grabs, or that the stunt lifted sales.|v|epc
+columbia-expedition-impossible-2025|2|Columbia|Columbia reports more than 10 million unpaid views and hundreds of entries.|That the whole company was up for grabs, or that the stunt lifted sales.|v|ep
 ramp-kevin-cfo-2025|2|Ramp|Ramp says about 380,000 people watched live and roughly 10,000 came in person.|How many customers it won. That was never published.|v|a
-genre-ai-kalshi-2025|3|NPR and the director|NPR reports more than 3 million views on Kalshi's X account within a week.|That the ad cost $2,000 in total. That covers the AI tools only.|v|cw
+genre-ai-kalshi-2025|3|NPR and the director|NPR reports more than 3 million views on Kalshi's X account within a week.|That the ad cost $2,000 in total. That covers the AI tools only.|v|w
 astronomer-gwyneth-paltrow-2025|3|Fortune|More than 36 million views on X in three days, reported by Fortune.|That it brought in customers. No sales figure exists.|v|w
 axa-three-words-2025|2|AXA's award entry|AXA reports 1,576 people helped in the first year and new contracts up 113%.|That the three words alone drove the growth.|$|a
 chilis-fast-food-financing-2025|3|Official results|Chili's official results show same-restaurant sales up 23.7% in the quarter that followed.|That the pop-up did it. Food, kitchens and a bigger ad budget were part of it.|$|ear
-aerie-no-ai-2025|3|An outside tracker|An outside tracker found the pledge was Aerie's most popular Instagram post in a year.|That the pledge caused the 25% sales growth by itself.|$|ec
+aerie-no-ai-2025|3|An outside tracker|An outside tracker found the pledge was Aerie's most popular Instagram post in a year.|That the pledge caused the 25% sales growth by itself.|$|e
 accountants-van-morgen-2025|3|Colleges and the agency|One college went from 840 to 1,041 accountancy students in two years.|That the 2025 campaign caused it. Enrolment was already rising.|b|w
 skf-faroe-space-program-2025|2|SKF|SKF reports more than 1,400 pieces of press coverage.|Any effect on sales.|v|a
 astro-malaysia-2025|2|Astro|Astro reports 177 million impressions.|That it sold subscriptions.|v|n
@@ -20,7 +20,7 @@ pedigree-brazil-2025|2|Pedigree|Pedigree reports Caramelo adoptions up 218% in t
 sign-2021|2|Sign|Sign says more than 27,000 people joined in under five months.|That the count was checked, or that the token price proves anything.|b|cp
 thai-life-insurance-2025|3|Press and the agency|The film passed 1 million views in a day, according to The Cloud.|That it sold insurance policies.|v|n
 wardah-paragoncorp-2025|2|The brand's case summary|The brand reports a 38% rise in sales during Ramadan.|That outside figures agree. An early report showed far lower views.|$|n
-deepseek-r1-2025|4|Stock market and app charts|Nvidia lost about $593 billion in value in one day, and DeepSeek's app passed ChatGPT in the App Store.|That the whole model cost under $6 million. That covers the final training run only.|$|cw
+deepseek-r1-2025|4|Stock market and app charts|Nvidia lost about $593 billion in value in one day, and DeepSeek's app passed ChatGPT in the App Store.|That the whole model cost under $6 million. That covers the final training run only.|$|c
 article-19-2024|2|The agency|The agency reports more than 9,000 petition signatures.|That the case was reopened because of the film. We couldn't confirm it.|b|en
 australian-lamb-mla-2024|2|The lamb industry body|The industry body, using Nielsen shopping data, reports lamb volume up 18.9% during the campaign.|That the figures were published independently.|$|
 clinic-plus-hul-2024|3|Trade press|More than 1 million YouTube views in six days, shared unpaid by public figures.|Any effect on sales.|v|n
@@ -38,7 +38,7 @@ thai-life-insurance-2024|2|The award entry|The agency says views beat the target
 barbie-2023|4|Box office records|The film opened to $165 million in North America and $337 million worldwide.|That it was done cheaply. Rivals put marketing at about $150 million.|$|wp
 base-2023|3|Blockchain data|About $10 million and 15,000 new users arrived on launch day, according to Dune data.|That there will never be a token. By 2025 Base was exploring one.|$|
 brutal-fruit-spritzer-2023|2|The agency|The agency reports 750 taverns rated safe.|That women's safety improved. No data shows it.|b|a
-mondelez-kinh-do-2023|2|The brand|The brand reports almost 300,000 votes and 13 companies giving the day off.|That the festival became a national holiday.|b|apc
+mondelez-kinh-do-2023|2|The brand|The brand reports almost 300,000 votes and 13 companies giving the day off.|That the festival became a national holiday.|b|ap
 piramal-finance-2023|2|The Effie entry|The entry reports loans paid out up 47%.|That the advert did it. The lender was opening branches at the same time.|$|e
 savlon-india-2023|2|The award entry|The agency reports sales up 18% while the category grew 9%.|The health results. They come second-hand from a study we couldn't see.|$|p
 seda-brazil-2023|3|Trade press and the agency|Disney followed up with a new Tiana doll, according to Brazil's trade press.|That the 29% sales rise was measured outside the agency.|$|a
@@ -51,10 +51,10 @@ midjourney-2022|3|Discord and press|Discord confirms it hit the one-million memb
 coinbase-super-bowl-2022|2|Coinbase|Coinbase says the page got over 20 million hits in one minute, and press saw the app go down.|How many accounts it won. That was never published.|v|
 cadbury-celebrations-india-2021|2|The Effie entry|The agency reports 130,000 local ads made and business up 35% on Diwali 2019.|That anyone outside checked the sales.|$|p
 converse-south-africa-2021|2|The creative director|The agency's director says sales rose 80% during the campaign.|That the laces alone did it. They came free with every purchase.|$|ae
-discord-2015|1|Discord|Discord had over 150 million monthly users a year after the change.|That the new line caused it. The pandemic was lifting every chat app.|0|w
-peloton-2012|1|The agency|The agency reports 24% more positive talk about the brand.|That it drove Peloton's growth. The pandemic did most of that.|0|wp
+discord-2015|1|Discord|Discord had over 150 million monthly users a year after the change.|That the new line caused it. The pandemic was lifting every chat app.|0|
+peloton-2012|1|The agency|The agency reports 24% more positive talk about the brand.|That it drove Peloton's growth. The pandemic did most of that.|0|p
 tony-s-chocolonely-2005|3|Trade press and CNBC|Creative Review puts Tony's at about 20% of the Dutch chocolate market.|That the film with Idris Elba lifted sales. No figure exists.|$|ea
-liquid-death-2018|2|The company|The company reports $263 million in shop sales in 2023, and raised money at a $1.4 billion valuation.|That it is profitable, or that the figures were audited.|$|ec
+liquid-death-2018|2|The company|The company reports $263 million in shop sales in 2023, and raised money at a $1.4 billion valuation.|That it is profitable, or that the figures were audited.|$|e
 uniqlo-2003|2|Fast Retailing|The company reports revenue in Europe and North America growing 30 to 50% a year since 2022.|That the slogan caused it.|$|e
 apple-china-2018|3|Trade press|More than 68 million views in under a week, according to Marketing Dive.|That it sold more iPhones.|v|n
 bts-big-hit-entertainment-2017|3|UNICEF|UNICEF says the Love Myself campaign raised $3.6 million by 2021.|That the speech raised it on its own.|$|w
@@ -74,9 +74,9 @@ reliance-jio-2016|3|Quartz and Jio|India became the world's biggest user of mobi
 ariel-india-2015|2|The agency|The agency cites surveys where the share of men calling laundry a woman's job fell from 79% to 26%.|That the campaign did all of it over ten years.|b|en
 guinness-2015|2|Diageo|Diageo reports 8 million pounds of extra sales from its whole World Cup programme.|That this one film did it.|$|n
 kickstarter-2009|3|Public filings|The promise is written into the company's legal charter, and it reports on it each year.|That it won more creators or backers. Nobody measured it.|b|a
-this-girl-can-2015|3|Sport England surveys|In surveys, 2.8 million women said they became more active because of it.|That 2.8 million were counted. It is scaled up from what people said.|b|wen
+this-girl-can-2015|3|Sport England surveys|In surveys, 2.8 million women said they became more active because of it.|That 2.8 million were counted. It is scaled up from what people said.|b|en
 airbnb-2014|1|Nobody|The logo and the word 'belonging' lasted for years.|That the rebrand brought bookings. No figures were published.|0|
-ethereum-2014|4|Blockchain and public records|The 2014 sale raised about $18 million, and the network launched a year later.|That today's price proves the story.|$|cw
+ethereum-2014|4|Blockchain and public records|The 2014 sale raised about $18 million, and the network launched a year later.|That today's price proves the story.|$|c
 oatly-2014|3|The Guardian and stock filings|The Guardian reported Swedish sales up 45% after the lawsuit.|That it made Oatly profitable. It has lost money as a public company.|$|er
 thai-life-insurance-2014|3|Press reports|About 6 million views within a week or so, in press reports.|That it sold insurance.|v|n
 coca-cola-2013|2|Coca-Cola and its agency|Coca-Cola reports more than 10,000 people took part.|That it eased the conflict or sold more Coke.|v|ap
@@ -87,9 +87,9 @@ patagonia-2011|3|A business school|IMD's case study says sales rose about 30% in
 snickers-mars-2010|2|The effectiveness paper|Mars and its agencies report winning back share worth $376 million.|That it was audited outside.|$|
 bitcoin-pizza-day-2010|4|The original forum thread|The trade is on the record: 10,000 bitcoins for two pizzas, 22 May 2010.|That anyone planned it as marketing.|b|cp
 bitcoin-2009|3|The original forum thread|You can read the original post and the replies it got the next day.|That the post alone made Bitcoin what it became.|b|ce
-brewdog-2008|3|Company and press|More than 1,300 fans invested in 2009, and 5,000 more in 2011.|That it ended well. Small investors ranked behind a private-equity firm.|$|epc
+brewdog-2008|3|Company and press|More than 1,300 fans invested in 2009, and 5,000 more in 2011.|That it ended well. Small investors ranked behind a private-equity firm.|$|ep
 ushahidi-2008|3|A Harvard study|A Harvard analysis found its map caught more than mainstream media did, above all in rural areas.|That it reduced the violence.|b|cp
-barack-obama-campaign-2008|3|Election records|The speech is on record, he won the election, and a fan-made song spread it further.|That one speech won the election.|b|wp
+barack-obama-campaign-2008|3|Election records|The speech is on record, he won the election, and a fan-made song spread it further.|That one speech won the election.|b|p
 cadbury-dairy-milk-fallon-london-2007|2|The IPA case and press|The case study reports sales up 5% in the month it ran, after a 7% fall earlier in the year.|That the higher 9% figure was checked. It comes second-hand.|$|n
 tata-tea-2007|3|Trade press|About 600,000 people registered to vote through the site, reported afaqs!|The later 2.8 million figure. It is the company's own.|b|ep
 think-different-think-different|3|Apple results|Apple returned to profit within a year and credited the campaign.|That an advert saved Apple. New products and cost cuts did too.|$|enw

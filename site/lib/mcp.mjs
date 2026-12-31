@@ -32,6 +32,15 @@ const MOVE = {
   "Vision/mission": "Recruit them into a mission",
 };
 const MECHANISMS = Object.keys(MOVE);
+const GRADE = { 4: "On the record (public records, election results or independent studies)", 3: "Seen from outside (press, researchers or outside data)", 2: "Their own numbers (the brand, its agency or an award entry)", 1: "No measured result" };
+const dot = (t) => (/[.!?'"]$/.test(t) ? t : `${t}.`);
+const proofLine = (s) => (s.proof ? `Proof ${s.proof.g}/4: ${GRADE[s.proof.g]}` : "Proof: not graded yet");
+const proofText = (s) => (s.proof ? `PROOF\n${proofLine(s)}. Recorded by: ${s.proof.by}.\nSafe to say: ${dot(s.proof.say)}\nDon't claim: ${dot(s.proof.not)}` : "");
+// One move per "steal" line, "Name: lesson".
+const MOVES = STORIES.flatMap((s) => lines(s.steal).map((l, i) => {
+  const m = l.match(/^([^:]{3,110}?):\s+(.+)$/);
+  return { s, name: m ? m[1] : l, lesson: m ? m[2] : "", link: `${SITE}/#move-${s.id}-${i + 1}` };
+}));
 
 const INSTRUCTIONS = `The Collectors (${SITE}) is a library of ${STORIES.length} real, sourced brand stories that made people buy, join or believe, from 1520 to 2026, each with what happened, why it worked, and the move to steal.
 
@@ -40,7 +49,9 @@ Use it when someone wants marketing, launch, positioning or storytelling ideas f
 2. Call find_stories with their business, who pays, and the problem. It matches on business model, customer and persuasion problem, and says plainly when the library has nothing close.
 3. Call get_story on the stories you will use before you rely on them: it has the full account, what is confirmed versus company-reported, and the sources.
 4. Link every story you use. Never invent a story, figure or quote.
-5. If the library had nothing close, say so ("by analogy") and call report_gap so the gap gets filled.`;
+5. Every result has a proof grade. Repeat the "Safe to say" line, and never make the "Don't claim" one.
+6. For a single tactic rather than a whole story, call find_moves.
+7. If the library had nothing close, say so ("by analogy") and call report_gap so the gap gets filled.`;
 
 const METHOD = `THE COLLECTORS STRATEGIST METHOD
 
@@ -85,6 +96,7 @@ function summary(s, transfer) {
     transfer ? `  Why it transfers: ${transfer}` : "",
     `  Why it worked: ${cut(s.why, 240)}`,
     `  The move: ${cut(lines(s.steal)[0], 200)}`,
+    `  ${proofLine(s)}`,
     `  Status: ${s.status || "unknown"} · ${s.nsrc || 0} sources · ${url(s)}`,
   ].filter(Boolean).join("\n");
 }
@@ -119,13 +131,14 @@ function getStory({ id }) {
   const src = (Array.isArray(s.src) ? s.src : []).map((x, i) => `  ${i + 1}. ${x.t || ""}${x.u ? ` ${x.u}` : ""}`).join("\n");
   return text([
     `${clean(s.brand)}, ${s.year}: ${s.title}`,
-    `Mechanism: ${s.type} (${MOVE[s.type] || s.type}) · Sector: ${s.sector} · Status: ${s.status || "unknown"} · Confidence: ${s.conf || "n/a"}`,
+    `Mechanism: ${s.type} (${MOVE[s.type] || s.type}) · Sector: ${s.sector} · Status: ${s.status || "unknown"}`,
     `Link: ${url(s)}`,
     "",
     `THE BRAND\n${s.brandIntro}`,
     `THE CONTEXT\n${s.context}`,
     `THE STORY\n${s.story}`,
     `THE OUTCOME\n${s.ev}`,
+    proofText(s),
     s.belief ? `WHAT PEOPLE CAME TO BELIEVE\n${s.belief}` : "",
     `WHY IT WORKED\n${s.why}`,
     `WHAT YOU CAN STEAL\n${lines(s.steal).map((l) => `- ${l}`).join("\n")}`,
@@ -134,6 +147,24 @@ function getStory({ id }) {
     s.basis ? `BASIS\n${s.basis}` : "",
     src ? `SOURCES\n${src}` : "",
   ].filter(Boolean).join("\n\n"));
+}
+
+// Plain word search over the moves; a word in the move itself counts more than one in its story.
+function findMoves({ query, mechanism, min_proof, limit }) {
+  const stop = new Set(["a", "an", "the", "and", "or", "for", "to", "of", "in", "on", "with", "my", "our", "that", "how"]);
+  const words = String(query || "").toLowerCase().match(/[a-z0-9]+/g)?.filter((w) => !stop.has(w)) || [];
+  const score = (m) => {
+    const head = `${m.name} ${m.lesson}`.toLowerCase(), rest = `${m.s.brand} ${m.s.title} ${m.s.type} ${MOVE[m.s.type] || ""} ${m.s.sector}`.toLowerCase();
+    return words.reduce((n, w) => { const st = w.length > 5 ? w.slice(0, -2) : w; return n + (head.includes(st) ? 3 : rest.includes(st) ? 1 : 0); }, 0);
+  };
+  const seen = new Map();
+  const hits = MOVES.filter((m) => (!mechanism || m.s.type.toLowerCase() === mechanism.toLowerCase()) && (!min_proof || (m.s.proof?.g || 1) >= min_proof))
+    .map((m) => ({ m, n: score(m) })).filter((x) => !words.length || x.n > 0)
+    .sort((a, b) => b.n - a.n || (b.m.s.proof?.g || 1) - (a.m.s.proof?.g || 1) || b.m.s.year - a.m.s.year)
+    .filter(({ m }) => { const c = (seen.get(m.s.id) || 0) + 1; seen.set(m.s.id, c); return c <= 2; })
+    .slice(0, Math.min(Math.max(limit || 8, 1), 20));
+  if (!hits.length) return text("No move matches that. Try fewer or simpler words, or drop the filters.");
+  return text(hits.map(({ m }) => `${m.name}${m.lesson ? `: ${m.lesson}` : ""}\n  From ${clean(m.s.brand)}, ${m.s.year} [${m.s.id}] · ${MOVE[m.s.type] || m.s.type}\n  ${proofLine(m.s)}\n  ${m.link}`).join("\n\n") + "\n\nNext: call get_story with the id in brackets before relying on a move.");
 }
 
 function makeServer() {
@@ -159,9 +190,21 @@ function makeServer() {
     annotations: ro,
   }, async (args) => findStories(args));
 
+  server.registerTool("find_moves", {
+    title: "Find a single move to steal",
+    description: `Search ${MOVES.length} short storytelling moves (one tactic each, with the brand that did it and how solid the proof is). Use it when the user wants a tactic, such as 'admit a weakness' or 'launch with no budget', rather than a whole story.`,
+    inputSchema: z.object({
+      query: z.string().max(200).optional().describe("A few plain words, e.g. 'admit a weakness'"),
+      mechanism: z.string().max(60).optional().describe(`One of: ${MECHANISMS.join(", ")}`),
+      min_proof: z.number().int().min(1).max(4).optional().describe("Lowest proof grade to accept: 4 on the record, 3 seen from outside, 2 the brand's own numbers, 1 no measured result"),
+      limit: z.number().int().min(1).max(20).optional().describe("How many moves to return (default 8)"),
+    }),
+    annotations: ro,
+  }, async (args) => findMoves(args));
+
   server.registerTool("get_story", {
     title: "Open a full story",
-    description: "Open one story in full: the brand, the context, what happened, the outcome, why it worked, what to steal, accuracy flags (confirmed versus company-reported) and sources.",
+    description: "Open one story in full: the brand, the context, what happened, the outcome, why it worked, what to steal, the proof grade with what is safe to say and what not to claim, accuracy flags and sources.",
     inputSchema: z.object({ id: z.string().min(2).max(120).describe("The story id from find_stories, e.g. 'genre-ai-kalshi-2025'") }),
     annotations: ro,
   }, async (args) => getStory(args));
@@ -185,4 +228,4 @@ function makeServer() {
 const handler = createMcpHandler(() => makeServer(), { onerror: (e) => console.error("mcp", e && e.message) });
 
 export const handleMcp = (request) => handler.fetch(request);
-export const _test = { findStories, getStory, METHOD, INSTRUCTIONS };
+export const _test = { findMoves, findStories, getStory, METHOD, INSTRUCTIONS };

@@ -294,7 +294,7 @@ input:focus,textarea:focus,select:focus{outline:none;box-shadow:inset 0 0 0 2px 
 .final .note{font-size:14px;margin-top:14px;min-height:22px}
 .final a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 footer{padding:72px 0 40px}
-.ftg{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px}
+.ftg{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:32px}
 .ftg h4{font:600 14px Inter,sans-serif;color:var(--ink);margin:0 0 14px}
 .ftg a{display:block;font-size:15px;padding:4px 0}.ftg a:hover{color:var(--ink)}
 .copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
@@ -598,12 +598,13 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
 @media(prefers-reduced-motion:reduce){.fl-in{animation:none}}
 [data-theme=dark] .sel select.set{background:var(--ink);color:#121212}
 </style>
+<link rel="stylesheet" href="explore.css">
 </head>
 <body>
 <nav id="nav">
   <div class="wrap">
     <a class="logo" href="#home"><i>TC</i>The Collectors</a>
-    <div class="links" id="links"><a href="#browse" data-r="browse">Browse</a><a href="#steal" data-r="steal">Steal</a><a href="#strategist" data-r="strategist">Strategist<span class="aitag">AI</span></a><a href="#sectors" data-r="sectors">Sectors</a><a href="#eras" data-r="eras">Eras</a><a href="#about" data-r="about">About</a></div>
+    <div class="links" id="links"><a href="#explore" data-r="explore">Explore</a><a href="#browse" data-r="browse">Stories</a><a href="#strategist" data-r="strategist">Strategist<span class="aitag">AI</span></a><a href="#research" data-r="research">Research</a><a href="#sources" data-r="sources">Sources</a><a href="#connect" data-r="connect">Connect</a><a href="#pass" data-r="pass">Pass</a></div>
     <div class="nav-r">
       <button class="icon theme" id="themeBtn" aria-label="Switch dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="icon" href="#browse" id="navSearch" aria-label="Search stories"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
@@ -612,7 +613,7 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
       <button class="icon menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
-  <div class="sheet" id="sheet"><a href="#strategist">AI Strategist</a><a href="#era-fresh">Fresh stories</a><a href="#browse">Browse</a><a href="#steal">Steal templates</a><a href="#sectors">Sectors</a><a href="#eras">Eras</a><a href="#saved">Saved</a><a href="#about">About</a><a href="#submit">Submit a story</a></div>
+  <div class="sheet" id="sheet"><a href="#explore">Explore the map</a><a href="#explore-cards">Deck of moves</a><a href="#browse">All stories</a><a href="#era-fresh">Fresh stories</a><a href="#strategist">AI Strategist</a><a href="#steal">Steal templates</a><a href="#research">Research</a><a href="#sources">Sources</a><a href="#connect">Use it in Claude or ChatGPT</a><a href="#pass">Founding pass</a><a href="#saved">Saved</a><a href="#about">About</a><a href="#submit">Submit a story</a></div>
 </nav>
 
 <main id="app">
@@ -631,6 +632,11 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
     <div class="logos wrap"><p class="muted" style="font-size:14px">Stories from Apple to Pedigree, from Lagos to Lima</p><div class="wm" id="wm"></div></div>
   </header>
 
+  <section class="band"><div class="wrap xt">
+    <div><h2>See every story at once.</h2><p class="lead"><span data-n="stories">195</span> stories on one map. Group them by mechanism, sector, era or proof, then zoom in until you can read them. Or deal yourself a hand of <span data-n="moves">781</span> moves.</p><div class="cta"><a class="btn dark" href="#explore">Open the map</a><a class="btn light" href="#explore-cards">Deal me a hand</a></div></div>
+    <a class="xt-m" href="#explore" aria-label="Open the story map"><canvas id="xtC" aria-hidden="true"></canvas></a>
+  </div></section>
+
   <section class="band"><div class="wrap ctr">
     <h2>Tell it what you're building.<br>Get three stories to steal.</h2>
     <p class="lead">The Strategist reads every story in the library and hands you the three proven mechanisms that fit your product, with the move, a headline and a first post.</p>
@@ -638,9 +644,9 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
   </div></section>
 
   <section class="band"><div class="wrap ctr">
-    <h2>Which stories brought the most proof?</h2>
-    <p class="lead">The best-sourced story in every sector. The number is how many independent sources back it up.</p>
-    <div class="cta"><a class="btn dark" href="#browse">Open the archive</a><a class="btn light" href="#about">How we check sources</a></div>
+    <h2>Who says it worked?</h2>
+    <p class="lead">Every story now carries a grade for its proof, a line that is safe to repeat, and a claim to avoid.</p>
+    <div class="cta"><a class="btn dark" href="#proof">How we grade</a><a class="btn light" href="#research-who-says-it-worked">Read what we found</a></div>
     <div class="rk" id="ranker"></div>
   </div></section>
 
@@ -776,18 +782,7 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
     </form>
   </div></header>
   <section class="wrap wide" style="padding-bottom:40px"><div id="sgOut"></div></section>
-  <section class="wrap wide" style="padding-bottom:88px" id="mcp">
-    <div class="ac mcpb">
-      <div class="l"><span class="num">New · free</span><h3>Use The Collectors inside your own Claude or ChatGPT.</h3>
-        <p class="muted">Connect the library once and your own AI can search every story, open the full account with its sources, and follow the Strategist method. You get a real conversation about your business, not three fixed cards. It tells you when no story is a close fit.</p>
-        <div class="mcpurl"><code id="mcpUrl">https://readthecollectors.com/mcp</code><button class="btn dark sm" type="button" id="mcpCopy">Copy link</button></div>
-        <p class="muted" style="font-size:13px;margin-top:10px">No sign-in, no cost. It only reads the stories.</p></div>
-      <div class="r mcps">
-        <div><span class="k">In Claude</span><ol><li>Open <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">claude.ai/customize/connectors</a>.</li><li>Click <b>+ Add</b>, then <b>Add custom connector</b>.</li><li>Paste the link above and click <b>Continue</b>.</li><li>For sign-in, choose <b>No sign-in</b>, then click <b>Add</b>.</li><li>In a new chat, ask: <i>"Use The Collectors to find launch angles for [what you're building]."</i></li></ol><p class="muted">Free Claude plans can add one custom connector.</p></div>
-        <div><span class="k">In ChatGPT</span><ol><li>Open <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener">chatgpt.com/plugins</a> on the web.</li><li>Click <b>+</b>, then <b>Add custom MCP server</b>.</li><li>Name it <b>The Collectors</b> and paste the link above as the <b>Server URL</b>.</li><li>Set authentication to <b>No authentication</b>, accept the warning, and click <b>Create as a plugin</b>.</li><li>Install it, then ask the same question in a new chat.</li></ol><p class="muted">This needs ChatGPT's developer mode, which not every plan has.</p></div>
-      </div>
-    </div>
-  </section>
+  <section class="wrap wide" style="padding-bottom:88px"><div class="pnl" style="display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap"><div style="max-width:720px"><h2>Want a real conversation about your business?</h2><p style="margin-top:12px">Connect the library to your own Claude or ChatGPT. It searches every story, opens the sources and tells you when nothing fits.</p></div><a class="btn dark" href="#connect">Connect it</a></div></section>
 </div>
 
 <!-- SECTORS -->
@@ -848,6 +843,74 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
   </div></section>
 </div>
 
+<!-- EXPLORE: map + deck (explore.js) -->
+<div data-view="explore" hidden>
+  <div class="xm" id="xm" hidden>
+    <h1 class="vh">Explore every story on one map</h1>
+    <canvas id="xmC" tabindex="0" role="img" aria-label="A map of every story. Drag to move, scroll to zoom, or use the arrow, plus and minus keys. The Cards view lists the same stories as text."></canvas>
+    <div id="xmHubs" style="transition:opacity .3s"></div>
+    <div class="xm-top"><div class="sgm glassy xsw"><a href="#explore">Map</a><a href="#explore-cards">Cards</a></div>
+      <div class="grp glassy"><span>Group by</span><div class="sgm" id="xmGrp"></div></div>
+      <label class="xm-q glassy"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="xmQ" type="search" placeholder="Find a brand" aria-label="Find a brand on the map" autocomplete="off"></label></div>
+    <div class="xm-dock glassy" id="xmDock" role="group" aria-label="Show stories by proof"></div>
+    <div class="xm-z glassy"><button type="button" id="xmIn" aria-label="Zoom in">+</button><button type="button" id="xmOut" aria-label="Zoom out">−</button><button type="button" id="xmFit" aria-label="Fit the whole map"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+    <div class="xm-tip" id="xmTip" hidden></div>
+    <aside class="xp" id="xp" hidden aria-label="Details"></aside>
+  </div>
+  <div class="dk" id="dk" hidden><div class="wrap">
+    <div class="dk-h"><div><h1>Deal yourself a hand.</h1><p><span data-n="moves">781</span> moves from <span data-n="stories">195</span> stories. Twelve at a time. Open one to see who did it, how solid the proof is, and a prompt for your own product.</p></div><div class="sgm glassy xsw"><a href="#explore">Map</a><a href="#explore-cards">Cards</a></div></div>
+    <div class="dk-f"><div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a7876" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="dkQ" type="search" placeholder="Search moves and brands" aria-label="Search moves and brands" autocomplete="off"></div>
+      <div class="sel"><select id="dkMech" aria-label="Mechanism"></select></div><div class="sel"><select id="dkProof" aria-label="Proof"></select></div><div class="sel"><select id="dkSector" aria-label="Sector"></select></div></div>
+    <div class="dk-t" id="dkTags" role="group" aria-label="Kinds of story"></div>
+    <div class="dk-bar" id="dkBar"><p aria-live="polite"><b id="dkCount"></b><span id="dkHand"></span></p><div><button class="btn ghost sm" type="button" id="dkClear">Clear filters</button><button class="btn light sm" type="button" id="dkShuf">Shuffle</button><button class="btn dark sm" type="button" id="dkNext">Deal the next 12</button></div></div>
+    <div class="hand" id="hand"></div>
+    <div class="none" id="dkNone" hidden><h3>No move fits all of that.</h3><p>Take off one filter and deal again.</p></div>
+    <div class="dk-bar" style="justify-content:center"><div><button class="btn light" type="button" id="dkPrev">Back a hand</button><button class="btn dark" type="button" id="dkNext2">Deal the next 12</button></div></div>
+  </div></div>
+</div>
+
+<!-- SOURCES -->
+<div data-view="sources" hidden>
+  <header class="ph"><div class="wrap"><h1>Where every story comes from.</h1><p class="lead" id="srLead"></p><div class="kinds" id="srKinds" role="group" aria-label="Kind of source" style="margin-top:36px"></div></div></header>
+  <section class="wrap pg" id="srTop" style="scroll-margin-top:90px"><div class="dk-bar" style="margin-top:0"><b id="srCount"></b><div class="search" style="flex:0 1 340px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a7876" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="srQ" type="search" placeholder="Search sources" aria-label="Search sources" autocomplete="off"></div></div>
+    <div class="tb" id="srT"></div><div class="pager" id="srPg"><span id="srPn"></span><div><button class="btn light sm" type="button" id="srP">Previous</button><button class="btn light sm" type="button" id="srN">Next</button></div></div>
+    <p class="muted" style="margin-top:36px;max-width:720px">We sort publications into kinds by their web address, so a press release printed by a newspaper counts as press. How far to trust a story is a separate question: see <a href="#proof" style="text-decoration:underline;text-underline-offset:3px">how we grade proof</a>.</p></section>
+</div>
+
+<!-- HOW WE GRADE -->
+<div data-view="proof" hidden>
+  <header class="ph"><div class="wrap"><h1>How we grade proof.</h1><p class="lead">Every story here has sources. That doesn't mean every result was checked. So each one carries a grade that answers one question: who, apart from the brand, saw it work?</p><div style="margin-top:36px" id="prS"></div></div></header>
+  <section class="wrap pg"><div class="gr4" id="prG"></div>
+    <div class="split" style="margin-top:72px"><h2>What the grade doesn't say.</h2><div><p style="font-size:17px">It is not a score for the idea. Some of the best stories in the library sit at the bottom, because nobody measured them. It only tells you how careful to be when you repeat the result.</p><p style="font-size:17px;margin-top:14px">Claude, the AI that helps run this library, read each story and graded it by the rules above. Nobody outside has checked the grades yet, so expect a few to move. If you think one is wrong, <a href="https://x.com/_biggids" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">send the evidence</a> and we'll fix it.</p></div></div></section>
+</div>
+
+<!-- RESEARCH -->
+<div data-view="research" hidden><div id="rsV"></div></div>
+
+<!-- CONNECT -->
+<div data-view="connect" hidden>
+  <header class="ph"><div class="wrap"><h1 style="max-width:900px">Put the whole library inside your own Claude or ChatGPT.</h1><p class="lead">Connect it once. Then ask in plain words, and your AI searches the stories, opens the sources, and tells you what is safe to claim.</p>
+    <div class="curl scan"><code id="mcpUrl">https://readthecollectors.com/mcp</code><button class="btn dark sm" type="button" id="cnCopy">Copy link</button></div><p class="muted" style="margin-top:14px">Free. No sign-in. It only reads the stories.</p></div></header>
+  <section class="wrap pg"><div class="cn">
+    <div class="pnl"><div class="sgm glassy" id="cnTabs" style="margin-bottom:22px"><button type="button" class="on" aria-pressed="true" data-c="claude">Claude</button><button type="button" aria-pressed="false" data-c="gpt">ChatGPT</button></div>
+      <div id="cnClaude"><h2>Set it up in Claude</h2><ol><li>Open <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">claude.ai/customize/connectors</a>.</li><li>Click <b>+ Add</b>, then <b>Add custom connector</b>.</li><li>Paste the link above and click <b>Continue</b>.</li><li>For sign-in, choose <b>No sign-in</b>, then click <b>Add</b>.</li><li>Start a new chat and ask one of the questions on this page.</li></ol><p class="muted">Free Claude plans can add one custom connector.</p></div>
+      <div id="cnGpt" hidden><h2>Set it up in ChatGPT</h2><ol><li>Open <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener">chatgpt.com/plugins</a> on the web.</li><li>Click <b>+</b>, then <b>Add custom MCP server</b>.</li><li>Name it <b>The Collectors</b> and paste the link above as the <b>Server URL</b>.</li><li>Set authentication to <b>No authentication</b>, accept the warning, and click <b>Create as a plugin</b>.</li><li>Install it, then start a new chat and ask one of the questions on this page.</li></ol><p class="muted">This needs ChatGPT's developer mode, which not every plan has.</p></div></div>
+    <div class="pnl"><h2>Good first questions</h2><div class="asks" id="cnAsks"></div></div>
+    <div class="pnl"><h2>What it can do</h2><ul class="tick" id="cnDo"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Find stories by your kind of business, your customer and the objection you face.</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Search the deck for a single move, filtered by how solid the proof is.</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Open a full story with its sources, what is safe to say and what not to claim.</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tell you plainly when the library has nothing close to your business.</span></li></ul></div>
+    <div class="pnl"><h2>If something goes wrong</h2><div style="margin-top:14px"><details><summary>My AI answers without using the library</summary><p>Start your question with "Use The Collectors". In Claude, also check that the connector is switched on in the menu beside the message box.</p></details><details><summary>It says it can't connect</summary><p>Check that the link ends in /mcp and has no space after it. Then remove the connector and add it again.</p></details><details><summary>I can't see "Add custom connector"</summary><p>On a work account, an admin may need to allow custom connectors first. A personal account usually works straight away.</p></details><details><summary>What do you see when I use it?</summary><p>Your AI sends us the search it wants to run, and we send back stories. We don't see the rest of your chat.</p></details></div></div>
+  </div></section>
+</div>
+
+<!-- PASS: no payment is connected. The form joins the newsletter list. -->
+<div data-view="pass" hidden>
+  <header class="ph"><div class="wrap"><h1 style="max-width:900px">The library is free. The pass keeps it growing.</h1><p class="lead">You'll never need to pay to read a story or check a source. The founding pass is for people who use this at work and want more from it.</p></div></header>
+  <section class="wrap pg"><div class="cn">
+    <div class="pnl"><h2>The library</h2><p class="pr">$0</p><p>For everyone, for good.</p><ul class="tick" id="psFree"></ul><a class="btn light" href="#explore" style="margin-top:28px">Start exploring</a></div>
+    <div class="pnl pss"><h2>Founding pass</h2><p class="pr">$29</p><p>Once. Not a subscription.</p><ul class="tick" id="psPaid"></ul>
+      <form class="scan" id="psForm"><label class="vh" for="psE">Email</label><input id="psE" type="email" placeholder="you@company.com" required autocomplete="email"><button class="btn" type="submit">Tell me when it opens</button></form><p class="msg" id="psM" role="status"></p><p style="font-size:15px">Not open yet, so there is nothing to pay. Leave your email and you'll hear first, through the weekly story.</p></div>
+  </div></section>
+</div>
+
 <!-- 404 -->
 <div data-view="missing" hidden><header class="ph" style="padding-bottom:120px"><div class="wrap"><span class="kick t0">Not found</span><h1>That page isn't in the archive.</h1><div class="cta"><a class="btn dark" href="#browse">Browse the archive →</a><a class="btn light" href="#home">Home</a></div></div></header></div>
 </main>
@@ -866,8 +929,9 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
 <footer><div class="wrap">
   <div class="ftg">
     <div><a class="logo" href="#home"><i>TC</i>The Collectors</a><p style="margin-top:14px;max-width:300px">Great products don't sell themselves. Stories do.</p></div>
-    <div><h4>Browse</h4><a href="#era-fresh">Fresh stories</a><a href="#sectors">Sectors</a><a href="#eras">Eras</a><a href="#steal">Steal templates</a><a href="#browse">All stories</a></div>
-    <div><h4>Collectors</h4><a href="#about">About</a><a href="#submit">Submit a story</a><a href="#saved">Saved</a><a href="#join" data-join>Join the list</a></div>
+    <div><h4>Browse</h4><a href="#explore">Explore the map</a><a href="#explore-cards">Deck of moves</a><a href="#browse">All stories</a><a href="#era-fresh">Fresh stories</a><a href="#sectors">Sectors</a><a href="#eras">Eras</a><a href="#steal">Steal templates</a></div>
+    <div><h4>Proof</h4><a href="#proof">How we grade</a><a href="#sources">Sources</a><a href="#research">Research</a><a href="#connect">Claude and ChatGPT</a></div>
+    <div><h4>Collectors</h4><a href="#about">About</a><a href="#pass">Founding pass</a><a href="#submit">Submit a story</a><a href="#saved">Saved</a><a href="#join" data-join>Join the list</a></div>
     <div><h4>Contact</h4><a href="https://x.com/_biggids">X @_biggids</a><a href="https://biggids.netlify.app">Big Gids</a></div>
   </div>
   <div class="copy"><span>© 2026 The Collectors</span><span>Made with ♥ by Big Gids</span></div>
@@ -887,9 +951,11 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
 </div>
 
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+<dialog id="cd" class="cd" aria-labelledby="cdH"><div id="cdB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="match.js"></script>
+<script src="explore.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -976,7 +1042,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)sho
 $('tabs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();showT((cur+d+homeT.length)%homeT.length);document.querySelector('.tab.on').focus()}});
 showT(0);
 
-const faq=[["What is The Collectors?","A public library of real stories that worked for brands: campaigns, founding tales, product launches and the odd recovery, collected from every sector and every century."],["What counts as a story?","Not company history. Each entry is the belief that made people buy, join or give something value, told in a named campaign, ad, speech or text."],["Where does the proof come from?","Every entry points back to a source, and each shows how confident that evidence is. Nothing in the library is invented: if a claim can't be grounded in a source, it is left out."],["What do Verified and Reported mean?","Each entry carries its confidence. Most are based on company or campaign accounts; the ones marked high confidence rest on primary or corroborated sources."],["Can I use the templates?","Yes. That's what they're for. Each story's mechanism is a template you can copy, or fill in right on the page for your own product."],["How do I submit a story?","Use Submit a story with the brand, the campaign, the year and a link to the proof. You can also say hello on X at @_biggids."]];
+const faq=[["What is The Collectors?","A public library of real stories that worked for brands: campaigns, founding tales, product launches and the odd recovery, collected from every sector and every century."],["What counts as a story?","Not company history. Each entry is the belief that made people buy, join or give something value, told in a named campaign, ad, speech or text."],["Where does the proof come from?","Every entry points back to its sources, and each result carries a proof grade that says who, apart from the brand, saw it work. Nothing in the library is invented: if a claim can't be grounded in a source, it is left out."],["What do Verified and Reported mean?","Each entry carries its confidence. Most are based on company or campaign accounts; the ones marked high confidence rest on primary or corroborated sources."],["Can I use the templates?","Yes. That's what they're for. Each story's mechanism is a template you can copy, or fill in right on the page for your own product."],["How do I submit a story?","Use Submit a story with the brand, the campaign, the year and a link to the proof. You can also say hello on X at @_biggids."]];
 $('faq').innerHTML=faq.map((f,i)=>`<details${i===0?' open':''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
 /* ---------- fill-in dialog ---------- */
@@ -1075,7 +1141,7 @@ const drawStory=id=>{const i=S.findIndex(s=>s.id===id);if(i<0)return false;const
     <div class="row"><em>Sector</em><span><a href="#sector-${sec[1]}" style="text-decoration:underline;text-underline-offset:3px">${esc(s.sector)}</a></span></div>
     <div class="row"><em>Story type</em><span>${esc(s.type)}</span></div>
     <div class="row"><em>Sources</em><span>${s.nsrc} cited</span></div>
-    <div class="row"><em>Confidence</em><span class="conf">${esc(s.conf.replace(' — ',', '))}</span></div>
+    ${TCX.proofBlock(s)}
    </aside>
    <article class="art2">${s.brandIntro?`
     <section><h2>The brand</h2><div class="prose">${paras(s.brandIntro)}</div></section>
@@ -1126,7 +1192,7 @@ const drawEras=()=>{eraBars($('erasBig'));const lo=Math.min(...S.map(s=>s.year))
 
 /* ---------- router ---------- */
 const TITLES={home:'The Collectors',browse:'All stories | The Collectors',steal:'Steal templates | The Collectors',sectors:'Sectors | The Collectors',eras:'Eras | The Collectors',saved:'Saved | The Collectors',about:'About | The Collectors',submit:'Submit a story | The Collectors',strategist:'AI Strategist | The Collectors',missing:'Not found | The Collectors'};
-let lastView='';
+let lastView='',lastHash='';
 const show=v=>{document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==v);
   document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('on',a.dataset.r===v||(v==='browse'&&a.dataset.r==='browse')));
   $('nav').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false');
@@ -1135,17 +1201,21 @@ const route=()=>{const h=decodeURIComponent(location.hash.slice(1))||'home';let 
   if(dlg.open)dlg.close();
   const pre=h.match(/^(sector|era|type)-(.+)$/);
   if(h.startsWith('story-'))v='story';else if(pre||h==='browse')v='browse';
+  const xv=TCX.view(h);if(xv)v=xv;TCX.leave(h);
   if(!document.querySelector(`[data-view="${v}"]`))v='missing';
   if(!S.length&&v!=='home'&&v!=='about'&&v!=='submit'&&v!=='missing'){show(v);return}
   if(v==='story'&&!drawStory(h.slice(6)))v='missing';
   if(v==='browse'){if(pre||lastView!=='browse'){Object.assign(st,{q:'',sector:'',era:'',type:'',status:'',n:24});if(pre)st[pre[1]]=pre[2]}fillSelects();setHeader();drawBrowse()}
   if(v==='steal')drawSteal();if(v==='strategist')drawStrategist();if(v==='sectors')drawSectors();if(v==='eras')drawEras();
   if(v==='saved'){const l=saved.map(id=>S.find(s=>s.id===id)).filter(Boolean);$('savedGrid').innerHTML=l.map(card).join('');$('savedEmpty').hidden=!!l.length}
-  show(v);if(v==='browse'&&$('bTitle').textContent!=='All stories')document.title=$('bTitle').textContent+' | The Collectors';lastView=v;window.scrollTo(0,0)};
+  show(v);if(v==='browse'&&$('bTitle').textContent!=='All stories')document.title=$('bTitle').textContent+' | The Collectors';
+  if(xv&&!TCX.draw(v,h)){v='missing';show(v)}
+  /* opening a card over the deck keeps your place in it */
+  const over=h.startsWith('move-')||(lastHash.startsWith('move-')&&h.startsWith('explore'));if(!(over&&lastView==='explore'))window.scrollTo(0,0);lastView=v;lastHash=h};
 window.addEventListener('hashchange',route);
 
 $('menuBtn').addEventListener('click',()=>{const o=$('nav').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',o)});
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();if(location.hash!=='#browse')location.hash='browse';setTimeout(()=>$('q').focus(),30)}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();if(location.hash==='#explore'){document.getElementById('xmQ').focus();return}if(location.hash!=='#browse')location.hash='browse';setTimeout(()=>$('q').focus(),30)}});
 $('navSearch').addEventListener('click',()=>setTimeout(()=>$('q').focus(),60));
 
 $('sSector').innerHTML=opt('','Choose a sector','')+SECT.map(s=>opt(s[0],s[0],'')).join('');
@@ -1258,9 +1328,8 @@ const drawQuick=(product,audience)=>{const r=quickMatch(product,audience),{pick,
   const list=pick.map((s,i)=>[s,{mechanism:TYPELINE[s.type]||s.type,whyItFits:r.why[i]+' What happened: '+cutT(s.why,200),theMove:stealLines(s)[0]||'',headline:'',firstPost:''}]);
   if(tech)list.forEach(([s,a])=>{if(s.cryptoAi)a.theMove+=' '+s.cryptoAi.charAt(0).toUpperCase()+s.cryptoAi.slice(1)});
   const full=strategistPrompt(product,audience,pick.concat(pool));
-  drawAngles('',list,`${fitNote(r)}<br>This is the quick match. For a full conversation about your business, <a href="#strategist" id="sgToMcp">connect The Collectors to your own Claude or ChatGPT</a>. For angles written around your product, with headlines and first posts, <a href="${toClaude(full)}" target="_blank" rel="noopener">open the full Strategist prompt in Claude ↗</a> or <a href="#" id="sgCopyFull">copy it</a>.`);
-  $('sgCopyFull').addEventListener('click',e=>{e.preventDefault();copy(full,'Strategist prompt copied')});
-  $('sgToMcp').addEventListener('click',e=>{e.preventDefault();$('mcp').scrollIntoView({behavior:'smooth',block:'start'})})};
+  drawAngles('',list,`${fitNote(r)}<br>This is the quick match. For a full conversation about your business, <a href="#connect">connect The Collectors to your own Claude or ChatGPT</a>. For angles written around your product, with headlines and first posts, <a href="${toClaude(full)}" target="_blank" rel="noopener">open the full Strategist prompt in Claude ↗</a> or <a href="#" id="sgCopyFull">copy it</a>.`);
+  $('sgCopyFull').addEventListener('click',e=>{e.preventDefault();copy(full,'Strategist prompt copied')});};
 
 const STEPS=['Reading every story in the library…','Matching mechanisms to what you\'re building…','Writing your three angles…','Almost there: checking each angle against its source story…'];
 const runStrategist=async(product,audience)=>{if(sgBusy)return;sgBusy=true;sgLast={product,audience,angles:[]};
@@ -1292,11 +1361,10 @@ const drawStrategist=()=>{
     $('sgForm').addEventListener('submit',e=>{e.preventDefault();const p=$('sgP').value.trim();if(p.length<8){toast('Tell it a little more about what you\'re building');$('sgP').focus();return}keepProduct(p);runStrategist(p,$('sgA').value.trim())});
     if(myProduct&&!$('sgP').value)$('sgP').value=myProduct}
   if(sgPending){const p=sgPending;sgPending='';$('sgP').value=p;runStrategist(p,'')}};
-$('mcpCopy').addEventListener('click',()=>copy(SITE+'/mcp','Link copied. Paste it into Claude or ChatGPT'));
 $('sgHome').addEventListener('submit',e=>{e.preventDefault();const p=$('sgHomeQ').value.trim();if(p.length<8){toast('Tell it a little more about what you\'re building');$('sgHomeQ').focus();return}keepProduct(p);sgPending=p;if(location.hash==='#strategist')route();else location.hash='strategist'});
 
 route();
-Promise.all([fetch('stories.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('visuals.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,v])=>{S=d;VIS=v;S.forEach(s=>BY[s.id]=s);libReady();drawHome();if(location.hash&&location.hash!=='#home')route()}).catch(()=>{$('sotd').innerHTML='<p class="load">The archive could not be loaded. Refresh to try again.</p>';$('bCount').textContent='The archive could not be loaded.'});
+Promise.all([fetch('stories.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('visuals.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('proof.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,v,p])=>{S=d;VIS=v;S.forEach(s=>BY[s.id]=s);TCX.init({S,BY,VIS,PROOF:p,SECT,ERAS,TPL,TYPELINE,esc,host,safeUrl,eraOf,initials,toast,copy,vzDraw,applyPrompt,toClaude});libReady();drawHome();if(location.hash&&location.hash!=='#home')route()}).catch(()=>{$('sotd').innerHTML='<p class="load">The archive could not be loaded. Refresh to try again.</p>';$('bCount').textContent='The archive could not be loaded.'});
 }
 </script>
 <script>
@@ -1305,21 +1373,12 @@ function set(t){document.documentElement.dataset.theme=t;try{localStorage.setIte
 set(document.documentElement.dataset.theme||'dark');b.addEventListener('click',function(){set(document.documentElement.dataset.theme==='dark'?'light':'dark')})})();
 </script>
 <script>
-/* Ora-style layer: hero search, ranker, and the belief flips */
+/* Ora-style layer: hero search and the belief flips */
 (function(){
 var $=function(id){return document.getElementById(id)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 /* hero search hands the query to the archive */
 var f=$('scan');if(f)f.addEventListener('submit',function(e){e.preventDefault();var v=$('scanQ').value.trim();location.hash='browse';setTimeout(function(){var q=$('q');if(!q)return;q.value=v;q.dispatchEvent(new Event('input'));q.focus()},80)});
-/* ranker: the best-sourced stories in each sector */
-fetch('stories.json').then(function(r){return r.json()}).then(function(S){
-  var want=['Technology','Fintech & crypto','Consumer goods','Food & drink','Finance','Nonprofit & public'];
-  var ini=function(b){return b.replace(/\(.*?\)/g,'').split(/[\s/]+/).filter(function(w){return /^[A-Za-z0-9]/.test(w)}).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()};
-  var nm=function(b){return b.replace(/\s*\(.*?\)\s*/g,' ').trim()};
-  $('ranker').innerHTML=want.map(function(sec){
-    var top=S.filter(function(s){return s.sector===sec}).sort(function(a,b){return b.nsrc-a.nsrc||b.year-a.year}).slice(0,3);
-    return '<div><h3>'+esc(sec)+'</h3><ol>'+top.map(function(s,i){return '<li><a href="#story-'+esc(s.id)+'"><span class="n">'+(i+1)+'</span><span class="ini">'+esc(ini(s.brand))+'</span><span class="nm">'+esc(nm(s.brand))+' <span class="n">'+esc(s.year)+'</span></span><span class="sc" title="Sources cited">'+s.nsrc+'</span></a></li>'}).join('')+'</ol></div>'}).join('');
-}).catch(function(){});
 /* belief flips: one story at a time, the old belief struck out and the new one under it */
 var fc=$('flipcard'),PICK=['pedigree-brazil-2025','chatgpt-2022','barbie-2023','savlon-india-2023','kfc-thailand-2024','thai-life-insurance-2024'];
 Promise.all(['stories.json','visuals.json'].map(function(u){return fetch(u).then(function(r){return r.json()})})).then(function(d){

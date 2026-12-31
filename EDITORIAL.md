@@ -81,3 +81,19 @@ Every number must already be in the story's text. No figures worth showing? Use 
 ## Adding new stories
 
 Write each one as a complete JSON object, one per line, in `editorial/new-stories/<date>.jsonl`, then run `python3 scripts/editorial/add.py`. It puts new stories first within their year. The site treats the newest year in the archive and the year before it as "Fresh", so nothing else needs changing.
+
+## The proof grade
+
+Every story needs one line in `editorial/proof/grades-*.txt`, then `python3 scripts/editorial/proof.py` (it checks
+the lines and writes `site/proof.json`). The map, the cards, the story page, Research and the MCP server all read it.
+
+`id|grade|who recorded it|safe to say|don't claim|outcome|tags`
+
+- Grade: 4 on the record (public records, elections, independent studies), 3 seen from outside (press, researchers,
+  outside data), 2 their own numbers (brand, agency, award entry), 1 no measured result.
+- Safe to say: one sentence a reader can repeat, with whose number it is. Don't claim: the tempting overstatement.
+- Outcome: `$` sales, users or money; `b` behaviour or opinion; `v` attention only; `0` nothing measured.
+- Tags: `c` next to no paid media, `e` names an enemy, `w` says something unflattering about itself, `p` the public
+  takes part, `a` an act or object rather than an advert, `n` product barely mentioned, `r` takes on a rival by name.
+
+Each line in a story's `steal` field becomes a card in Explore, so write it as `Short name: the lesson.`

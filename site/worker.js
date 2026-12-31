@@ -34,7 +34,7 @@ export default {
     if (url.pathname === "/mcp") {
       if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
       if (request.method === "GET" && (request.headers.get("accept") || "").includes("text/html")) {
-        return Response.redirect(new URL("/#strategist", url), 302);
+        return Response.redirect(new URL("/#connect", url), 302);
       }
       if (tooMany(request.headers.get("cf-connecting-ip") || "anon", 120, mcpHits)) {
         return withCors(new Response(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32000, message: "Too many requests, slow down." } }), { status: 429, headers: { "content-type": "application/json" } }));

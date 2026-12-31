@@ -150,3 +150,4 @@ select[data-dd]{display:none!important}
 #join form{display:flex;gap:10px;margin:24px 0 0}#join form[hidden]{display:none}#join input{flex:1;min-width:0;background:none;border:1px solid #ffffff60;color:inherit;font:400 17px/1 "Inter Tight",sans-serif;padding:14px;border-radius:0}#join .box{border:1px solid #f4f1ea;background:#f4f1ea;color:#0b0b0a;white-space:nowrap}#join .jm{margin-top:14px}#join .jm:empty{display:none}#join .jm a{text-decoration:underline;text-underline-offset:3px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:820px){#join{padding:22px 20px}#join .jx{right:20px}#join form{flex-direction:column}}
+@media(min-width:821px){.stage.tall .im,.stage.tall img{object-fit:contain;animation:none;transform:none}}

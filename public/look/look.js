@@ -17,7 +17,7 @@ let tt;const toast=t=>{$('#toast').textContent=t;$('#toast').classList.add('on')
 const foot=`<footer><div class="lk">${['Sources','How we grade proof','Use it in Claude or ChatGPT','Founding pass','Saved stories','About'].map(x=>`<a href="#later" data-later>${x}</a>`).join('')}</div><p class="w" aria-hidden="true">The Collectors</p></footer>`;
 
 /* ---------- home ---------- */
-const F=[['kYfNvmF0Bqw','jobs-1994','Steve Jobs','Apple',20],['3hCtukSt_e0','blakely','Sara Blakely','Spanx',25],['6SuFGpYQt0E','jackma','Jack Ma','Alibaba',20],['lXLBTBBil2U','jensen','Jensen Huang','NVIDIA',240],['mFZLAEyoDEU','bezos','Jeff Bezos','Amazon',25],['GUjt0iRJ3eo','perkins','Melanie Perkins','Canva',240]];
+const F=[['kYfNvmF0Bqw','jobs-1994','Steve Jobs','Apple',20],['3hCtukSt_e0','blakely','Sara Blakely','Spanx',25],['V6h_EDcj12k','chesky','Brian Chesky','Airbnb',240],['lXLBTBBil2U','jensen','Jensen Huang','NVIDIA',240],['mFZLAEyoDEU','bezos','Jeff Bezos','Amazon',25],['GUjt0iRJ3eo','perkins','Melanie Perkins','Canva',240]];
 const ic={next:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',prev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',pause:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',play:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>'};
 const panel=(id,fs,line)=>{const s=BY[id];return `<a class="pan${s.img?' sh':' po'}" href="#story-${id}" style="${vars(s)};--fs:${fs}vw">${s.img?`<img class="im" src="img/${s.img}.jpg" alt="" style="object-position:${s.pos}" loading="lazy">`:`<span class="poster f-${s.f}">${esc(s.line)}</span>`}<span class="tx"><h2 class="f-${s.f}">${esc(s.n)}</h2><span class="row"><p>${esc(line)}</p><span class="box" style="--ink:${s.ink};--bg:${s.bg}">Read the story</span></span></span></a>`};
 const home=()=>{theme('#0b0b0a','#f4f1ea');
@@ -29,17 +29,24 @@ const home=()=>{theme('#0b0b0a','#f4f1ea');
   ${panel('liquid-death-2018',19,'Plain water in a beer can. Five years later investors valued it at $1.4 billion.')}
   <a class="tease" href="#explore"><span class="rows" aria-hidden="true">${rw(half.slice(0,8))}${rw(half.slice(8,16))}${rw(half.slice(16,24))}</span><span class="ov"><span class="big">Wander the wall</span><span class="box">Open Explore</span></span></a>
   ${panel('henry-dunant-red-cross-1862',14.2,'He saw thousands of wounded soldiers left to die after one battle, and wrote a book about it. That book started the Red Cross.')}${foot}`;
-  let i=0,run=!still,t,cur;const reel=$('#reel');
-  const show=()=>{const f=F[i];$('#who').innerHTML=`<b>${f[2]}</b><span>${f[3]}</span>`;
-    const old=[...reel.children];const im=new Image();im.alt='';im.src=`img/f-${f[1]}.jpg`;reel.append(im);
-    let v=null;if(run){v=document.createElement('iframe');v.tabIndex=-1;v.title='';v.setAttribute('aria-hidden','true');v.allow='autoplay; encrypted-media';
-      v.src=`https://www.youtube-nocookie.com/embed/${f[0]}?autoplay=1&mute=1&controls=0&start=${f[4]}&playsinline=1&disablekb=1&modestbranding=1&rel=0&iv_load_policy=3&cc_load_policy=0&fs=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
-      v.onload=()=>[0,700,1800].forEach(ms=>setTimeout(()=>{try{v.contentWindow.postMessage(JSON.stringify({event:'listening',id:f[0],channel:'widget'}),'*')}catch(e){}},ms));reel.append(v)}
-    cur=v;setTimeout(()=>old.forEach(x=>x.remove()),60);clearTimeout(t);if(run)t=setTimeout(()=>{i=(i+1)%F.length;show()},15000)};
-  listen(window,'message',e=>{if(!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)||!cur||e.source!==cur.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch(x){return}const st=d.event==='onStateChange'?d.info:d.info&&d.info.playerState;if(st===1){const c=cur;setTimeout(()=>c.classList.add('on'),900)}});
-  $('#nx').onclick=()=>{i=(i+1)%F.length;show()};
-  const cmd=c=>{try{cur.contentWindow.postMessage(JSON.stringify({event:'command',func:c,args:[]}),'*')}catch(e){}};
-  $('#pz').onclick=()=>{run=!run;$('#pz').innerHTML=run?ic.pause:ic.play;$('#pz').setAttribute('aria-label',run?'Pause the videos':'Play the videos');if(run){if(cur){cmd('playVideo');clearTimeout(t);t=setTimeout(()=>{i=(i+1)%F.length;show()},15000)}else show()}else{clearTimeout(t);if(cur)cmd('pauseVideo')}};
+  /* each clip starts hidden, one ahead of time, so YouTube's own buttons and loading ring are gone before anyone sees it */
+  let i=0,run=!still,t,cur=null;const reel=$('#reel'),HOLD=14000,CLEAR=3400;
+  const cmd=(c,f,...a)=>{try{c.v.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a}),'*')}catch(e){}};
+  const make=k=>{const f=F[k],c={k,ready:false,v:document.createElement('iframe'),im:new Image()},v=c.v;c.im.alt='';c.im.src=`img/f-${f[1]}.jpg`;v.tabIndex=-1;v.title='';v.setAttribute('aria-hidden','true');v.allow='autoplay; encrypted-media';
+    v.src=`https://www.youtube-nocookie.com/embed/${f[0]}?autoplay=1&mute=1&controls=0&start=${f[4]}&playsinline=1&disablekb=1&modestbranding=1&rel=0&iv_load_policy=3&fs=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+    v.onload=()=>[0,700,1800].forEach(ms=>setTimeout(()=>{try{v.contentWindow.postMessage(JSON.stringify({event:'listening',id:f[0],channel:'widget'}),'*')}catch(e){}},ms));reel.append(v);return c};
+  let nxt=null;const drop=c=>{if(c){c.v.remove();c.im.remove()}};
+  const reveal=c=>{c.v.classList.add('on');if(!nxt&&run)setTimeout(()=>{if(cur===c&&!nxt&&run&&reel.isConnected)nxt=make((c.k+1)%F.length)},1500)};
+  const show=()=>{clearTimeout(t);const f=F[i],old=cur;$('#who').innerHTML=`<b>${f[2]}</b><span>${f[3]}</span>`;
+    if(!run){drop(old);cur=null;reel.innerHTML=`<img src="img/f-${f[1]}.jpg" alt="">`;return}
+    if(nxt&&nxt.k===i){cur=nxt;nxt=null}else{drop(nxt);nxt=null;cur=make(i)}
+    reel.prepend(cur.im);if(cur.ready)reveal(cur);setTimeout(()=>drop(old),cur.ready?950:0);if(!cur.ready&&old)drop(old);
+    t=setTimeout(step,HOLD)};
+  const step=()=>{i=(i+1)%F.length;show()};
+  listen(window,'message',e=>{let h='';try{h=new URL(e.origin).hostname}catch(x){}if(!/(^|\.)youtube(-nocookie)?\.com$/.test(h))return;const c=[cur,nxt].find(c=>c&&c.v.contentWindow===e.source);if(!c||c.seen)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
+    const st=d.event==='onStateChange'?d.info:d.info&&d.info.playerState;if(st===1){c.seen=true;cmd(c,'unloadModule','captions');setTimeout(()=>{c.ready=true;if(c===cur)reveal(c)},CLEAR)}});
+  $('#nx').onclick=step;
+  $('#pz').onclick=()=>{run=!run;$('#pz').innerHTML=run?ic.pause:ic.play;$('#pz').setAttribute('aria-label',run?'Pause the videos':'Play the videos');clearTimeout(t);if(run){if(cur){cmd(cur,'playVideo');t=setTimeout(step,HOLD)}else show()}else{if(cur)cmd(cur,'pauseVideo');drop(nxt);nxt=null}};
   if(!run)$('#pz').innerHTML=ic.play;
   show();later(()=>clearTimeout(t))};
 

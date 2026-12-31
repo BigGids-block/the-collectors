@@ -136,7 +136,7 @@ Don't invent facts about my product. If you need a detail, ask me first.`;
 const kept=()=>{try{const a=JSON.parse(mem('tc-saved')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
 const story=id=>{const s=BY[id];if(!s)return false;theme(s.bg,s.ink,s.ac);const i=D.indexOf(s),at=k=>D[(i+k+D.length)%D.length],n=at(1),hf=s.f==='p'||s.f==='a'?'s':s.f,nb=(o,c)=>`<a class="f-${o.f} ${c}" href="#story-${o.id}">${esc(o.n)}</a>`;
   main.innerHTML=`<article class="st"><div class="strip">${nb(at(-2),'')}${nb(at(-1),'')}<h1 class="f-${s.f}">${esc(s.n)}</h1>${nb(n,'nx')}${nb(at(2),'')}</div>
-  ${art(s,'div','stage',1).replace('<img ','<img class="kb" ').replace('loading="lazy" ','')}
+  ${art(s,'div',s.tall?'stage tall':'stage',1).replace('<img ','<img class="kb" ').replace('loading="lazy" ','')}
   <div class="cred"><span>${esc(s.cr||'Words from the campaign or the story')}</span><span>${logo(s)}</span></div>
   <section class="lead"><h2 class="f-${hf}">${esc(s.t)}</h2><div><dl><div><dt>Year</dt><dd>${s.y}</dd></div><div><dt>Field</dt><dd>${esc(s.sec)}</dd></div><div><dt>It’s about</dt><dd>${esc(ABOUT[s.ty]||s.ty)}</dd></div><div><dt>Proof</dt><dd><a href="#proof">${G[s.g]}</a></dd></div></dl><button class="box sv" type="button"></button></div></section>
   <div id="body" aria-busy="true"></div></article>

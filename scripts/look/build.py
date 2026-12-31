@@ -1,5 +1,6 @@
 """Builds the site's data files (site/data.js, moves.json, lib.json, s/, sources.json, templates.json) from stories.json, proof.json and the picture lists. Run it after any change to those."""
 import json,re,os,random,shutil,subprocess
+from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 J=lambda p:json.load(open(R+'/site/'+p))
 S={s['id']:s for s in J('stories.json')};V=J('visuals.json');P=J('proof.json')
@@ -80,6 +81,8 @@ O={o['id']:o for o in out};PICS=[]
 for l in open(R+'/scripts/look/pictures.txt'):
     if l[0]=='#' or '|' not in l: continue
     x=l.rstrip('\n').split('|');PICS.append(x);O[x[0]].update(img=x[1],pos=x[2],cr=x[3])
+    w,h=Image.open(R+f'/site/img/{x[1]}.jpg').size
+    if h>w*1.05: O[x[0]]['tall']=1 # upright pictures are shown whole on wide screens
 keep={o['img'] for o in out if o['img']}
 for d in('/site/img/','/site/img/t/'):
     for f in os.listdir(R+d):

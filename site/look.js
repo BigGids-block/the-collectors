@@ -29,17 +29,18 @@ const FO=[['3hCtukSt_e0','maxres2','Sara Blakely','Spanx',25],['V6h_EDcj12k','ma
 /* a phone only shows a narrow slice of each clip: the last numbers slide the clip, and the still where it differs, so the founder is in that slice. Sara Blakely's clip cuts to a wide shot, so phones start with Jensen Huang instead */
 const F=window.PHONE?[3,1,2,4,5].map(k=>FO[k]):FO;
 const ic={next:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',prev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',pause:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',play:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>'};
-const panel=(id,fs,line)=>{const s=BY[id];return `<a class="pan${s.img?' sh':' po'}" href="#story-${id}" style="${vars(s)};--fs:${fs}vw">${s.img?`<img class="im" src="img/${s.img}.jpg" alt="" style="object-position:${s.pos}" loading="lazy">`:`<span class="poster f-${s.f}">${esc(s.line)}</span>`}<span class="tx"><h2 class="f-${s.f}">${esc(s.n)}</h2><span class="row"><p>${esc(line)}</p><span class="box" style="--ink:${s.ink};--bg:${s.bg}">Read the story</span></span></span></a>`};
-const home=()=>{theme('#0b0b0a','#f4f1ea');
-  const half=D.slice(0,24),rw=a=>`<div class="rw">${(a.concat(a)).map(s=>art(s)).join('')}</div>`;
+const panel=(id,fs,line)=>{const s=BY[id];return `<a class="pan${s.img?' sh':' po'}" href="#story-${id}" style="${vars(s)};--fs:${fs}vw">${s.img?`<img class="im" src="img/${s.img}.jpg" alt="" style="object-position:${s.pos}" loading="lazy">`:`<span class="poster f-${s.f}">${esc(s.line)}</span>`}<span class="tx"><h2 class="f-${s.f}${/[gpqy]/.test(s.n)&&s.f!=='a'?' dsc':''}">${esc(s.n)}</h2><span class="row"><p>${esc(line)}</p><span class="box" style="--ink:${s.ink};--bg:${s.bg}">Read the story</span></span></span></a>`};
+const home=()=>{theme('#0b0b0a','#f4f1ea');const lead=BY['astronomer-gwyneth-paltrow-2025'];
+  const pic=D.filter(s=>s.img),nu=pic.filter(s=>s.y>=2024),old=pic.filter(s=>s.y<2024),half=Array.from({length:24},(_,i)=>(i%2?old:nu)[i>>1]),rw=a=>`<div class="rw">${(a.concat(a)).map(s=>art(s)).join('')}</div>`;
   const early=window.EARLY;window.EARLY=null;if(!early)main.innerHTML='<section class="hero"><div class="reel" id="reel"></div></section>';
-  const hero=main.firstElementChild;hero.insertAdjacentHTML('beforeend',`<div class="hbar"><div class="who"><button class="rb" id="pz" type="button" aria-label="Pause the videos">${ic.pause}</button><button class="rb" id="nx" type="button" aria-label="Next founder">${ic.next}</button><span id="who"></span></div><div class="go"><a class="box ai" href="#strategist">Ask the AI Strategist</a><a class="box" href="#explore">Explore the stories</a></div></div><h1 class="f-s"><span>Art is theft.</span><span>So is storytelling.</span></h1>`);
-  hero.insertAdjacentHTML('afterend',`  <section class="say"><div><p>Great products don’t sell themselves. Stories do. Here are ${D.length} that worked, taken apart so you can steal them.</p><a class="box" href="#stories">See all ${D.length}</a></div><a class="film" id="film" href="#stories"></a></section>
-  ${panel('kodak-1888',29,'In 1888 a camera was a job for experts. Then George Eastman wrote eight words, and anyone could take a picture.')}
-  ${panel('frederick-douglass-s-fourth-of-july-oration-at-corinthian-hall-rochester',11.4,'They invited him to give a Fourth of July speech. He asked them whose holiday it was.')}
-  ${panel('liquid-death-2018',19,'Plain water in a beer can. Five years later investors valued it at $1.4 billion.')}
+  const hero=main.firstElementChild;hero.insertAdjacentHTML('beforeend',`<div class="hbar"><div class="who"><button class="rb" id="pz" type="button" aria-label="Pause the videos">${ic.pause}</button><button class="rb" id="nx" type="button" aria-label="Next founder">${ic.next}</button><span id="who"></span></div><div class="go"><a class="box ai" href="#strategist">Ask the AI Strategist</a><a class="box" href="#explore">Explore the stories</a></div></div><h1 class="f-s"><span>Art is theft.</span><span>So is storytelling.</span></h1><p class="hs">Great products don’t sell themselves. Stories do. Here are ${D.length} that worked, taken apart so you can steal them.</p>`);
+  hero.insertAdjacentHTML('afterend',`  <section class="say"><div><h2>After its boss became a global joke on a concert camera, a small data company hired the singer’s ex-wife to talk about data.</h2><dl><div><dt>The story</dt><dd>${lead.n}, ${lead.y}</dd></div><div><dt>How it made people feel</dt><dd>They know that we know, and they’re handling it better than anyone I’ve seen.</dd></div></dl><div class="bt"><a class="box" href="#story-${lead.id}">Read the story</a><a class="box" href="#stories">See all ${D.length}</a></div></div><a class="film" href="#story-${lead.id}" tabindex="-1" aria-hidden="true"><img src="img/${lead.img}.jpg" alt="" style="object-position:${lead.pos}" loading="lazy"></a></section>
+  ${panel('claude-super-bowl-2026',22,'ChatGPT was about to show ads. Claude went to the Super Bowl to promise it never would.')}
+  ${panel('duolingo-dead-duo-2025',19,'Duolingo killed its own owl, then told millions of people that only their lessons could bring him back.')}
+  ${panel('vaseline-kenya-2026',13.6,'A parent holds your face and rubs on the Vaseline, whether you like it or not. This film is about the love in that.')}
   <a class="tease" href="#explore"><span class="rows" aria-hidden="true">${rw(half.slice(0,8))}${rw(half.slice(8,16))}${rw(half.slice(16,24))}</span><span class="ov"><span class="big">Wander the wall</span><span class="box">Open Explore</span></span></a>
-  ${panel('henry-dunant-red-cross-1862',14.2,'He saw thousands of wounded soldiers left to die after one battle, and wrote a book about it. That book started the Red Cross.')}${foot}`);
+  ${panel('ramp-kevin-cfo-2025',26,'Ramp put Kevin from The Office in a glass box in Manhattan and had him do expenses by hand.')}
+  ${panel('kodak-1888',29,'In 1888 a camera was a job for experts. Then George Eastman wrote eight words, and anyone could take a picture.')}${foot}`);
   /* each clip starts hidden, one ahead of time, so YouTube's own buttons and loading ring are gone before anyone sees it */
   let i=0,run=!still,t,cur=null;const reel=$('#reel'),HOLD=13000,CLEAR=3400;
   const cmd=(c,f,...a)=>{try{c.v.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a}),'*')}catch(e){}};
@@ -61,10 +62,7 @@ const home=()=>{theme('#0b0b0a','#f4f1ea');
   $('#nx').onclick=step;
   $('#pz').onclick=()=>{run=!run;$('#pz').innerHTML=run?ic.pause:ic.play;$('#pz').setAttribute('aria-label',run?'Pause the videos':'Play the videos');clearTimeout(t);if(run){if(cur){cmd(cur,'playVideo');t=setTimeout(step,HOLD)}else{reel.innerHTML='';show()}}else{if(cur)cmd(cur,'pauseVideo');drop(nxt);nxt=null}};
   if(!run)$('#pz').innerHTML=ic.play;
-  show();later(()=>clearTimeout(t));
-  /* the picture beside the text: one real picture at a time */
-  const film=$('#film'),P=['cadbury-dairy-milk-fallon-london-2007','montgomery-bus-boycott-leaflet-don-t-ride-the-bus-1955','nike-2018','the-north-star-1847','oatly-2014','state-street-global-advisors-2017','marlboro-1954'].map(k=>BY[k]);let fi=0,ft;
-  if(getComputedStyle(film).display!=='none'){const next=()=>{const s=P[fi++%P.length],o=[...film.children],im=new Image();im.alt='';im.src=`img/${s.img}.jpg`;im.style.objectPosition=s.pos;const put=()=>{if(!film.isConnected)return;const w=document.createElement('span');w.className='fr';w.append(im);const c=document.createElement('span');c.className='cap';c.innerHTML=`<b>${esc(s.n)}</b><span>${s.y}</span>`;w.append(c);film.append(w);film.href='#story-'+s.id;film.setAttribute('aria-label',`${s.n}, ${s.y}. Read the story`);requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('on')));setTimeout(()=>o.forEach(x=>x.remove()),1100);if(!still)ft=setTimeout(next,4200)};im.decode().then(put,put)};next();later(()=>clearTimeout(ft))}};
+  show();later(()=>clearTimeout(t));};
 
 /* ---------- the sentence filter ---------- */
 const ABOUT={'Identity':'who people become','Rebellion/enemy':'picking a fight','Belonging/tribe':'belonging','Community lore':'legends people retell','Underdog':'underdogs','Demystify the complex':'making hard things easy','Before and after':'before and after','Curiosity gap':'curiosity','Hope/optimism':'hope','Fear/protection':'fear','Vision/mission':'a mission'};
@@ -144,7 +142,9 @@ const story=id=>{const s=BY[id];if(!s)return false;theme(s.bg,s.ink,s.ac);const 
   const sv=$('.sv'),ds=()=>{const on=kept().includes(id);sv.textContent=on?'Saved':'Save this story';sv.setAttribute('aria-pressed',on)};ds();sv.onclick=()=>{const a=kept(),on=a.includes(id);mem('tc-saved',JSON.stringify(on?a.filter(x=>x!==id):[id,...a]));ds();toast(on?'Taken off your saved stories.':'Saved in this browser. Find it in the footer, under Saved stories.')};
   const box=$('#body');get(`s/${id}.json`).then(b=>{if(!box.isConnected)return;box.removeAttribute('aria-busy');box.innerHTML=`
   <section class="flip"><div><small>What people believed before</small><p class="f-${s.f}">${esc(b.fr)}</p></div><div><small>What the story made them believe</small><p class="f-${s.f}">${esc(b.to)}</p></div></section>
-  <section class="sec"><h2>Who they are</h2><div class="pr">${pr(b.brand)}</div></section><section class="sec"><h2>Before</h2><div class="pr">${pr(b.ctx)}</div></section><section class="sec"><h2>The story</h2><div class="pr">${pr(b.story)}</div></section><section class="sec"><h2>Why it worked</h2><div class="pr">${pr(b.why)}</div></section>
+  ${b.beats.length?`<section class="beats">${['The problem','The move','The result'].map((h,i)=>`<div><h2>${h}</h2><p>${esc(b.beats[i])}</p></div>`).join('')}</section>`:''}
+  ${show(b.x[0],hf)}
+  <section class="sec"><h2>Who they are</h2><div class="pr">${pr(b.brand)}</div></section><section class="sec"><h2>Before</h2><div class="pr">${pr(b.ctx)}</div></section><section class="sec"><h2>The story</h2><div class="pr">${pr(b.story)}</div></section>${show(b.x[1],hf)}<section class="sec"><h2>Why it worked</h2><div class="pr">${pr(b.why)}</div></section>
   <section class="sec"><h2>What to steal</h2><ul class="mv">${b.steal.map(m=>`<li><h3 class="f-${hf}">${esc(m[0])}</h3>${m[1]?`<p>${esc(m[1])}</p>`:''}</li>`).join('')}</ul></section>
   <section class="use"><h2 class="f-${hf}">Now do it for your product.</h2><form><label for="up">What are you building?</label><input id="up" type="text" autocomplete="off" placeholder="An AI note-taker for doctors" value="${esc(mem('tc-product'))}"><div><button class="box" type="submit">Copy as a prompt</button><a class="box" id="uc" target="_blank" rel="noopener">Open in Claude</a></div></form></section>
   <section class="sec"><h2>What you can say, and what you can’t</h2><div class="pr"><p>${esc(b.say)}</p><p>Don’t claim: ${esc(b.no.charAt(0).toLowerCase()+b.no.slice(1))}</p></div></section>
@@ -152,6 +152,18 @@ const story=id=>{const s=BY[id];if(!s)return false;theme(s.bg,s.ink,s.ac);const 
     const up=$('#up'),lk=()=>$('#uc').href=claude(prompt(s,b,up.value.trim()));lk();up.oninput=()=>{mem('tc-product',up.value.trim());lk()};up.form.onsubmit=e=>{e.preventDefault();copy(prompt(s,b,up.value.trim()),'Copied. Paste it into Claude or ChatGPT.')}
   }).catch(()=>{if(box.isConnected)box.innerHTML='<section class="sec"><h2>This story didn’t load.</h2><div class="pr"><p>Check your connection and refresh the page.</p></div></section>'});
   const mid=()=>{const b=$('.strip'),h=b.querySelector('h1');b.scrollLeft=innerWidth>820?h.offsetLeft+h.offsetWidth/2-b.clientWidth/2:0};mid();document.fonts.ready.then(()=>$('.strip')&&mid());listen(window,'resize',mid);return true};
+
+/* ---------- visual summaries: every figure comes from visuals.json, checked against the story's own text ---------- */
+const by=e=>e.by?`<small>${esc(e.by)}</small>`:'';
+const size=t=>{const n=String(t).length;return n>12?' xs':n>7?' sm':''};
+const DRAW={
+  bars:(e,f)=>{const mx=Math.max(...e.d.map(x=>x[1]));return `<figcaption>${esc(e.t)}</figcaption><div class="bars" style="--ch:${Math.max(...e.d.map(x=>String(x[2]).length))}">${e.d.map(x=>`<div style="--p:${Math.max(.004,x[1]/mx).toFixed(3)}"><span>${esc(x[0])}</span><i></i><b class="f-${f}">${esc(x[2])}</b></div>`).join('')}</div>${by(e)}`},
+  up:(e,f)=>{const a=100,z=100+e.v,mx=Math.max(a,z);return `<div class="upx"><div><b class="hugen f-${f}">${e.v>0?'+':'−'}${Math.abs(e.v)}%</b><figcaption>${esc(e.t)}</figcaption>${by(e)}</div><div class="cols" aria-hidden="true"><div><i style="--h:${(a/mx*100).toFixed(1)}%"></i><span>Before</span></div><div><i style="--h:${(z/mx*100).toFixed(1)}%"></i><span>After</span></div></div></div>`},
+  share:(e,f)=>`<b class="hugen f-${f}">${e.v}%</b><div class="shr" aria-hidden="true"><i style="--w:${e.v}%"></i></div><figcaption>${esc(e.t)}</figcaption>${by(e)}`,
+  time:(e,f)=>`<ol class="tim" style="--n:${e.d.length}">${e.d.map(x=>`<li><b class="f-${f}">${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ol>${by(e)}`,
+  nums:(e,f)=>`<div class="nums" style="--n:${e.d.length}">${e.d.map(x=>`<div><b class="hugen f-${f}${size(x[0])}">${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>${by(e)}`,
+  quote:(e,f)=>`<blockquote class="f-${f}">“${esc(e.q)}”</blockquote>${by(e)}`};
+const show=(e,f)=>e&&DRAW[e.k]?`<figure class="viz v-${e.k}">${DRAW[e.k](e,f)}</figure>`:'';
 
 /* ---------- cards ---------- */
 let ci=0,ct='';

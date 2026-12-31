@@ -1,0 +1,156 @@
+# id prefix | short name | poster words (blank = the belief it left people with) | background | text | accent | type | logo | picture | credit
+deportivo-municipal-2026|Deportivo Municipal|A shirt can have a thousand sponsors|#f4f1ea|#a3121f|#a3121f|a|
+street-bar-kilteely-2026|The Street Bar|The Pub That Refused To Die|#12351f|#f2e4bd|#e0b04a|g|
+goel-tmt-2026|Goel TMT|She can always come home|#8e1b3a|#ffe3b0|#ffc857|g|
+vaseline-kenya-2026|Vaseline Kenya|Love Hurts|#0b3b8c|#ffe9a8|#ffd34d|g|
+columbia-expedition-impossible-2025|Columbia|Expedition Impossible|#d9e6ec|#0b2233|#0a4f86|a|
+ramp-kevin-cfo-2025|Ramp|Nobody should still do this by hand|#e4f222|#14160a|#14160a|s|
+genre-ai-kalshi-2025|Genre.ai|One person can do it in two days|#1a0f33|#d9ff5b|#d9ff5b|a|
+astronomer-gwyneth-paltrow-2025|Astronomer|The company that handled it well|#2b1a5e|#f3ecff|#ff9ec4|s|
+axa-three-words-2025|AXA France|Three words that can change everything|#00008f|#ffffff|#ff8f94|g|
+chilis-fast-food-financing-2025|Chili’s|Finance Your Fast Food Today!|#c8102e|#ffffff|#ffffff|a|
+aerie-no-ai-2025|Aerie|No retouching. No AI.|#f3d9d3|#2b1b1a|#8a2f2a|e|
+accountants-van-morgen-2025|Accountants Van Morgen|Accountancy: not boring AF|#ff6bd6|#1c0418|#1c0418|a|
+skf-faroe-space-program-2025|SKF|The Faroe Islands Space Program|#071a3a|#dfe9ff|#7fb2ff|s|
+astro-malaysia-2025|Astro Malaysia|New ways make it stronger|#0f5b46|#fbe7a6|#ffcf4a|g|
+milo-chile-nestl-2025|Milo Chile|Every champion started small|#0a6b2f|#ffffff|#ffd23f|a|
+pedigree-brazil-2025|Pedigree Brazil|A breed worth adopting|#d98a3a|#2a1402|#2a1402|s|
+sign-2021|Sign|How can we help you?|#ff5a1f|#1c0800|#1c0800|s|
+thai-life-insurance-2025|Thai Life: Unfading Love|When memories fade, love stays|#ece2d3|#2c2320|#8c3b2a|e|
+wardah-paragoncorp-2025|Wardah|Doubt is part of the journey|#08666a|#ffffff|#d7fff6|g|
+deepseek-r1-2025|DeepSeek|A small team can match the giants|#3a55e6|#ffffff|#ffffff|s|deepseek
+article-19-2024|ARTICLE 19|He was killed for his reporting|#0c0c0c|#f3f0ea|#ffd400|a|
+australian-lamb-mla-2024|Australian Lamb|One barbecue fixes it|#f6b221|#3a0d06|#8f1409|a|
+clinic-plus-hul-2024|Clinic Plus|When you come, come as my daughter|#1d5fbf|#ffffff|#ffd9ec|g|
+dorival-bayer-2024|Dorival|Princesses on Periods|#b0134d|#ffe6f0|#ffd1e2|p|
+everyday-pad-taiwan-kang-chuang-2024|Everyday Pad|Real women get through this|#f0ece6|#b3122e|#b3122e|a|
+mobilink-microfinance-bank-2024|Mobilink Bank|Invisible Heirs|#d8d2c6|#26201a|#a0271c|e|
+msd-colombia-liga-colombiana-contra-el-c-ncer-2024|MSD Colombia|It’s a serial killer|#15110f|#e8ddcb|#ff4b3a|a|
+nedbank-youthx-2024|Nedbank YouthX|Their names belong on the wall|#3b2314|#e8c477|#e8c477|g|
+nikka-whisky-2024|Nikka Whisky|No Labels|#c98a3c|#1c0f03|#1c0f03|s|
+rexona-chile-unilever-2024|Rexona Chile|Women have to sweat triple|#0e2a6e|#ffffff|#67e0ff|a|
+save-the-children-mexico-2024|Save the Children Mexico|Fer is a girl, in hiding|#da291c|#ffffff|#ffffff|s|
+st-jude-india-childcare-centres-2024|St. Jude India|The Impossible Choice|#f2c9a1|#3a1c10|#8e2a13|e|
+thai-life-insurance-2024|Thai Life: Under My Skin|They’ll remember what you did|#3a2418|#f4dcc0|#e9a86a|e|
+barbie-2023|Barbie|Even if you hate Barbie, come|#d4127c|#ffffff|#ffffff|s|
+base-2023|Base|Base is for everyone|#0000ff|#ffffff|#ffffff|s|
+brutal-fruit-spritzer-2023|Brutal Fruit|She belongs there too|#f7a8a0|#4a0a22|#4a0a22|g|
+mondelez-kinh-do-2023|Kinh Do|One Day of Togetherness|#b5121b|#ffd77a|#ffd77a|g|
+piramal-finance-2023|Piramal Finance|Honest intentions count|#f26a21|#1f0c02|#1f0c02|s|
+savlon-india-2023|Savlon India|Handwashing is cool|#1fa2e0|#04202f|#04202f|a|
+seda-brazil-2023|Seda Brazil|A princess wears them down|#5a2a83|#ffe08a|#ffe08a|g|
+zeva-2023|Zeva|Stain Not Shame|#f7f3ee|#c0122b|#c0122b|a|
+pudgy-penguins-2023|Pudgy Penguins|A toy anyone can love|#8fd0ff|#0a1f3c|#0a1f3c|s|
+kfc-south-africa-2022|KFC South Africa|Anything for the Taste|#f4ede0|#b0001f|#b0001f|a|kfc
+pepsico-india-mountain-dew-2022|Mountain Dew India|No fear is too small|#0c4a21|#d9ff3d|#d9ff3d|a|
+chatgpt-2022|ChatGPT|AI is something you talk to|#ececec|#0d0d0d|#0d0d0d|s|
+midjourney-2022|Midjourney|Learn it by watching each other|#0e1b2b|#f2ead8|#ff9e6b|e|
+coinbase-super-bowl-2022|Coinbase|Scan it and see for yourself|#000000|#4f86ff|#4f86ff|s|coinbase
+cadbury-celebrations-india-2021|Cadbury Celebrations|Buy from the shop on your corner|#4a148c|#ffd36b|#ffd36b|g|
+converse-south-africa-2021|Converse South Africa|Unity Laces|#f5f5f1|#161616|#b81f2d|a|
+peloton-2012|Peloton|We All Have Our Reasons|#1b1b1d|#f3f3f3|#ff5a66|s|peloton
+tony-s-chocolonely-2005|Tony’s Chocolonely|Crazy about chocolate, serious about people|#d10027|#ffffff|#ffe45c|a|
+apple-china-2018|Apple: Three Minutes|Look at what you’d keep|#b01e23|#fbe9d6|#fbe9d6|e|apple
+bts-big-hit-entertainment-2017|BTS|Love Myself|#c9b3f5|#1d0f3d|#1d0f3d|s|
+carling-black-label-2018|Carling Black Label|There is no excuse|#0a0a0a|#ffffff|#ff3b2f|a|
+ecosia-2009|Ecosia|We can’t sell out|#d7eb80|#10351f|#10351f|s|ecosia
+levi-s-philippines-2018|Levi’s Philippines|A gift only a father could make|#24416b|#f0e4cf|#e6b980|g|
+philips-south-africa-2018|Philips South Africa|Wear his promise on your head|#0b5ed7|#ffffff|#ffffff|a|
+union-bank-of-nigeria-2018|Union Bank of Nigeria|Don’t be an Uncle Thomas|#00a3d9|#03202b|#03202b|s|
+fenty-beauty-2017|Fenty Beauty|Beauty for All|#c99a78|#24120a|#24120a|s|
+heineken-2017|Heineken|Let’s talk about it over a beer|#0a5c2b|#ffffff|#ffb3ae|s|
+jollibee-2017|Jollibee|Lost love is worth honouring|#bd0d24|#ffe9b8|#ffe08a|g|
+state-street-global-advisors-2017|Fearless Girl|Wall Street has met its match|#5b4326|#f3dcaa|#f3c566|g|
+vicks-india-2017|Vicks India|Family means care|#0a3f7a|#d6f5ea|#7ef0c4|e|
+reliance-jio-2016|Reliance Jio|Data is oxygen|#0a2885|#ffffff|#9fd0ff|s|jio
+ariel-india-2015|Ariel India|Is laundry only a woman’s job?|#0c7a3c|#ffffff|#ffffff|s|
+guinness-2015|Guinness: Never Alone|Your team will stand by you|#0d0d0c|#e9d9b0|#c9a24a|s|
+kickstarter-2009|Kickstarter|This one put it in writing|#05ce78|#02210f|#02210f|s|kickstarter
+this-girl-can-2015|This Girl Can|Sweating like a pig, feeling like a fox|#ff3d6e|#1f0008|#1f0008|a|
+thai-life-insurance-2014|Thai Life: Unsung Hero|What money can’t buy|#dfe7d5|#1f2b1a|#3c6a21|e|
+google-india-2013|Google India|Search finds your best friend|#f3e6c8|#2a1f10|#1a56c4|e|google
+truemove-h-2013|TrueMove H|Giving is the best communication|#8f1519|#ffeede|#ffd1a3|e|
+lifebuoy-india-2012|Lifebuoy India|Help a Child Reach 5|#c8202c|#ffffff|#ffffff|a|
+snickers-mars-2010|Snickers|You’re not you when you’re hungry|#3b1c0c|#ffffff|#ff9f6b|a|
+bitcoin-pizza-day-2010|Bitcoin Pizza Day|Pizza for bitcoins?|#f7c948|#3a1303|#9b1c0a|s|bitcoin
+brewdog-2008|BrewDog|Equity for Punks|#00a4d3|#03141a|#03141a|a|
+ushahidi-2008|Ushahidi|You saw it. Report it.|#1d1d1b|#ffb400|#ffb400|a|
+barack-obama-campaign-2008|Barack Obama|Yes, we can|#0b2a5b|#ffffff|#ff8a80|s|
+cadbury-dairy-milk-fallon-london-2007|Cadbury Gorilla|Make them feel the joy|#5b2a91|#ffffff|#e3c9ff|g|
+tata-tea-2007|Tata Tea|Jaago Re|#1e6b34|#ffe27a|#ffe27a|a|tata
+jacques-chirac-s-v-l-d-hiv-speech|Chirac at Vél’ d’Hiv|The French state did this|#20242b|#e9e7e1|#b9c4d6|e|
+diana-princess-of-wales-bbc-panorama|Princess Diana|There were three of us in this marriage|#0f1626|#e9e2d6|#b8c7e6|e|
+greenpeace-s-brent-spar-campaign|Greenpeace and Brent Spar|Drivers can stop Shell|#086b34|#fff04d|#fff04d|a|
+zapatistas-first-declaration|The Zapatistas|¡Ya basta!|#111111|#ff3a2f|#ff3a2f|a|
+twende-na-wakati-1993|Twende na Wakati|A soap opera shows you|#1fae6c|#07210f|#07210f|s|
+aung-san-suu-kyi-s-shwedagon|Aung San Suu Kyi|Her father’s daughter|#c9851f|#231203|#231203|g|
+chile-s-no-campaign|Chile’s No campaign|Chile, joy is coming|#ffd21f|#1b1b6b|#a30d13|s|
+gorbachev-s-address|Gorbachev at the UN|We’ll cut our army first|#1c6fb5|#ffffff|#ffffff|s|
+mile-sur-mera-tumhara-1988|Mile Sur Mera Tumhara|Many voices make one song|#f58a1f|#1c2a12|#1c2a12|g|
+australia-s-grim-reaper|The Grim Reaper|It could be any of us|#0a0a0b|#c9d2cf|#c9d2cf|p|
+roh-tae-woo-s-june-29|June 29 Declaration|The people decide|#e9e6de|#14285c|#b8202c|g|
+sarney-s-cruzado-plan|The Cruzado Plan|You are the price inspector|#00733a|#fff36b|#fff36b|a|
+corazon-aquino-s-1986|Corazon Aquino|Enough, let’s change|#ffd100|#2a1d00|#2a1d00|s|
+nus-anti-apartheid-movement|Boycott Barclays|Don’t bank with apartheid|#1a1c1b|#e9ece6|#4fc27d|a||apartheid|“Stop Apartheid” badge, not from this campaign. National Museum of African American History and Culture
+hum-log-1984|Hum Log|Television should be us|#7a3b16|#ffe6b8|#ffc46b|g|
+king-juan-carlos-s-televised|King Juan Carlos|The Crown stands with the vote|#5a0f1c|#f6d98b|#f6d98b|g|
+the-21-demands-of-gdansk|The 21 Demands of Gdansk|Workers speak for themselves|#f5f2ea|#d0101b|#d0101b|a|
+pope-john-paul-ii-s-victory|John Paul II in Warsaw|We want God|#f2eddc|#6b1118|#7a5808|e|
+mothers-of-the-plaza-de-mayo|Mothers of the Plaza de Mayo|We’ll walk until you answer|#dfe9ee|#17212b|#1d4d7a|e|
+sadat-s-address|Sadat in Jerusalem|I have come to you|#d9c08a|#231a08|#231a08|g|
+nixon-s-great-silent-majority|Nixon’s silent majority|The great silent majority|#27313d|#e6e2d6|#e6b0a0|s|
+sesame-street|Sesame Street|Television can teach them|#ffcf1f|#0c4b1f|#0c4b1f|s|
+two-thousand-words-1968|Two Thousand Words|Start in your own town|#e8dfcb|#1e1c18|#a3221a|e|
+arusha-declaration-1967|The Arusha Declaration|Independence means self-reliance|#09653d|#ffe14d|#ffe14d|a|
+amul-1946|Amul|Utterly butterly delicious|#ffe14a|#b3121b|#b3121b|s|
+nelson-mandela-s-rivonia|Nelson Mandela|An ideal for which I am prepared to die|#1b1a17|#e9ddc2|#e3b04b|e|
+harambee-1963|Harambee|Let’s all pull together|#a6192e|#ffffff|#ffffff|a|
+lumumba-s-congo|Lumumba|We won it ourselves|#0c5792|#ffe34d|#ffe34d|a|
+s-kou-tour-s-speech|Sékou Touré|Poverty in liberty|#ba1f24|#ffe45c|#ffe45c|g|
+kwame-nkrumah-s-ghana|Ghana’s independence|There is a new African in the world|#f2c21a|#14110a|#14110a|g|
+nasser-s-suez|Nasser and the Suez Canal|Egyptians! Egyptians! Egyptians!|#e7dcc3|#8b1116|#8b1116|a|
+marlboro-1954|Marlboro|Marlboro Country|#c1121f|#ffffff|#ffffff|g|
+the-freedom-charter-1955|The Freedom Charter|The People Shall Govern!|#0f6b3a|#ffd94a|#ffd94a|a|
+history-will-absolve-me-1954|Fidel Castro|History will absolve me|#3d4a2a|#efe8cf|#e9c65a|e|
+convention-people-s-party-1949|Convention People’s Party|Self-Government Now|#c8102e|#ffffff|#ffffff|a|
+o-petr-leo-nosso-1948|O petróleo é nosso|The oil is ours|#0b0b0a|#ffd200|#4fd07f|a|
+ho-chi-minh-s-declaration|Ho Chi Minh|All nations are born equal|#c81a1e|#ffe34d|#ffe34d|g|
+the-beveridge-report|The Beveridge Report|Win the war, then build better|#4a6a86|#ffffff|#ffffff|g|
+churchill-s-first-speech|Winston Churchill|Blood, toil, tears and sweat|#d5d9d3|#141414|#141414|a||churchill|US stamps from 1965, made long after the speech. National Postal Museum
+haile-selassie-s-appeal|Haile Selassie|What reply shall I take back to my people?|#0d5a36|#fbe39a|#ffd23f|e|
+mahatma-gandhi-indian|Gandhi’s Salt March|Salt touches everyone|#f4efe3|#7a2a08|#b8430f|e||gandhi|US stamps from the 1960s, made long after the march. National Postal Museum
+sumpah-pemuda-1928|Sumpah Pemuda|One people: Indonesia|#ffffff|#c8102e|#c8102e|a|
+mexican-muralism-1922|Mexican muralism|Art belongs on public walls|#a03b14|#ffe9c4|#ffd98a|a|
+march-first-movement-1919|March First Movement|Rise up without hatred|#f3f1ec|#0f2f6b|#c4202b|e|
+the-may-fourth-manifesto|The May Fourth students|China will perish unless we act|#8a0f14|#f7e3bd|#ffcf7a|a|
+chen-duxiu-s-call|Call to Youth|Think for yourself|#e6d9b8|#a01c17|#a01c17|g|
+kitchener-s-call|Kitchener|Your Country Needs You|#d8c49a|#1c1710|#a3161a|a|
+plan-de-ayala-1911|Plan de Ayala|Take back what was yours|#5a2e14|#f7dfae|#f2a43a|a|
+baden-powell-s-scouting|Scouting for Boys|Boys can run it themselves|#d9e2d6|#17263a|#17405f|s||scouts|US stamps from 1960, made long after the book. National Postal Museum
+tolstoy-s-i-cannot|Tolstoy|I cannot be silent|#23201c|#e8dfcc|#d9a35c|e|
+korea-s-national-debt|The women of Daegu|Our rings count too|#d8b24a|#2b1a05|#2b1a05|g|
+chinese-anti-american-boycott|The Shanghai boycott|Every hand went up|#1d3b36|#f0dfb4|#f08a5d|a|
+qasim-amin-s-tahrir|Qasim Amin|A nation needs all its minds|#164a52|#f2e2bd|#e9bd66|g|
+emile-zola-s-j-accuse|J’accuse|J’accuse…!|#e9e2cf|#14120d|#14120d|g|
+theodor-herzl-s|Theodor Herzl|We need a state of our own|#e8edf2|#12336b|#12336b|e|
+tongnip-sinmun-korea|The Independent, Korea|News is for everyone|#1d3a2c|#f3e4c8|#f5917b|g||gojong|The king of Korea, painted in the 1890s, the decade the paper began. Smithsonian American Art Museum
+swami-vivekananda|Swami Vivekananda|Sisters and Brothers of America|#e8730c|#210d00|#210d00|e|
+the-salvation-army|The Salvation Army|Is there not also a darkest England?|#1c2360|#eef0f6|#ffb0a6|a||salvation|US stamps from 1965, made long after the book. National Postal Museum
+bankim-chandra|Vande Mataram|Mother, I bow to thee|#f2a51d|#2a0f02|#2a0f02|g|
+parnell-s-ennis|Parnell and the boycott|Nobody speak to him|#dcd7cb|#17321f|#17321f|a|
+irishtown-meeting|Irishtown|The land is for the people|#1f5a2f|#f4ecd2|#f4ecd2|g|
+gladstone-s-bulgarian|Gladstone|Bag and baggage|#c9c8d2|#1f1a12|#5c4004|g||gladstone|A brass mask of Gladstone, 1900s. Cooper Hewitt
+jotirao-phule|Jotirao Phule|Caste is a kind of slavery|#5b1f4a|#ffe0b8|#ffb86b|g|
+japan-s-charter-oath|Japan’s Charter Oath|Learn from the whole world|#f3efe6|#b5121b|#b5121b|e|
+multatuli-s-novel|Max Havelaar|You’re drinking stolen coffee|#2c1a10|#ecd3a8|#e0a050|g|
+the-communist-manifesto|The Communist Manifesto|Nothing to lose but their chains|#241c18|#f0ddc4|#e8664a|g||marx|Karl Marx, by John Collier, 1977. National Portrait Gallery
+anti-corn-law|The Anti-Corn Law League|A man’s right to a big loaf|#e3b567|#2a1504|#2a1504|g|
+the-people-s-charter-1838|The People’s Charter|Every man gets a vote|#ece4d0|#0d4a3a|#0d4a3a|a|
+rowland-hill-s|The Penny Post|A letter should cost a penny|#111111|#efe7d2|#efe7d2|g|
+haitian-declaration|Haiti’s independence|Liberty or Death|#16213f|#f5ede0|#ff7b72|a||haiti|Flag of the First Republic of Haiti, 1800s. National Museum of African American History and Culture
+mary-wollstonecraft|Mary Wollstonecraft|Not over men, but over themselves|#e9d5cf|#3b1420|#8a1f3a|e|
+william-fox-s-sugar|The sugar boycott|It’s in your teacup|#8d8683|#120d0a|#120d0a|g||sugar|Silver sugar bowl, early 1800s. National Museum of African American History and Culture
+declaration-of-the-rights-of-man|The Rights of Man|Free and equal in rights|#3e3a2c|#f3e7cb|#e8b65c|g||lafayette|Lafayette, who presented a first draft in 1789, painted about 1822. National Portrait Gallery
+wedgwood-1787|Wedgwood|Am I Not a Man and a Brother?|#14100e|#e9d2bb|#d38f63|g||token|An American token from 1838 that borrowed Wedgwood’s design. National Museum of African American History and Culture
+john-dickinson-s-letters|Letters from a Farmer|It’s a tax in disguise|#d9c1a6|#26180d|#7a2f12|g||dickinson|John Dickinson as the Farmer, by Paul Revere, 1770s. National Portrait Gallery
+the-drapier-s-letters|The Drapier’s Letters|Refuse it, one and all|#a9743a|#1a0d02|#1a0d02|p|

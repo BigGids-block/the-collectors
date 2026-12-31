@@ -1,0 +1,228 @@
+/* The site: home, explore wall, list, story, cards, research, strategist. The quieter pages are in pages.js. */
+{
+const D=window.LOOK,GRID=window.WALL,R=window.REPORTS,BY=Object.fromEntries(D.map(s=>[s.id,s]));
+const $=s=>document.querySelector(s),main=$('#main'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https?:\/\//.test(u)?esc(u):'#';
+const pr=t=>t.split('\n').filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('');
+const vars=s=>`--b:${s.bg};--i:${s.ink};--a:${s.ac}`;
+const logo=s=>s.ic?`<svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="${s.ic}"/></svg>`:'';
+/* the longest word and the total length both decide how large a poster line can be */
+const fit=(t,f)=>{const w=Math.max(...t.split(/\s+/).map(x=>x.length)),k=f==='a'||f==='p'?1.32:1;return Math.min(25,Math.max(8.5,Math.min(150*k/w,62*k/Math.sqrt(t.length))))};
+const art=(s,tag='span',cls='',big)=>`<${tag} class="art ${cls}" style="${vars(s)}">${s.img?`<img src="img/${big?'':'t/'}${s.img}.jpg" alt="" draggable="false" style="object-position:${s.pos}" loading="lazy" decoding="async">`:`<span class="ps f-${s.f}" style="--z:${fit(s.line,s.f).toFixed(1)}cqw">${esc(s.line)}</span>`}</${tag}>`;
+/* library files too big to load up front */
+const files={},get=f=>files[f]||(files[f]=fetch(f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete files[f];throw e}));
+const copy=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('Your browser blocked copying.'));
+const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){}return ''};
+const cut=(t,n)=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1).replace(/\s+\S*$/,'')+'…':t};
+const claude=t=>'https://claude.ai/new?q='+encodeURIComponent(t);
+let stop=[];const later=f=>stop.push(f);
+const listen=(t,e,f,o)=>{t.addEventListener(e,f,o);later(()=>t.removeEventListener(e,f,o))};
+const theme=(bg,ink,ac)=>{const r=document.documentElement.style;r.setProperty('--bg',bg);r.setProperty('--ink',ink);r.setProperty('--ac',ac||ink);r.setProperty('--tile',bg==='#0b0b0a'||bg==='#ffffff'?'#ff4b1f':ink)};
+let tt;const toast=t=>{$('#toast').textContent=t;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2600)};
+const foot=`<footer><div class="lk">${[['strategist','AI Strategist'],['templates','Fill-in templates'],['sources','Sources'],['proof','How we grade proof'],['connect','Use it in Claude or ChatGPT'],['saved','Saved stories'],['submit','Submit a story'],['about','About'],['join','Get one story a week']].map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('')}</div><p class="w" aria-hidden="true">The <span class="lc">C</span>ollectors</p></footer>`;
+
+/* ---------- home ---------- */
+/* clip, still (a frame YouTube itself serves, so it is sharp and matches the clip), name, company, start second, still position */
+const YT=(id,n)=>`https://i.ytimg.com/vi/${id}/${n}.jpg`;
+const FO=[['3hCtukSt_e0','maxres2','Sara Blakely','Spanx',25],['V6h_EDcj12k','maxres3','Brian Chesky','Airbnb',240,'',-16.8,-5.5],['kYfNvmF0Bqw','sd2','Steve Jobs','Apple',20,'',-12,-8.4],['lXLBTBBil2U','maxresdefault','Jensen Huang','NVIDIA',240,'scale(1.32) translate(-7%,5%)',2.8],['mFZLAEyoDEU','maxres1','Jeff Bezos','Amazon',25,'',5.5],['GUjt0iRJ3eo','maxres1','Melanie Perkins','Canva',240,'',13]];
+/* a phone only shows a narrow slice of each clip: the last numbers slide the clip, and the still where it differs, so the founder is in that slice. Sara Blakely's clip cuts to a wide shot, so phones start with Jensen Huang instead */
+const F=window.PHONE?[3,1,2,4,5].map(k=>FO[k]):FO;
+const ic={next:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',prev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',pause:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',play:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>'};
+const panel=(id,fs,line)=>{const s=BY[id];return `<a class="pan${s.img?' sh':' po'}" href="#story-${id}" style="${vars(s)};--fs:${fs}vw">${s.img?`<img class="im" src="img/${s.img}.jpg" alt="" style="object-position:${s.pos}" loading="lazy">`:`<span class="poster f-${s.f}">${esc(s.line)}</span>`}<span class="tx"><h2 class="f-${s.f}">${esc(s.n)}</h2><span class="row"><p>${esc(line)}</p><span class="box" style="--ink:${s.ink};--bg:${s.bg}">Read the story</span></span></span></a>`};
+const home=()=>{theme('#0b0b0a','#f4f1ea');
+  const half=D.slice(0,24),rw=a=>`<div class="rw">${(a.concat(a)).map(s=>art(s)).join('')}</div>`;
+  const early=window.EARLY;window.EARLY=null;if(!early)main.innerHTML='<section class="hero"><div class="reel" id="reel"></div></section>';
+  const hero=main.firstElementChild;hero.insertAdjacentHTML('beforeend',`<div class="hbar"><div class="who"><button class="rb" id="pz" type="button" aria-label="Pause the videos">${ic.pause}</button><button class="rb" id="nx" type="button" aria-label="Next founder">${ic.next}</button><span id="who"></span></div><div class="go"><a class="box ai" href="#strategist">Ask the AI Strategist</a><a class="box" href="#explore">Explore the stories</a></div></div><h1 class="f-s"><span>Art is theft.</span><span>So is storytelling.</span></h1>`);
+  hero.insertAdjacentHTML('afterend',`  <section class="say"><div><p>Great products don’t sell themselves. Stories do. Here are ${D.length} that worked, taken apart so you can steal them.</p><a class="box" href="#stories">See all ${D.length}</a></div><a class="film" id="film" href="#stories"></a></section>
+  ${panel('kodak-1888',29,'In 1888 a camera was a job for experts. Then George Eastman wrote eight words, and anyone could take a picture.')}
+  ${panel('frederick-douglass-s-fourth-of-july-oration-at-corinthian-hall-rochester',11.4,'They invited him to give a Fourth of July speech. He asked them whose holiday it was.')}
+  ${panel('liquid-death-2018',19,'Plain water in a beer can. Five years later investors valued it at $1.4 billion.')}
+  <a class="tease" href="#explore"><span class="rows" aria-hidden="true">${rw(half.slice(0,8))}${rw(half.slice(8,16))}${rw(half.slice(16,24))}</span><span class="ov"><span class="big">Wander the wall</span><span class="box">Open Explore</span></span></a>
+  ${panel('henry-dunant-red-cross-1862',14.2,'He saw thousands of wounded soldiers left to die after one battle, and wrote a book about it. That book started the Red Cross.')}${foot}`);
+  /* each clip starts hidden, one ahead of time, so YouTube's own buttons and loading ring are gone before anyone sees it */
+  let i=0,run=!still,t,cur=null;const reel=$('#reel'),HOLD=13000,CLEAR=3400;
+  const cmd=(c,f,...a)=>{try{c.v.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a}),'*')}catch(e){}};
+  const make=k=>{const f=F[k],own=k===0&&early&&early.v&&early.v.isConnected,c={k,ready:false,v:own?early.v:CLIP(f[0],f[4]),im:own?early.im:new Image()};if(own)early.v=null;else{c.im.alt='';c.im.src=YT(f[0],f[1]);if(f[5])c.im.style.setProperty('--t',f[5]);reel.append(c.v)}
+    if(window.PHONE&&f[6]){c.v.style.setProperty('--x',f[6]+'%');c.im.style.setProperty('--x',(f[7]??f[6])+'%')};
+    /* keep asking until the player answers, so no time is lost once it starts */
+    const ask=setInterval(()=>{if(c.seen||!c.v.isConnected)return clearInterval(ask);try{c.v.contentWindow.postMessage(JSON.stringify({event:'listening',id:f[0],channel:'widget'}),'*')}catch(e){}},200);later(()=>clearInterval(ask));return c};
+  let nxt=null;const drop=c=>{if(c){c.v.remove();c.im.remove()}};
+  const reveal=c=>{c.v.classList.add('on');clearTimeout(t);if(run)t=setTimeout(step,HOLD);if(!nxt&&run)setTimeout(()=>{if(cur===c&&!nxt&&run&&reel.isConnected)nxt=make((c.k+1)%F.length)},1500)};
+  const show=()=>{clearTimeout(t);const f=F[i],old=cur;$('#who').innerHTML=`<b>${f[2]}</b><span>${f[3]}</span>`;
+    if(!run){drop(old);cur=null;reel.innerHTML=`<img src="${YT(f[0],f[1])}" alt="" style="${f[5]?`--t:${f[5]};`:''}${window.PHONE&&f[6]?`--x:${f[7]??f[6]}%`:''}">`;return}
+    if(nxt&&nxt.k===i){cur=nxt;nxt=null}else{drop(nxt);nxt=null;cur=make(i)}
+    if(!cur.im.isConnected)reel.prepend(cur.im);if(cur.ready)reveal(cur);setTimeout(()=>drop(old),cur.ready?950:0);if(!cur.ready&&old)drop(old);
+    if(!cur.ready)t=setTimeout(step,HOLD+9000)};
+  const step=()=>{i=(i+1)%F.length;show()};
+  listen(window,'message',e=>{let h='';try{h=new URL(e.origin).hostname}catch(x){}if(!/(^|\.)youtube(-nocookie)?\.com$/.test(h))return;const c=[cur,nxt].find(c=>c&&c.v.contentWindow===e.source);if(!c)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
+    const st=d.event==='onStateChange'?d.info:d.info&&d.info.playerState;if(c.seen){/* if the clip stalls, show the still again until it plays */if(c.ready&&c===cur&&run){if(st===2||st===3){c.v.classList.remove('on');clearTimeout(c.bk);if(st===2)cmd(c,'playVideo')}else if(st===1){clearTimeout(c.bk);c.bk=setTimeout(()=>c===cur&&c.v.classList.add('on'),CLEAR)}}return}
+    if(d.info&&d.info.currentTime!==undefined)c.at=d.info.currentTime;if(st===1){c.seen=true;cmd(c,'unloadModule','captions');setTimeout(()=>{c.ready=true;if(c===cur)reveal(c)},CLEAR-Math.min(500,1000*Math.max(0,(c.at||0)-F[c.k][4])))}});
+  $('#nx').onclick=step;
+  $('#pz').onclick=()=>{run=!run;$('#pz').innerHTML=run?ic.pause:ic.play;$('#pz').setAttribute('aria-label',run?'Pause the videos':'Play the videos');clearTimeout(t);if(run){if(cur){cmd(cur,'playVideo');t=setTimeout(step,HOLD)}else{reel.innerHTML='';show()}}else{if(cur)cmd(cur,'pauseVideo');drop(nxt);nxt=null}};
+  if(!run)$('#pz').innerHTML=ic.play;
+  show();later(()=>clearTimeout(t));
+  /* the picture beside the text: one real picture at a time */
+  const film=$('#film'),P=['cadbury-dairy-milk-fallon-london-2007','montgomery-bus-boycott-leaflet-don-t-ride-the-bus-1955','nike-2018','the-north-star-1847','oatly-2014','state-street-global-advisors-2017','marlboro-1954'].map(k=>BY[k]);let fi=0,ft;
+  if(getComputedStyle(film).display!=='none'){const next=()=>{const s=P[fi++%P.length],o=[...film.children],im=new Image();im.alt='';im.src=`img/${s.img}.jpg`;im.style.objectPosition=s.pos;const put=()=>{if(!film.isConnected)return;const w=document.createElement('span');w.className='fr';w.append(im);const c=document.createElement('span');c.className='cap';c.innerHTML=`<b>${esc(s.n)}</b><span>${s.y}</span>`;w.append(c);film.append(w);film.href='#story-'+s.id;film.setAttribute('aria-label',`${s.n}, ${s.y}. Read the story`);requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('on')));setTimeout(()=>o.forEach(x=>x.remove()),1100);if(!still)ft=setTimeout(next,4200)};im.decode().then(put,put)};next();later(()=>clearTimeout(ft))}};
+
+/* ---------- the sentence filter ---------- */
+const ABOUT={'Identity':'who people become','Rebellion/enemy':'picking a fight','Belonging/tribe':'belonging','Community lore':'legends people retell','Underdog':'underdogs','Demystify the complex':'making hard things easy','Before and after':'before and after','Curiosity gap':'curiosity','Hope/optimism':'hope','Fear/protection':'fear','Vision/mission':'a mission'};
+const fl={ty:'',sec:'',er:'',q:''},ERA={'now':['in the last two years',y=>y>=2025],'web':['since 2000',y=>y>=2000],'tv':['from 1950 to 1999',y=>y>1949&&y<2000],'war':['from 1900 to 1949',y=>y>1899&&y<1950],'old':['before 1900',y=>y<1900]};
+const sel=(k,all,opts)=>`<select data-k="${k}" aria-label="${{ty:'What the story is about',sec:'Field',er:'When it was told'}[k]}"><option value="">${all}</option>${opts.map(([v,l])=>`<option value="${esc(v)}"${fl[k]===v?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+const sentence=()=>`Show me stories about ${sel('ty','anything',[...new Set(D.map(s=>s.ty))].map(t=>[t,ABOUT[t]||t]))} from ${sel('sec','any field',[...new Set(D.map(s=>s.sec))].sort().map(x=>[x,x==='Nonprofit & public'?'public life':x.toLowerCase()]))} told ${sel('er','at any time',Object.entries(ERA).map(([k,v])=>[k,v[0]]))}`;
+const hit=s=>(!fl.ty||s.ty===fl.ty)&&(!fl.sec||s.sec===fl.sec)&&(!fl.er||ERA[fl.er][1](s.y))&&(!fl.q||(s.n+' '+s.t+' '+s.y).toLowerCase().includes(fl.q));
+const count=()=>{const n=D.filter(hit).length;return n===1?'1 story':n+' stories'};
+const pill=w=>`<div class="pill"><a href="#explore"${w?' aria-current="page"':''}>Wall</a><a href="#stories"${w?'':' aria-current="page"'}>List</a></div>`;
+
+/* ---------- explore: a wall you drag, bent like the inside of a drum ---------- */
+const wall=()=>{theme('#000000','#ffffff');fl.q='';const G2=GRID.map(k=>D[k]);
+  main.innerHTML=`<h1 class="skip">Explore the stories</h1><div id="wall">${G2.map((s,i)=>`<a class="cell" href="#story-${s.id}" data-i="${i}" draggable="false"><span class="a"><b>${esc(s.n)}</b>${logo(s)}</span>${art(s)}<span class="z"><span>${esc(s.sec)}</span><span>${s.y}</span></span></a>`).join('')}</div><div class="vig"></div><div class="dock">${pill(true)}<div class="sen">${sentence()}<output>${count()}</output></div></div>`;
+  const W=$('#wall'),cs=[...W.children],COL=15,ROW=13;let cw,ch,vw,vh,x=0,y=0,tx=0,ty=0,vx=0,vy=0,down=null,moved=0,idle=performance.now(),raf;
+    const size=()=>{vw=innerWidth;vh=innerHeight;cw=Math.max(Math.min(300,vw*.62),vw/5.2,(vw*1.3)/(COL-1));ch=Math.max(cw+72,(vh*1.35)/(ROW-1));cs.forEach(c=>{c.style.width=cw+'px';c.style.height=ch+'px'})};
+  const mod=(a,n)=>((a%n)+n)%n;
+  const draw=now=>{raf=requestAnimationFrame(draw);
+    if(!down){tx+=vx;ty+=vy;vx*=.94;vy*=.94;if(!still&&now-idle>2500&&!W.querySelector(':focus-visible')){tx-=.28;ty-=.1}}
+    x+=(tx-x)*.12;y+=(ty-y)*.12;const TW=COL*cw,TH=ROW*ch;
+    for(let i=0;i<cs.length;i++){const c=cs[i],r=Math.floor(i/COL);let px=mod((i%COL)*cw+x+(r%2?0:0)+cw,TW)-cw,py=mod(r*ch+y+ch,TH)-ch;
+      if(px>vw/2+TW/2-cw)px-=TW;if(py>vh/2+TH/2-ch)py-=TH;
+      const nx=(px+cw/2-vw/2)/(vw/2),ny=(py+ch/2-vh/2)/(vh/2);
+      if(Math.abs(nx)>1.75||Math.abs(ny)>1.9){if(c.style.visibility!=='hidden')c.style.visibility='hidden';continue}
+      if(c.style.visibility)c.style.visibility='';
+      c.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,${(nx*nx*125+ny*ny*45).toFixed(1)}px) rotateY(${(-nx*17).toFixed(2)}deg) rotateX(${(ny*7).toFixed(2)}deg)`}};
+  size();tx=x=vw/2-cw*7.5;ty=y=vh/2-ch*6.5;listen(window,'resize',size);
+  const wake=()=>idle=performance.now();
+  listen(W,'pointerdown',e=>{if(e.button)return;down={x:e.clientX,y:e.clientY,tx,ty,lx:e.clientX,ly:e.clientY};moved=0;vx=vy=0;wake()});
+  listen(window,'pointermove',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;moved=Math.max(moved,Math.hypot(dx,dy));if(moved>5)W.classList.add('drag');vx=e.clientX-down.lx;vy=e.clientY-down.ly;down.lx=e.clientX;down.ly=e.clientY;tx=down.tx+dx*1.25;ty=down.ty+dy*1.25;wake()});
+  const up=()=>{down=null;W.classList.remove('drag');wake()};listen(window,'pointerup',up);listen(window,'pointercancel',up);
+  listen(W,'click',e=>{const c=e.target.closest('.cell');if(moved>5||(c&&c.classList.contains('dim'))){e.preventDefault();return}if(c)c.querySelector('.art').style.viewTransitionName='art'});
+  listen(W,'dragstart',e=>e.preventDefault());
+  listen(W,'wheel',e=>{e.preventDefault();tx-=e.deltaX;ty-=e.deltaY;wake()},{passive:false});
+  const go=i=>{tx=vw/2-cw/2-(i%COL)*cw;ty=vh/2-ch/2-Math.floor(i/COL)*ch;const TW=COL*cw,TH=ROW*ch;tx+=Math.round((x-tx)/TW)*TW;ty+=Math.round((y-ty)/TH)*TH;vx=vy=0;wake()};
+  listen(W,'focusin',e=>{const c=e.target.closest('.cell');W.scrollTo(0,0);if(c&&c.matches(':focus-visible'))go(+c.dataset.i)});
+  const apply=()=>{cs.forEach((c,i)=>{const ok=hit(G2[i]);c.classList.toggle('dim',!ok);c.tabIndex=ok?0:-1});$('.sen output').textContent=count();const f=G2.findIndex(hit);if((fl.ty||fl.sec||fl.er)&&f>=0)go(f)};
+  listen($('.sen'),'change',e=>{fl[e.target.dataset.k]=e.target.value;apply()});if(fl.ty||fl.sec||fl.er)apply();
+  raf=requestAnimationFrame(draw);later(()=>cancelAnimationFrame(raf))};
+
+/* ---------- list ---------- */
+const list=()=>{theme('#0b0b0a','#f4f1ea');
+  main.innerHTML=`<section class="ls"><h1 class="fil">${sentence()}</h1><div class="n"><output></output><input class="find" type="search" placeholder="Find a brand or a word" aria-label="Find a brand or a word" autocomplete="off">${pill(false)}</div><div id="rows"></div></section>${foot}`;
+  const d=()=>{$('.ls output').textContent=count();$('#rows').innerHTML=D.filter(hit).sort((a,b)=>b.y-a.y).map(s=>`<a class="rowl" style="${vars(s)}" href="#story-${s.id}">${art(s)}<b>${esc(s.n)}</b><span class="q">${esc(s.t)}</span><span class="h">${esc(s.sec)}</span><span>${s.y}</span></a>`).join('')||'<p>No story matches that yet.</p>'};d();$('.find').value=fl.q;listen($('.find'),'input',e=>{fl.q=e.target.value.trim().toLowerCase();d()});
+  listen($('.fil'),'change',e=>{fl[e.target.dataset.k]=e.target.value;d()})};
+
+/* ---------- story ---------- */
+const G={4:'On the public record',3:'Seen from outside',2:'The brand’s own numbers',1:'No measured result'};
+const SITE='https://readthecollectors.com',SLOT='[your product: what it is, who it is for, what it replaces]';
+const prompt=(s,b,p)=>`You are a brand strategist who studies stories that worked. Help me apply one proven story mechanism to my next launch.
+
+THE STORY (from The Collectors: ${SITE}/#story-${s.id})
+${s.n}, ${s.y}: ${s.t}
+What happened: ${cut(b.story,650)}
+The result: ${cut(String(b.ev).split('\n')[0],280)}
+Why it worked: ${cut(b.why,450)}
+The mechanism (${s.ty}): ${cut(b.steal.map(m=>m.join(': ')).join(' '),420)}
+
+MY PRODUCT
+${p||SLOT}
+
+YOUR JOB
+1. Name the mechanism in one sentence, stripped of ${s.n}'s details. I want the move, not the costume.
+2. Map it onto my product: the belief people must buy first, the doubter or enemy, and the proof I can show.
+3. Give me three launch concepts that use this exact mechanism. For each: a headline, the story in three sentences, and where it should run first.
+4. Pick the strongest and write the launch post for X or LinkedIn, under 90 words, plain human voice.
+5. Tell me the one way this could backfire for a product like mine.
+
+Don't invent facts about my product. If you need a detail, ask me first.`;
+const kept=()=>{try{const a=JSON.parse(mem('tc-saved')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
+const story=id=>{const s=BY[id];if(!s)return false;theme(s.bg,s.ink,s.ac);const i=D.indexOf(s),at=k=>D[(i+k+D.length)%D.length],n=at(1),hf=s.f==='p'||s.f==='a'?'s':s.f,nb=(o,c)=>`<a class="f-${o.f} ${c}" href="#story-${o.id}">${esc(o.n)}</a>`;
+  main.innerHTML=`<article class="st"><div class="strip">${nb(at(-2),'')}${nb(at(-1),'')}<h1 class="f-${s.f}">${esc(s.n)}</h1>${nb(n,'nx')}${nb(at(2),'')}</div>
+  ${art(s,'div','stage',1).replace('<img ','<img class="kb" ').replace('loading="lazy" ','')}
+  <div class="cred"><span>${esc(s.cr||'Words from the campaign or the story')}</span><span>${logo(s)}</span></div>
+  <section class="lead"><h2 class="f-${hf}">${esc(s.t)}</h2><div><dl><div><dt>Year</dt><dd>${s.y}</dd></div><div><dt>Field</dt><dd>${esc(s.sec)}</dd></div><div><dt>It’s about</dt><dd>${esc(ABOUT[s.ty]||s.ty)}</dd></div><div><dt>Proof</dt><dd><a href="#proof">${G[s.g]}</a></dd></div></dl><button class="box sv" type="button"></button></div></section>
+  <div id="body" aria-busy="true"></div></article>
+  <a class="nxt" href="#story-${n.id}" style="${vars(n)}"><span>Next story</span><h2 class="f-${n.f}">${esc(n.n)}</h2></a>`;
+  const sv=$('.sv'),ds=()=>{const on=kept().includes(id);sv.textContent=on?'Saved':'Save this story';sv.setAttribute('aria-pressed',on)};ds();sv.onclick=()=>{const a=kept(),on=a.includes(id);mem('tc-saved',JSON.stringify(on?a.filter(x=>x!==id):[id,...a]));ds();toast(on?'Taken off your saved stories.':'Saved in this browser. Find it in the footer, under Saved stories.')};
+  const box=$('#body');get(`s/${id}.json`).then(b=>{if(!box.isConnected)return;box.removeAttribute('aria-busy');box.innerHTML=`
+  <section class="flip"><div><small>What people believed before</small><p class="f-${s.f}">${esc(b.fr)}</p></div><div><small>What the story made them believe</small><p class="f-${s.f}">${esc(b.to)}</p></div></section>
+  <section class="sec"><h2>Who they are</h2><div class="pr">${pr(b.brand)}</div></section><section class="sec"><h2>Before</h2><div class="pr">${pr(b.ctx)}</div></section><section class="sec"><h2>The story</h2><div class="pr">${pr(b.story)}</div></section><section class="sec"><h2>Why it worked</h2><div class="pr">${pr(b.why)}</div></section>
+  <section class="sec"><h2>What to steal</h2><ul class="mv">${b.steal.map(m=>`<li><h3 class="f-${hf}">${esc(m[0])}</h3>${m[1]?`<p>${esc(m[1])}</p>`:''}</li>`).join('')}</ul></section>
+  <section class="use"><h2 class="f-${hf}">Now do it for your product.</h2><form><label for="up">What are you building?</label><input id="up" type="text" autocomplete="off" placeholder="An AI note-taker for doctors" value="${esc(mem('tc-product'))}"><div><button class="box" type="submit">Copy as a prompt</button><a class="box" id="uc" target="_blank" rel="noopener">Open in Claude</a></div></form></section>
+  <section class="sec"><h2>What you can say, and what you can’t</h2><div class="pr"><p>${esc(b.say)}</p><p>Don’t claim: ${esc(b.no.charAt(0).toLowerCase()+b.no.slice(1))}</p></div></section>
+  <section class="sec"><h2>Sources</h2><div class="srcs">${b.src.map(x=>`<a href="${url(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join('')}</div></section>`;
+    const up=$('#up'),lk=()=>$('#uc').href=claude(prompt(s,b,up.value.trim()));lk();up.oninput=()=>{mem('tc-product',up.value.trim());lk()};up.form.onsubmit=e=>{e.preventDefault();copy(prompt(s,b,up.value.trim()),'Copied. Paste it into Claude or ChatGPT.')}
+  }).catch(()=>{if(box.isConnected)box.innerHTML='<section class="sec"><h2>This story didn’t load.</h2><div class="pr"><p>Check your connection and refresh the page.</p></div></section>'});
+  const mid=()=>{const b=$('.strip'),h=b.querySelector('h1');b.scrollLeft=innerWidth>820?h.offsetLeft+h.offsetWidth/2-b.clientWidth/2:0};mid();document.fonts.ready.then(()=>$('.strip')&&mid());listen(window,'resize',mid);return true};
+
+/* ---------- cards ---------- */
+let ci=0,ct='';
+const cards=()=>{theme('#0b0b0a','#f4f1ea');
+  main.innerHTML=`<section class="dk"><h1 class="dq">Show me ideas to steal about <select aria-label="What the idea is about"><option value="">anything</option>${[...new Set(D.map(s=>s.ty))].map(t=>`<option value="${esc(t)}"${ct===t?' selected':''}>${esc(ABOUT[t]||t)}</option>`).join('')}</select></h1><div class="pile" id="pile" tabindex="0" aria-label="Cards. Use the left and right arrow keys."></div><div class="ctl"><button class="rb" id="cp" type="button" aria-label="Previous card">${ic.prev}</button><output id="cn" aria-live="polite"></output><button class="rb" id="cx" type="button" aria-label="Next card">${ic.next}</button></div></section>`;
+  const pile=$('#pile');get('moves.json').then(a=>{if(pile.isConnected)deal(a)}).catch(()=>{if(pile.isConnected)pile.innerHTML='<p>The cards didn’t load. Check your connection and refresh the page.</p>'})};
+const deal=ALL=>{let M=[];const pick=()=>M=ALL.map(m=>({s:BY[m[0]],h:m[1],p:m[2]})).filter(m=>!ct||m.s.ty===ct);pick();
+  const P=$('#pile'),at=k=>M[(k%M.length+M.length)%M.length];
+  const mk=k=>{const m=at(k),s=m.s,e=document.createElement('div');e.className='card'+(s.img?'':' flat');e.style.cssText=vars(s);e.innerHTML=`${art(s)}<div class="bd"><div><h2 class="f-${s.f==='p'||s.f==='a'?'s':s.f}">${esc(m.h)}</h2><p>${esc(m.p)}</p></div><div class="ft"><a href="#story-${s.id}">${esc(s.n)}<br>${s.y}</a><button class="box" type="button">Copy as a prompt</button></div></div>`;e.querySelector('button').onclick=()=>{const t=`Use this idea from The Collectors on my product.\n\nThe idea: ${m.h}. ${m.p}\nWhere it comes from: ${s.n}, ${s.y}. ${s.t}\n\nMy product: [what you sell, and to whom]\n\nGive me three ideas built only on this idea.`;navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into Claude or ChatGPT.'),()=>toast('Your browser blocked copying.'))};return e};
+  let q=[];const place=()=>{q.forEach((e,p)=>{e.dataset.p=p;e.inert=p>0;e.style.transform=''});$('#cn').textContent=`${(ci%M.length+M.length)%M.length+1} of ${M.length} ideas`};
+  const fill=()=>{P.innerHTML='';q=[];for(let k=0;k<5;k++){const e=mk(ci+k);q.push(e);P.append(e)}place()};fill();$('.dq select').onchange=e=>{ct=e.target.value;ci=0;pick();fill()};
+  const step=d=>{if(d>0){const o=q.shift();o.style.transform='';o.classList.add('out');o.inert=true;setTimeout(()=>o.remove(),650);ci++;const e=mk(ci+4);e.dataset.p=4;P.append(e);q.push(e)}else{ci--;const e=mk(ci);e.classList.add('outr');P.append(e);e.getBoundingClientRect();q.unshift(e);q.pop().remove();requestAnimationFrame(()=>e.classList.remove('outr'))}place()};
+  $('#cx').onclick=()=>step(1);$('#cp').onclick=()=>step(-1);
+  listen(window,'keydown',e=>{if(e.target.closest('select,input,.dd,.ddl'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+  let s0=null;P.style.touchAction='pan-y';listen(P,'pointerdown',e=>{if(!e.target.closest('button,a'))s0=e.clientX});listen(window,'pointermove',e=>{if(s0===null)return;const d=e.clientX-s0;q[0].style.transition='none';q[0].style.transform=`translateX(${d}px) rotate(${d*.012}deg)`});
+  const end=e=>{if(s0===null)return;const d=e.clientX-s0;s0=null;q[0].style.transition='';if(Math.abs(d)>90)step(d<0?1:-1);else q[0].style.transform=''};listen(window,'pointerup',end);listen(window,'pointercancel',end)};
+
+/* ---------- research ---------- */
+const RK={'who-says-it-worked':'btw','five-rules-checked':'elizabeth','ai-and-crypto':''};
+let PG={};
+const cover=k=>`<div class="cv">${RK[k]?`<img src="img/${RK[k]}.jpg" alt="" style="object-position:50% 15%">`:`<span class="co">12</span>`}</div>`;
+const paper=()=>theme('#ffffff','#0b0b0a','#c0261c');
+const research=()=>{paper();const c=(k,l)=>`<a class="${l?'ld':''}" href="#research-${k}">${cover(k)}<h2>${esc(R[k].h)}</h2><p>${esc(R[k].d)}</p></a>`;
+  main.innerHTML=`<section class="rs"><h1 class="mast">Research</h1><div class="sub"><span>Three reports</span><span>Counted from 195 stories</span><a href="#proof">How we grade proof</a></div><div class="mag">${c('five-rules-checked')}${c('who-says-it-worked',1)}${c('ai-and-crypto')}</div></section>${foot}`};
+const report=k=>{if(!R[k])return false;paper();main.innerHTML=`<article class="rep"><header><h1>${esc(R[k].h)}</h1><p>${esc(R[k].d)}</p></header>${RK[k]?`<figure><img src="img/${RK[k]}.jpg" alt=""></figure>`:''}<div class="art-b">${R[k].a}</div></article>${foot}`;return true};
+
+/* ---------- our own dropdown ----------
+   every <select> stays in the page as the source of truth; this draws the button and the list in the site's type */
+let ddOpen=null;
+const dress=s=>{s.dataset.dd=1;s.tabIndex=-1;s.setAttribute('aria-hidden','true');const b=document.createElement('button');b.type='button';b.className='dd';b.setAttribute('role','combobox');b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');
+  const name=s.getAttribute('aria-label')||'Choose';s.removeAttribute('aria-label');
+  const sync=()=>{b.innerHTML=`<span>${esc(s.options[s.selectedIndex].text)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>`;b.setAttribute('aria-label',`${name}: ${s.options[s.selectedIndex].text}`)};sync();s.addEventListener('change',sync);s.after(b);
+  let L,back,at,typed='',tt;
+  const close=f=>{if(!L)return;L.remove();back.remove();L=back=null;ddOpen=null;b.setAttribute('aria-expanded','false');b.removeAttribute('aria-controls');b.removeAttribute('aria-activedescendant');removeEventListener('resize',shut);removeEventListener('scroll',shut);if(f)b.focus({preventScroll:true})};
+  const shut=()=>close();
+  const mark=(k,scroll)=>{at=(k+s.options.length)%s.options.length;[...L.children].forEach((o,j)=>o.classList.toggle('at',j===at));b.setAttribute('aria-activedescendant',L.children[at].id);if(scroll)L.children[at].scrollIntoView({block:'nearest'})};
+  const choose=k=>{const ch=s.selectedIndex!==k;s.selectedIndex=k;close(true);if(ch)s.dispatchEvent(new Event('change',{bubbles:true}))};
+  const open=()=>{if(ddOpen)ddOpen();back=document.createElement('div');back.className='ddb';back.onclick=()=>close(true);L=document.createElement('div');L.className='ddl';L.id='ddl';L.setAttribute('role','listbox');L.setAttribute('aria-label',name);
+    L.innerHTML=[...s.options].map((o,k)=>`<div role="option" id="ddo${k}" aria-selected="${k===s.selectedIndex}"><span>${esc(o.text)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>`).join('');
+    L.onpointerdown=e=>e.preventDefault();L.onpointermove=e=>{const o=e.target.closest('[role=option]');if(o&&e.pointerType==='mouse')mark([...L.children].indexOf(o))};L.onclick=e=>{const o=e.target.closest('[role=option]');if(o)choose([...L.children].indexOf(o))};
+    document.body.append(back,L);b.setAttribute('aria-expanded','true');b.setAttribute('aria-controls','ddl');ddOpen=close;
+    if(innerWidth>820){const r=b.getBoundingClientRect(),h=L.offsetHeight,below=innerHeight-r.bottom-24,above=r.top-24,up=below<Math.min(h,380)&&above>below;L.style.maxHeight=(up?above:below)+'px';L.style.left=Math.max(16,Math.min(r.left,innerWidth-L.offsetWidth-16))+'px';if(up)L.style.bottom=innerHeight-r.top+8+'px';else L.style.top=r.bottom+8+'px'}
+    mark(s.selectedIndex,true);addEventListener('resize',shut);addEventListener('scroll',shut,{passive:true})};
+  b.onclick=()=>L?close(true):open();b.onblur=()=>setTimeout(()=>{if(L&&document.activeElement!==b)close()},120);
+  b.onkeydown=e=>{const k=e.key;if(!L){if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();open()}return}
+    if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();mark(at+(k==='ArrowDown'?1:-1),true)}else if(k==='Home'||k==='End'){e.preventDefault();mark(k==='Home'?0:s.options.length-1,true)}else if(k==='Enter'||k===' '){e.preventDefault();choose(at)}else if(k==='Escape'){e.preventDefault();close(true)}else if(k==='Tab')close();
+    else if(k.length===1){typed+=k.toLowerCase();clearTimeout(tt);tt=setTimeout(()=>typed='',600);const j=[...s.options].findIndex(o=>o.text.toLowerCase().startsWith(typed));if(j>=0)mark(j,true)}}};
+const dressAll=()=>main.querySelectorAll('select:not([data-dd])').forEach(dress);
+new MutationObserver(dressAll).observe(main,{childList:true,subtree:true});
+
+/* ---------- routes ---------- */
+/* links from the previous site, and the one-idea links the MCP server hands out, still land somewhere sensible */
+const OLD=h=>{if(/^(browse|sectors|eras)$|^(sector|era|type)-/.test(h))return 'stories';if(h==='steal')return 'templates';if(h==='join'||h==='pass')return 'home';const m=h.match(/^move-(.+)-\d+$/);return m?'story-'+m[1]:h};
+const route=()=>{let h=decodeURIComponent(location.hash.slice(1))||'home';const to=OLD(h);if(to!==h){history.replaceState(null,'','#'+to);h=to}stop.forEach(f=>f());stop=[];if(ddOpen)ddOpen();
+  document.body.className='';let ok=true;const v=h.split('-')[0];
+  if(h==='explore')wall();else if(h==='stories')list();else if(h==='cards')cards();else if(h==='research')research();
+  else if(h!=='ask'&&Object.hasOwn(PG,h))PG[h]();
+  else if(v==='research')ok=report(h.slice(9));else if(v==='story')ok=story(h.slice(6));else if(h==='home')home();else ok=false;
+  if(!ok){location.replace('#home');return}
+  if(v!=='home'&&v!=='explore')document.body.classList.add('solid');
+  document.querySelectorAll('#nav nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.title=(BY[h.slice(6)]?BY[h.slice(6)].n+', ':'')+'The Collectors';scrollTo(0,0);menu(false);nav.classList.remove('up')};
+const nav=$('#nav'),menu=o=>{$('#menu').hidden=!o;$('#menuB').textContent=o?'Close':'Menu';$('#menuB').setAttribute('aria-expanded',o)};
+$('#menuB').onclick=()=>menu($('#menu').hidden);
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
+  if(h.startsWith('#story-')&&!BY[h.slice(7)]){e.preventDefault();toast('That story isn’t in the library.')}else if(h===location.hash){menu(false);scrollTo({top:0,behavior:'smooth'})}});
+for(const v of ['pointerenter','focusin'])$('.sgw').addEventListener(v,()=>PG.warm(),{once:true});
+$('.sgx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();PG.ask(b.dataset.ask)});
+let ly=0;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)>6){nav.classList.toggle('up',y>ly&&y>140);ly=y}},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+addEventListener('hashchange',()=>{if(document.startViewTransition&&!still)document.startViewTransition(route);else route()});
+PG=window.PAGES({$,D,BY,G,main,theme,foot,art,vars,esc,url,cut,copy,claude,mem,kept,get,listen,toast,SITE,prompt,hf:s=>s.f==='p'||s.f==='a'?'s':s.f,route:()=>route()});
+history.scrollRestoration='manual';route();
+}

@@ -10,7 +10,11 @@ Cloudflare Workers with static assets.
   branch set in Settings > Build > Branch control.
 - Secret `ANTHROPIC_API_KEY` (Settings > Variables and Secrets) turns on the Claude-written
   angles. Without it the Strategist page uses its built-in keyword matcher.
-- `explore.js` and `explore.css` hold Explore (map and cards), Sources, How we grade, Research, Connect and Pass.
-  `index.html` hands them the loaded library through `TCX.init()`. Every count is worked out from `stories.json`
-  and `proof.json`, so nothing needs updating by hand when a story is added.
-- The Pass page takes no payment. Its form joins the newsletter list.
+- The page is `index.html`, `look.css`, `look.js` (home, wall, stories, cards, research), `pages.js` (strategist,
+  templates, sources, proof, connect, saved, submit, about), `reports.js` and `join.js` (the email ask).
+- After changing `stories.json`, `proof.json` or a picture, run `python3 scripts/look/build.py` and
+  `node scripts/look/sources.mjs` from the repo root. They rewrite `data.js`, `moves.json`, `lib.json`, `s/`,
+  `sources.json` and `templates.json`.
+- Pictures: `scripts/look/pictures.txt` lists every picture taken from the web with its source and owner.
+  To take one down, delete its line and run `build.py`: the story goes back to words and colour.
+- `OLD` in `look.js` sends links from the previous site (`#browse`, `#steal`, `#era-...`) to the matching new page.

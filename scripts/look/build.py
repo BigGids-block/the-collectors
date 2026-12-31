@@ -1,4 +1,4 @@
-"""Builds public/look/data.js for the design preview from the library files. Preview only: public/look is never served by the live site."""
+"""Builds the site's data files (site/data.js, moves.json, lib.json, s/, sources.json, templates.json) from stories.json, proof.json and the picture lists. Run it after any change to those."""
 import json,re,os,random,shutil,subprocess
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 J=lambda p:json.load(open(R+'/site/'+p))
@@ -81,7 +81,7 @@ for l in open(R+'/scripts/look/pictures.txt'):
     if l[0]=='#' or '|' not in l: continue
     x=l.rstrip('\n').split('|');PICS.append(x);O[x[0]].update(img=x[1],pos=x[2],cr=x[3])
 keep={o['img'] for o in out if o['img']}
-for d in('/public/look/img/','/public/look/img/t/'):
+for d in('/site/img/','/site/img/t/'):
     for f in os.listdir(R+d):
         if f.startswith('x-') and f[:-4] not in keep: os.remove(R+d+f)
 def q(o):
@@ -106,7 +106,7 @@ for _ in range(60000):
     a,b=random.sample(free,2);o=loc(a)+loc(b);grid[a],grid[b]=grid[b],grid[a]
     if loc(a)+loc(b)>o: grid[a],grid[b]=grid[b],grid[a]
 wall=[grid[(x,y)] for y in range(H) for x in range(W)]
-D=R+'/public/look/';os.makedirs(D+'s',exist_ok=True)
+D=R+'/site/';os.makedirs(D+'s',exist_ok=True)
 js=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
 light=q(out)
 open(D+'data.js','w').write('window.LOOK='+js(light)+';\nwindow.WALL='+js(wall)+';\n')
@@ -120,6 +120,5 @@ moves.sort(key=lambda m:m[1])
 open(D+'moves.json','w').write(js([[m[0],m[2],m[3]] for m in moves]))
 # what the strategist's matcher needs (site/match.js), loaded only on that page
 open(D+'lib.json','w').write(js([{k:S[o['id']].get(k,'') for k in('id','brand','year','status','title','sector','type','nsrc','brandIntro','context','cryptoAi','why','steal')} for o in out]))
-shutil.copy(R+'/site/match.js',D+'match.js')
 subprocess.run(['node',R+'/scripts/look/sources.mjs'],check=True)
 print(len(out),len(moves),sum(1 for o in out if o['img']),{f:os.path.getsize(D+f) for f in('data.js','moves.json','lib.json','sources.json','templates.json')})

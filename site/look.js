@@ -1,4 +1,4 @@
-/* Design preview: home, explore wall, list, story, cards, research, strategist. The quieter pages are in pages.js. */
+/* The site: home, explore wall, list, story, cards, research, strategist. The quieter pages are in pages.js. */
 {
 const D=window.LOOK,GRID=window.WALL,R=window.REPORTS,BY=Object.fromEntries(D.map(s=>[s.id,s]));
 const $=s=>document.querySelector(s),main=$('#main'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -18,9 +18,9 @@ const cut=(t,n)=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length>n?t
 const claude=t=>'https://claude.ai/new?q='+encodeURIComponent(t);
 let stop=[];const later=f=>stop.push(f);
 const listen=(t,e,f,o)=>{t.addEventListener(e,f,o);later(()=>t.removeEventListener(e,f,o))};
-const theme=(bg,ink,ac)=>{const r=document.documentElement.style;r.setProperty('--bg',bg);r.setProperty('--ink',ink);r.setProperty('--ac',ac||ink)};
+const theme=(bg,ink,ac)=>{const r=document.documentElement.style;r.setProperty('--bg',bg);r.setProperty('--ink',ink);r.setProperty('--ac',ac||ink);r.setProperty('--tile',bg==='#0b0b0a'||bg==='#ffffff'?'#ff4b1f':ink)};
 let tt;const toast=t=>{$('#toast').textContent=t;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2600)};
-const foot=`<footer><div class="lk">${[['strategist','AI Strategist'],['templates','Fill-in templates'],['sources','Sources'],['proof','How we grade proof'],['connect','Use it in Claude or ChatGPT'],['pass','Founding pass'],['saved','Saved stories'],['submit','Submit a story'],['about','About']].map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('')}</div><p class="w" aria-hidden="true">The Collectors</p></footer>`;
+const foot=`<footer><div class="lk">${[['strategist','AI Strategist'],['templates','Fill-in templates'],['sources','Sources'],['proof','How we grade proof'],['connect','Use it in Claude or ChatGPT'],['saved','Saved stories'],['submit','Submit a story'],['about','About'],['join','Get one story a week']].map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('')}</div><p class="w" aria-hidden="true">The <span class="lc">C</span>ollectors</p></footer>`;
 
 /* ---------- home ---------- */
 /* clip, still (a frame YouTube itself serves, so it is sharp and matches the clip), name, company, start second, still position */
@@ -203,7 +203,9 @@ const dressAll=()=>main.querySelectorAll('select:not([data-dd])').forEach(dress)
 new MutationObserver(dressAll).observe(main,{childList:true,subtree:true});
 
 /* ---------- routes ---------- */
-const route=()=>{const h=decodeURIComponent(location.hash.slice(1))||'home';stop.forEach(f=>f());stop=[];if(ddOpen)ddOpen();
+/* links from the previous site, and the one-idea links the MCP server hands out, still land somewhere sensible */
+const OLD=h=>{if(/^(browse|sectors|eras)$|^(sector|era|type)-/.test(h))return 'stories';if(h==='steal')return 'templates';if(h==='join'||h==='pass')return 'home';const m=h.match(/^move-(.+)-\d+$/);return m?'story-'+m[1]:h};
+const route=()=>{let h=decodeURIComponent(location.hash.slice(1))||'home';const to=OLD(h);if(to!==h){history.replaceState(null,'','#'+to);h=to}stop.forEach(f=>f());stop=[];if(ddOpen)ddOpen();
   document.body.className='';let ok=true;const v=h.split('-')[0];
   if(h==='explore')wall();else if(h==='stories')list();else if(h==='cards')cards();else if(h==='research')research();
   else if(h!=='ask'&&Object.hasOwn(PG,h))PG[h]();
@@ -211,7 +213,7 @@ const route=()=>{const h=decodeURIComponent(location.hash.slice(1))||'home';stop
   if(!ok){location.replace('#home');return}
   if(v!=='home'&&v!=='explore')document.body.classList.add('solid');
   document.querySelectorAll('#nav nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  document.title=(BY[h.slice(6)]?BY[h.slice(6)].n+', ':'')+'The Collectors, new look';scrollTo(0,0);menu(false);nav.classList.remove('up')};
+  document.title=(BY[h.slice(6)]?BY[h.slice(6)].n+', ':'')+'The Collectors';scrollTo(0,0);menu(false);nav.classList.remove('up')};
 const nav=$('#nav'),menu=o=>{$('#menu').hidden=!o;$('#menuB').textContent=o?'Close':'Menu';$('#menuB').setAttribute('aria-expanded',o)};
 $('#menuB').onclick=()=>menu($('#menu').hidden);
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';

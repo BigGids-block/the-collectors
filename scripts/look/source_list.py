@@ -3,7 +3,7 @@ import sys,json,re,os
 from openpyxl import Workbook
 from openpyxl.styles import Font,Alignment
 R=os.path.dirname(os.path.abspath(__file__))+'/../../'
-D=json.loads(re.search(r'window\.LOOK=(\[.*?\]);',open(R+'public/look/data.js').read(),re.S).group(1))
+D=json.loads(re.search(r'window\.LOOK=(\[.*?\]);',open(R+'site/data.js').read(),re.S).group(1))
 P={x[0]:x for x in (l.rstrip('\n').split('|') for l in open(R+'scripts/look/pictures.txt') if l[0]!='#')}
 wb=Workbook();w=wb.active;w.title='Pictures';w.append(['Story','Year','What the picture shows','Is it the campaign or moment itself?','Where it came from','Who published it there','Licence','Picture file'])
 w2=wb.create_sheet('Words and colour only');w2.append(['Story','Year'])

@@ -140,3 +140,13 @@ select[data-dd]{display:none!important}
 .mag{grid-template-columns:1fr;gap:52px}.mag .ld{order:-1}.cv .co{font-size:52vw}.mast{font-size:24vw}.dock{flex-direction:column-reverse;align-items:stretch}.dock .pill{align-self:center}.sen{text-align:center}.sen output{display:block;margin:0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* the logo: a C holding one picture */
+.lc{position:relative;display:inline-block}.lc::after{content:"";position:absolute;left:.37em;top:50%;width:.135em;height:.175em;margin-top:-.055em;background:var(--tile,#ff4b1f)}
+/* the email ask */
+#join{width:min(560px,calc(100vw - 32px));border:1px solid #ffffff38;border-radius:0;background:#0b0b0a;color:#f4f1ea;padding:28px 32px 26px}#join::backdrop{background:#000a}
+#join h2{font:400 clamp(28px,4vw,38px)/1.08 Gloock,serif;letter-spacing:-.02em;margin:18px 0 14px;text-wrap:balance}#join p{margin:0;font-size:17px;line-height:1.45}#join button{color:inherit;background:none;font:inherit;cursor:pointer}
+#join .jx,#join .jn{border:0;padding:10px 0;font-size:15px;min-height:44px}#join .jx{position:absolute;right:32px;top:14px}#join .jn{margin-top:6px;opacity:.75}#join .jn:hover,#join .jx:hover{text-decoration:underline;text-underline-offset:4px;opacity:1}
+#join form{display:flex;gap:10px;margin:24px 0 0}#join form[hidden]{display:none}#join input{flex:1;min-width:0;background:none;border:1px solid #ffffff60;color:inherit;font:400 17px/1 "Inter Tight",sans-serif;padding:14px;border-radius:0}#join .box{border:1px solid #f4f1ea;background:#f4f1ea;color:#0b0b0a;white-space:nowrap}#join .jm{margin-top:14px}#join .jm:empty{display:none}#join .jm a{text-decoration:underline;text-underline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:820px){#join{padding:22px 20px}#join .jx{right:20px}#join form{flex-direction:column}}

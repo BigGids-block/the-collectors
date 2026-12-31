@@ -483,6 +483,10 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
 .sg-note{margin-top:14px;font-size:14px;color:var(--muted);max-width:760px}
 .sg-note a{text-decoration:underline;text-underline-offset:3px}
 .angs{display:grid;gap:18px;margin-top:30px}
+.mcpb h3{font-size:clamp(26px,2.6vw,36px);margin:10px 0 14px}.mcpb .muted{line-height:1.6}
+.mcpurl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}.mcpurl code{font-size:15px;overflow-wrap:anywhere;max-width:100%;padding:10px 14px;border-radius:12px;background:var(--soft);user-select:all}
+.mcps{display:grid;grid-template-columns:1fr 1fr;gap:28px}.mcps ol{margin:10px 0 8px;padding-left:20px;line-height:1.6}.mcps li{margin:4px 0}.mcps a{text-decoration:underline;text-underline-offset:3px}.mcps .muted{font-size:13px}
+@media(max-width:860px){.mcps{grid-template-columns:1fr}}
 .ac{border-radius:20px;padding:clamp(24px,3vw,40px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px clamp(28px,4vw,64px);align-items:start}
 .ac .l{display:flex;flex-direction:column;gap:14px}
 .ac .r{display:flex;flex-direction:column;gap:12px}
@@ -771,7 +775,19 @@ details.pv{margin-top:14px}details.pv summary{cursor:pointer;color:var(--muted);
       <div class="ex" id="sgEx"><span>Try:</span></div>
     </form>
   </div></header>
-  <section class="wrap wide" style="padding-bottom:88px"><div id="sgOut"></div></section>
+  <section class="wrap wide" style="padding-bottom:40px"><div id="sgOut"></div></section>
+  <section class="wrap wide" style="padding-bottom:88px" id="mcp">
+    <div class="ac mcpb">
+      <div class="l"><span class="num">New · free</span><h3>Use The Collectors inside your own Claude or ChatGPT.</h3>
+        <p class="muted">Connect the library once and your own AI can search every story, open the full account with its sources, and follow the Strategist method. You get a real conversation about your business, not three fixed cards. It tells you when no story is a close fit.</p>
+        <div class="mcpurl"><code id="mcpUrl">https://readthecollectors.com/mcp</code><button class="btn dark sm" type="button" id="mcpCopy">Copy link</button></div>
+        <p class="muted" style="font-size:13px;margin-top:10px">No sign-in, no cost. It only reads the stories.</p></div>
+      <div class="r mcps">
+        <div><span class="k">In Claude</span><ol><li>Open <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">claude.ai/customize/connectors</a>.</li><li>Click <b>+ Add</b>, then <b>Add custom connector</b>.</li><li>Paste the link above and click <b>Continue</b>.</li><li>For sign-in, choose <b>No sign-in</b>, then click <b>Add</b>.</li><li>In a new chat, ask: <i>"Use The Collectors to find launch angles for [what you're building]."</i></li></ol><p class="muted">Free Claude plans can add one custom connector.</p></div>
+        <div><span class="k">In ChatGPT</span><ol><li>Open <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener">chatgpt.com/plugins</a> on the web.</li><li>Click <b>+</b>, then <b>Add custom MCP server</b>.</li><li>Name it <b>The Collectors</b> and paste the link above as the <b>Server URL</b>.</li><li>Set authentication to <b>No authentication</b>, accept the warning, and click <b>Create as a plugin</b>.</li><li>Install it, then ask the same question in a new chat.</li></ol><p class="muted">This needs ChatGPT's developer mode, which not every plan has.</p></div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <!-- SECTORS -->
@@ -1242,8 +1258,9 @@ const drawQuick=(product,audience)=>{const r=quickMatch(product,audience),{pick,
   const list=pick.map((s,i)=>[s,{mechanism:TYPELINE[s.type]||s.type,whyItFits:r.why[i]+' What happened: '+cutT(s.why,200),theMove:stealLines(s)[0]||'',headline:'',firstPost:''}]);
   if(tech)list.forEach(([s,a])=>{if(s.cryptoAi)a.theMove+=' '+s.cryptoAi.charAt(0).toUpperCase()+s.cryptoAi.slice(1)});
   const full=strategistPrompt(product,audience,pick.concat(pool));
-  drawAngles('',list,`${fitNote(r)}<br>This is the quick match. For angles written around your product, with headlines and first posts, <a href="${toClaude(full)}" target="_blank" rel="noopener">open the full Strategist prompt in Claude ↗</a> or <a href="#" id="sgCopyFull">copy it</a>.`);
-  $('sgCopyFull').addEventListener('click',e=>{e.preventDefault();copy(full,'Strategist prompt copied')})};
+  drawAngles('',list,`${fitNote(r)}<br>This is the quick match. For a full conversation about your business, <a href="#strategist" id="sgToMcp">connect The Collectors to your own Claude or ChatGPT</a>. For angles written around your product, with headlines and first posts, <a href="${toClaude(full)}" target="_blank" rel="noopener">open the full Strategist prompt in Claude ↗</a> or <a href="#" id="sgCopyFull">copy it</a>.`);
+  $('sgCopyFull').addEventListener('click',e=>{e.preventDefault();copy(full,'Strategist prompt copied')});
+  $('sgToMcp').addEventListener('click',e=>{e.preventDefault();$('mcp').scrollIntoView({behavior:'smooth',block:'start'})})};
 
 const STEPS=['Reading every story in the library…','Matching mechanisms to what you\'re building…','Writing your three angles…','Almost there: checking each angle against its source story…'];
 const runStrategist=async(product,audience)=>{if(sgBusy)return;sgBusy=true;sgLast={product,audience,angles:[]};
@@ -1275,6 +1292,7 @@ const drawStrategist=()=>{
     $('sgForm').addEventListener('submit',e=>{e.preventDefault();const p=$('sgP').value.trim();if(p.length<8){toast('Tell it a little more about what you\'re building');$('sgP').focus();return}keepProduct(p);runStrategist(p,$('sgA').value.trim())});
     if(myProduct&&!$('sgP').value)$('sgP').value=myProduct}
   if(sgPending){const p=sgPending;sgPending='';$('sgP').value=p;runStrategist(p,'')}};
+$('mcpCopy').addEventListener('click',()=>copy(SITE+'/mcp','Link copied. Paste it into Claude or ChatGPT'));
 $('sgHome').addEventListener('submit',e=>{e.preventDefault();const p=$('sgHomeQ').value.trim();if(p.length<8){toast('Tell it a little more about what you\'re building');$('sgHomeQ').focus();return}keepProduct(p);sgPending=p;if(location.hash==='#strategist')route();else location.hash='strategist'});
 
 route();

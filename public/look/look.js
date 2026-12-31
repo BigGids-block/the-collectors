@@ -1,0 +1,146 @@
+/* Design preview: home, explore wall, story, cards, research. */
+{
+const D=window.LOOK,R=window.REPORTS,BY=Object.fromEntries(D.map(s=>[s.id,s]));
+const $=s=>document.querySelector(s),main=$('#main'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https?:\/\//.test(u)?esc(u):'#';
+const pr=t=>t.split('\n').filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('');
+const vars=s=>`--b:${s.bg};--i:${s.ink};--a:${s.ac}`;
+const logo=s=>s.ic?`<svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="${s.ic}"/></svg>`:'';
+/* the longest word and the total length both decide how large a poster line can be */
+const fit=(t,f)=>{const w=Math.max(...t.split(/\s+/).map(x=>x.length)),k=f==='a'||f==='p'?1.32:1;return Math.min(25,Math.max(8.5,Math.min(150*k/w,62*k/Math.sqrt(t.length))))};
+const art=(s,tag='span',cls='')=>`<${tag} class="art ${cls}" style="${vars(s)}">${s.img?`<img src="img/${s.img}.jpg" alt="" draggable="false" style="object-position:${s.pos}" loading="lazy" decoding="async">`:`<span class="ps f-${s.f}" style="--z:${fit(s.line,s.f).toFixed(1)}cqw">${esc(s.line)}</span>`}</${tag}>`;
+let stop=[];const later=f=>stop.push(f);
+const listen=(t,e,f,o)=>{t.addEventListener(e,f,o);later(()=>t.removeEventListener(e,f,o))};
+const theme=(bg,ink,ac)=>{const r=document.documentElement.style;r.setProperty('--bg',bg);r.setProperty('--ink',ink);r.setProperty('--ac',ac||ink)};
+let tt;const toast=t=>{$('#toast').textContent=t;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2600)};
+const foot=`<footer><div class="lk">${['Sources','How we grade proof','Use it in Claude or ChatGPT','Founding pass','Saved stories','About'].map(x=>`<a href="#later" data-later>${x}</a>`).join('')}</div><p class="w" aria-hidden="true">The Collectors</p></footer>`;
+
+/* ---------- home ---------- */
+const F=[['kYfNvmF0Bqw','jobs-1994','Steve Jobs','Apple',20],['3hCtukSt_e0','blakely','Sara Blakely','Spanx',25],['6SuFGpYQt0E','jackma','Jack Ma','Alibaba',20],['lXLBTBBil2U','jensen','Jensen Huang','NVIDIA',240],['mFZLAEyoDEU','bezos','Jeff Bezos','Amazon',25],['GUjt0iRJ3eo','perkins','Melanie Perkins','Canva',240]];
+const ic={next:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',prev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',pause:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',play:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>'};
+const panel=(id,fs,line)=>{const s=BY[id];return `<a class="pan${s.img?' sh':' po'}" href="#story-${id}" style="${vars(s)};--fs:${fs}vw">${s.img?`<img class="im" src="img/${s.img}.jpg" alt="" style="object-position:${s.pos}" loading="lazy">`:`<span class="poster f-${s.f}">${esc(s.line)}</span>`}<span class="tx"><h2 class="f-${s.f}">${esc(s.n)}</h2><span class="row"><p>${esc(line)}</p><span class="box" style="--ink:${s.ink};--bg:${s.bg}">Read the story</span></span></span></a>`};
+const home=()=>{theme('#0b0b0a','#f4f1ea');
+  const half=D.slice(0,24),rw=a=>`<div class="rw">${(a.concat(a)).map(s=>art(s)).join('')}</div>`;
+  main.innerHTML=`<section class="hero"><div class="reel" id="reel"></div><div class="hbar"><div class="who"><button class="rb" id="pz" type="button" aria-label="Pause the videos">${ic.pause}</button><button class="rb" id="nx" type="button" aria-label="Next founder">${ic.next}</button><span id="who"></span></div><a class="box" href="#explore">Explore the stories</a></div><h1 class="f-s"><span>Art is theft.</span><span>So is storytelling.</span></h1></section>
+  <section class="say"><p>Great products don’t sell themselves. Stories do. Here are 195 that worked, taken apart so you can steal them.</p></section>
+  ${panel('kodak-1888',29,'In 1888 a camera was a job for experts. Then George Eastman wrote eight words, and anyone could take a picture.')}
+  ${panel('frederick-douglass-s-fourth-of-july-oration-at-corinthian-hall-rochester',11.4,'They invited him to give a Fourth of July speech. He asked them whose holiday it was.')}
+  ${panel('liquid-death-2018',19,'Plain water in a beer can. Five years later investors valued it at $1.4 billion.')}
+  <a class="tease" href="#explore"><span class="rows" aria-hidden="true">${rw(half.slice(0,8))}${rw(half.slice(8,16))}${rw(half.slice(16,24))}</span><span class="ov"><span class="big">Wander the wall</span><span class="box">Open Explore</span></span></a>
+  ${panel('henry-dunant-red-cross-1862',14.2,'He saw thousands of wounded soldiers left to die after one battle, and wrote a book about it. That book started the Red Cross.')}${foot}`;
+  let i=0,run=!still,t,cur;const reel=$('#reel');
+  const show=()=>{const f=F[i];$('#who').innerHTML=`<b>${f[2]}</b><span>${f[3]}</span>`;
+    const old=[...reel.children];const im=new Image();im.alt='';im.src=`img/f-${f[1]}.jpg`;reel.append(im);
+    let v=null;if(run){v=document.createElement('iframe');v.tabIndex=-1;v.title='';v.setAttribute('aria-hidden','true');v.allow='autoplay; encrypted-media';
+      v.src=`https://www.youtube-nocookie.com/embed/${f[0]}?autoplay=1&mute=1&controls=0&start=${f[4]}&playsinline=1&disablekb=1&modestbranding=1&rel=0&iv_load_policy=3&cc_load_policy=0&fs=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+      v.onload=()=>[0,700,1800].forEach(ms=>setTimeout(()=>{try{v.contentWindow.postMessage(JSON.stringify({event:'listening',id:f[0],channel:'widget'}),'*')}catch(e){}},ms));reel.append(v)}
+    cur=v;setTimeout(()=>old.forEach(x=>x.remove()),60);clearTimeout(t);if(run)t=setTimeout(()=>{i=(i+1)%F.length;show()},15000)};
+  listen(window,'message',e=>{if(!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)||!cur||e.source!==cur.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch(x){return}const st=d.event==='onStateChange'?d.info:d.info&&d.info.playerState;if(st===1){const c=cur;setTimeout(()=>c.classList.add('on'),900)}});
+  $('#nx').onclick=()=>{i=(i+1)%F.length;show()};
+  const cmd=c=>{try{cur.contentWindow.postMessage(JSON.stringify({event:'command',func:c,args:[]}),'*')}catch(e){}};
+  $('#pz').onclick=()=>{run=!run;$('#pz').innerHTML=run?ic.pause:ic.play;$('#pz').setAttribute('aria-label',run?'Pause the videos':'Play the videos');if(run){if(cur){cmd('playVideo');clearTimeout(t);t=setTimeout(()=>{i=(i+1)%F.length;show()},15000)}else show()}else{clearTimeout(t);if(cur)cmd('pauseVideo')}};
+  if(!run)$('#pz').innerHTML=ic.play;
+  show();later(()=>clearTimeout(t))};
+
+/* ---------- the sentence filter ---------- */
+const ABOUT={'Identity':'who people become','Rebellion/enemy':'picking a fight','Belonging/tribe':'belonging','Community lore':'legends people retell','Underdog':'underdogs','Demystify the complex':'making hard things easy','Before and after':'before and after','Curiosity gap':'curiosity','Hope/optimism':'hope','Fear/protection':'fear','Vision/mission':'a mission'};
+const fl={ty:'',sec:''};
+const sel=(k,all,opts)=>`<select data-k="${k}" aria-label="${k==='ty'?'What the story is about':'Field'}"><option value="">${all}</option>${opts.map(([v,l])=>`<option value="${esc(v)}"${fl[k]===v?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+const sentence=()=>`Show me stories about ${sel('ty','anything',[...new Set(D.map(s=>s.ty))].map(t=>[t,ABOUT[t]||t]))} from ${sel('sec','any field',[...new Set(D.map(s=>s.sec))].sort().map(x=>[x,x==='Nonprofit & public'?'public life':x.toLowerCase()]))}`;
+const hit=s=>(!fl.ty||s.ty===fl.ty)&&(!fl.sec||s.sec===fl.sec);
+const count=()=>{const n=D.filter(hit).length;return n===1?'1 story':n+' stories'};
+const pill=w=>`<div class="pill"><a href="#explore"${w?' aria-current="page"':''}>Wall</a><a href="#stories"${w?'':' aria-current="page"'}>List</a></div>`;
+
+/* ---------- explore: a wall you drag, bent like the inside of a drum ---------- */
+const wall=()=>{theme('#000000','#ffffff');
+  main.innerHTML=`<h1 class="skip">Explore the stories</h1><div id="wall">${D.map((s,i)=>`<a class="cell" href="#story-${s.id}" data-i="${i}" draggable="false"><span class="a"><b>${esc(s.n)}</b>${logo(s)}</span>${art(s)}<span class="z"><span>${esc(s.sec)}</span><span>${s.y}</span></span></a>`).join('')}</div><div class="vig"></div><div class="dock">${pill(true)}<div class="sen">${sentence()}<output>${count()}</output></div></div>`;
+  const W=$('#wall'),cs=[...W.children],COL=8,ROW=5;let cw,ch,vw,vh,x=0,y=0,tx=0,ty=0,vx=0,vy=0,down=null,moved=0,idle=performance.now(),raf;
+  W.querySelectorAll('img').forEach(i=>i.loading='eager');
+  const size=()=>{vw=innerWidth;vh=innerHeight;cw=Math.max(Math.min(300,vw*.62),vw/5.2,(vw*1.3)/(COL-1));ch=Math.max(cw+72,(vh*1.35)/(ROW-1));cs.forEach(c=>{c.style.width=cw+'px';c.style.height=ch+'px'})};
+  const mod=(a,n)=>((a%n)+n)%n;
+  const draw=now=>{raf=requestAnimationFrame(draw);
+    if(!down){tx+=vx;ty+=vy;vx*=.94;vy*=.94;if(!still&&now-idle>2500&&!W.querySelector(':focus-visible')){tx-=.28;ty-=.1}}
+    x+=(tx-x)*.12;y+=(ty-y)*.12;const TW=COL*cw,TH=ROW*ch;
+    for(let i=0;i<cs.length;i++){const c=cs[i],r=Math.floor(i/COL);let px=mod((i%COL)*cw+x+(r%2?0:0)+cw,TW)-cw,py=mod(r*ch+y+ch,TH)-ch;
+      if(px>vw/2+TW/2-cw)px-=TW;if(py>vh/2+TH/2-ch)py-=TH;
+      const nx=(px+cw/2-vw/2)/(vw/2),ny=(py+ch/2-vh/2)/(vh/2);
+      if(Math.abs(nx)>1.75||Math.abs(ny)>1.9){if(c.style.visibility!=='hidden')c.style.visibility='hidden';continue}
+      if(c.style.visibility)c.style.visibility='';
+      c.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,${(nx*nx*125+ny*ny*45).toFixed(1)}px) rotateY(${(-nx*17).toFixed(2)}deg) rotateX(${(ny*7).toFixed(2)}deg)`}};
+  size();tx=x=vw/2-cw*2.5;ty=y=vh/2-ch*1.5;listen(window,'resize',size);
+  const wake=()=>idle=performance.now();
+  listen(W,'pointerdown',e=>{if(e.button)return;down={x:e.clientX,y:e.clientY,tx,ty,lx:e.clientX,ly:e.clientY};moved=0;vx=vy=0;wake()});
+  listen(window,'pointermove',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;moved=Math.max(moved,Math.hypot(dx,dy));if(moved>5)W.classList.add('drag');vx=e.clientX-down.lx;vy=e.clientY-down.ly;down.lx=e.clientX;down.ly=e.clientY;tx=down.tx+dx*1.25;ty=down.ty+dy*1.25;wake()});
+  const up=()=>{down=null;W.classList.remove('drag');wake()};listen(window,'pointerup',up);listen(window,'pointercancel',up);
+  listen(W,'click',e=>{const c=e.target.closest('.cell');if(moved>5||(c&&c.classList.contains('dim'))){e.preventDefault();return}if(c)c.querySelector('.art').style.viewTransitionName='art'});
+  listen(W,'dragstart',e=>e.preventDefault());
+  listen(W,'wheel',e=>{e.preventDefault();tx-=e.deltaX;ty-=e.deltaY;wake()},{passive:false});
+  const go=i=>{tx=vw/2-cw/2-(i%COL)*cw;ty=vh/2-ch/2-Math.floor(i/COL)*ch;const TW=COL*cw,TH=ROW*ch;tx+=Math.round((x-tx)/TW)*TW;ty+=Math.round((y-ty)/TH)*TH;vx=vy=0;wake()};
+  listen(W,'focusin',e=>{const c=e.target.closest('.cell');W.scrollTo(0,0);if(c&&c.matches(':focus-visible'))go(+c.dataset.i)});
+  const apply=()=>{cs.forEach((c,i)=>{const ok=hit(D[i]);c.classList.toggle('dim',!ok);c.tabIndex=ok?0:-1});$('.sen output').textContent=count();const f=D.findIndex(hit);if((fl.ty||fl.sec)&&f>=0)go(f)};
+  listen($('.sen'),'change',e=>{fl[e.target.dataset.k]=e.target.value;apply()});if(fl.ty||fl.sec)apply();
+  raf=requestAnimationFrame(draw);later(()=>cancelAnimationFrame(raf))};
+
+/* ---------- list ---------- */
+const list=()=>{theme('#0b0b0a','#f4f1ea');
+  main.innerHTML=`<section class="ls"><h1 class="fil">${sentence()}</h1><div class="n"><output></output>${pill(false)}</div><div id="rows"></div></section>${foot}`;
+  const d=()=>{$('.ls output').textContent=count()+' in this preview';$('#rows').innerHTML=D.filter(hit).sort((a,b)=>b.y-a.y).map(s=>`<a class="rowl" style="${vars(s)}" href="#story-${s.id}">${art(s)}<b>${esc(s.n)}</b><span class="q">${esc(s.t)}</span><span class="h">${esc(s.sec)}</span><span>${s.y}</span></a>`).join('')||'<p>No story in this preview matches that yet.</p>'};d();
+  listen($('.fil'),'change',e=>{fl[e.target.dataset.k]=e.target.value;d()})};
+
+/* ---------- story ---------- */
+const G={4:'On the public record',3:'Seen from outside',2:'The brand’s own numbers',1:'No measured result'};
+const story=id=>{const s=BY[id];if(!s)return false;theme(s.bg,s.ink,s.ac);const i=D.indexOf(s),at=k=>D[(i+k+D.length)%D.length],n=at(1),nb=(o,c)=>`<a class="f-${o.f} ${c}" href="#story-${o.id}">${esc(o.n)}</a>`;
+  main.innerHTML=`<article class="st"><div class="strip">${nb(at(-2),'')}${nb(at(-1),'')}<h1 class="f-${s.f}">${esc(s.n)}</h1>${nb(n,'nx')}${nb(at(2),'')}</div>
+  ${art(s,'div','stage').replace('<img ','<img class="kb" ').replace('loading="lazy" ','')}
+  <div class="cred"><span>${esc(s.cr||'Words from the campaign or the story. No free picture found yet.')}</span><span>${logo(s)}</span></div>
+  <section class="lead"><h2 class="f-${s.f==='p'||s.f==='a'?'s':s.f}">${esc(s.t)}</h2><dl><div><dt>Year</dt><dd>${s.y}</dd></div><div><dt>Field</dt><dd>${esc(s.sec)}</dd></div><div><dt>It’s about</dt><dd>${esc(ABOUT[s.ty]||s.ty)}</dd></div><div><dt>Proof</dt><dd>${G[s.g]}</dd></div></dl></section>
+  <section class="flip"><div><small>What people believed before</small><p class="f-${s.f}">${esc(s.fr)}</p></div><div><small>What the story made them believe</small><p class="f-${s.f}">${esc(s.to)}</p></div></section>
+  <section class="sec"><h2>Before</h2><div class="pr">${pr(s.ctx)}</div></section><section class="sec"><h2>The story</h2><div class="pr">${pr(s.story)}</div></section><section class="sec"><h2>Why it worked</h2><div class="pr">${pr(s.why)}</div></section>
+  <section class="sec"><h2>What to steal</h2><ul class="mv">${s.steal.map(m=>`<li><h3 class="f-${s.f==='p'||s.f==='a'?'s':s.f}">${esc(m[0])}</h3>${m[1]?`<p>${esc(m[1])}</p>`:''}</li>`).join('')}</ul></section>
+  <section class="sec"><h2>What you can say, and what you can’t</h2><div class="pr"><p>${esc(s.say)}</p><p style="opacity:.75">Don’t claim: ${esc(s.no.charAt(0).toLowerCase()+s.no.slice(1))}</p></div></section>
+  <section class="sec"><h2>Sources</h2><div class="srcs">${s.src.map(x=>`<a href="${url(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join('')}</div></section></article>
+  <a class="nxt" href="#story-${n.id}" style="${vars(n)}"><span>Next story</span><h2 class="f-${n.f}">${esc(n.n)}</h2></a>`;
+  const mid=()=>{const b=$('.strip'),h=b.querySelector('h1');b.scrollLeft=innerWidth>820?h.offsetLeft+h.offsetWidth/2-b.clientWidth/2:0};mid();document.fonts.ready.then(()=>$('.strip')&&mid());listen(window,'resize',mid);return true};
+
+/* ---------- cards ---------- */
+let ci=0;const M=[];for(let k=0;k<4;k++)D.forEach((s,i)=>{const m=s.steal[(k+i)%s.steal.length];if(k<s.steal.length)M.push({s,h:m[0],p:m[1]})});
+const cards=()=>{theme('#0b0b0a','#f4f1ea');
+  main.innerHTML=`<section class="dk"><h1 class="skip">Cards</h1><div class="pile" id="pile" tabindex="0" aria-label="Cards. Use the left and right arrow keys."></div><div class="ctl"><button class="rb" id="cp" type="button" aria-label="Previous card">${ic.prev}</button><output id="cn" aria-live="polite"></output><button class="rb" id="cx" type="button" aria-label="Next card">${ic.next}</button></div></section>`;
+  const P=$('#pile'),at=k=>M[(k%M.length+M.length)%M.length];
+  const mk=k=>{const m=at(k),s=m.s,e=document.createElement('div');e.className='card'+(s.img?'':' flat');e.style.cssText=vars(s);e.innerHTML=`${art(s)}<div class="bd"><div><h2 class="f-${s.f==='p'||s.f==='a'?'s':s.f}">${esc(m.h)}</h2><p>${esc(m.p)}</p></div><div class="ft"><a href="#story-${s.id}">${esc(s.n)}<br>${s.y}</a><button class="box" type="button">Copy as a prompt</button></div></div>`;e.querySelector('button').onclick=()=>{const t=`Use this move from The Collectors on my product.\n\nThe move: ${m.h}. ${m.p}\nWhere it comes from: ${s.n}, ${s.y}. ${s.t}\n\nMy product: [what you sell, and to whom]\n\nGive me three ideas built only on this move.`;navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into Claude or ChatGPT.'),()=>toast('Your browser blocked copying.'))};return e};
+  let q=[];const place=()=>{q.forEach((e,p)=>{e.dataset.p=p;e.inert=p>0;e.style.transform=''});$('#cn').textContent=`${(ci%M.length+M.length)%M.length+1} of ${M.length}`};
+  for(let k=0;k<5;k++){const e=mk(ci+k);q.push(e);P.append(e)}place();
+  const step=d=>{if(d>0){const o=q.shift();o.style.transform='';o.classList.add('out');o.inert=true;setTimeout(()=>o.remove(),650);ci++;const e=mk(ci+4);e.dataset.p=4;P.append(e);q.push(e)}else{ci--;const e=mk(ci);e.classList.add('outr');P.append(e);e.getBoundingClientRect();q.unshift(e);q.pop().remove();requestAnimationFrame(()=>e.classList.remove('outr'))}place()};
+  $('#cx').onclick=()=>step(1);$('#cp').onclick=()=>step(-1);
+  listen(window,'keydown',e=>{if(e.target.matches('select,input'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+  let s0=null;P.style.touchAction='pan-y';listen(P,'pointerdown',e=>{if(!e.target.closest('button,a'))s0=e.clientX});listen(window,'pointermove',e=>{if(s0===null)return;const d=e.clientX-s0;q[0].style.transition='none';q[0].style.transform=`translateX(${d}px) rotate(${d*.012}deg)`});
+  const end=e=>{if(s0===null)return;const d=e.clientX-s0;s0=null;q[0].style.transition='';if(Math.abs(d)>90)step(d<0?1:-1);else q[0].style.transform=''};listen(window,'pointerup',end);listen(window,'pointercancel',end)};
+
+/* ---------- research ---------- */
+const RK={'who-says-it-worked':'btw','five-rules-checked':'elizabeth','ai-and-crypto':''};
+const cover=k=>`<div class="cv">${RK[k]?`<img src="img/${RK[k]}.jpg" alt="" style="object-position:50% 15%">`:`<span class="co">12</span>`}</div>`;
+const paper=()=>theme('#ffffff','#0b0b0a','#c0261c');
+const research=()=>{paper();const c=(k,l)=>`<a class="${l?'ld':''}" href="#research-${k}">${cover(k)}<h2>${esc(R[k].h)}</h2><p>${esc(R[k].d)}</p></a>`;
+  main.innerHTML=`<section class="rs"><h1 class="mast">Research</h1><div class="sub"><span>Three reports</span><span>Counted from 195 stories</span><a href="#later" data-later>How we grade proof</a></div><div class="mag">${c('five-rules-checked')}${c('who-says-it-worked',1)}${c('ai-and-crypto')}</div></section>${foot}`};
+const report=k=>{if(!R[k])return false;paper();main.innerHTML=`<article class="rep"><header><h1>${esc(R[k].h)}</h1><p>${esc(R[k].d)}</p></header>${RK[k]?`<figure><img src="img/${RK[k]}.jpg" alt=""></figure>`:''}<div class="art-b">${R[k].a}</div></article>${foot}`;return true};
+
+/* ---------- routes ---------- */
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1))||'home';stop.forEach(f=>f());stop=[];
+  document.body.className='';let ok=true;const v=h.split('-')[0];
+  if(h==='explore')wall();else if(h==='stories')list();else if(h==='cards')cards();else if(h==='research')research();
+  else if(v==='research')ok=report(h.slice(9));else if(v==='story')ok=story(h.slice(6));else if(h==='home')home();else ok=false;
+  if(!ok){location.replace('#home');return}
+  if(v!=='home'&&v!=='explore')document.body.classList.add('solid');
+  document.querySelectorAll('#nav nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.title=(BY[h.slice(6)]?BY[h.slice(6)].n+', ':'')+'The Collectors, new look';scrollTo(0,0);menu(false);nav.classList.remove('up')};
+const nav=$('#nav'),menu=o=>{$('#menu').hidden=!o;$('#menuB').textContent=o?'Close':'Menu';$('#menuB').setAttribute('aria-expanded',o)};
+$('#menuB').onclick=()=>menu($('#menu').hidden);
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
+  if(a.dataset.later!==undefined){e.preventDefault();toast('That page keeps its content. Its new look comes after you pick this one.');return}
+  if(h.startsWith('#story-')&&!BY[h.slice(7)]){e.preventDefault();toast('That story isn’t in this preview.')}else if(h==='#proof'){e.preventDefault();toast('That page isn’t in this preview.')}});
+let ly=0;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)>6){nav.classList.toggle('up',y>ly&&y>140);ly=y}},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+addEventListener('hashchange',()=>{if(document.startViewTransition&&!still)document.startViewTransition(route);else route()});
+history.scrollRestoration='manual';route();
+}

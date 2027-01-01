@@ -25,9 +25,11 @@ const foot=`<footer><div class="lk">${[['strategist','AI Strategist'],['template
 /* ---------- home ---------- */
 /* clip, still (a frame YouTube itself serves, so it is sharp and matches the clip), name, company, start second, still position */
 const YT=(id,n)=>`https://i.ytimg.com/vi/${id}/${n}.jpg`;
-const FO=[['3hCtukSt_e0','maxres2','Sara Blakely','Spanx',25],['V6h_EDcj12k','maxres3','Brian Chesky','Airbnb',240,'',-16.8,-5.5],['kYfNvmF0Bqw','sd2','Steve Jobs','Apple',20,'',-12,-8.4],['lXLBTBBil2U','maxresdefault','Jensen Huang','NVIDIA',240,'scale(1.32) translate(-7%,5%)',2.8],['mFZLAEyoDEU','maxres1','Jeff Bezos','Amazon',25,'',5.5],['GUjt0iRJ3eo','maxres1','Melanie Perkins','Canva',240,'',13]];
-/* a phone only shows a narrow slice of each clip: the last numbers slide the clip, and the still where it differs, so the founder is in that slice. Sara Blakely's clip cuts to a wide shot, so phones start with Jensen Huang instead */
-const F=window.PHONE?[3,1,2,4,5].map(k=>FO[k]):FO;
+const FO=[['V6h_EDcj12k','maxres3','Brian Chesky','Airbnb',240,'',-16.8,-5.5,6],['3hCtukSt_e0','maxres2','Sara Blakely','Spanx',25,'',0,0,13],['kYfNvmF0Bqw','sd2','Steve Jobs','Apple',20,'',-12,-8.4,11,1.3],['mFZLAEyoDEU','maxres1','Jeff Bezos','Amazon',25,'',5.5,5.5,13],['GUjt0iRJ3eo','maxres1','Melanie Perkins','Canva',240,'',13,13,13],['lXLBTBBil2U','maxresdefault','Jensen Huang','NVIDIA',240,'scale(1.32) translate(-7%,5%)',2.8,2.8,6]];
+/* the ninth number moves the clip right on a desktop screen (in vw, 14 at most), so the founder's face is clear of the headline. The tenth zooms a clip that has black bars at its sides */
+const place=(e,f,x)=>{if(window.PHONE){if(x)e.style.setProperty('--x',x+'%')}else{e.style.setProperty('--dx',f[8]+'vw');if(f[9])e.style.setProperty('--z',f[9])}};
+/* a phone only shows a narrow slice of each clip: the last numbers slide the clip, and the still where it differs, so the founder is in that slice. Sara Blakely's clip cuts to a wide shot, so phones leave it out */
+const F=window.PHONE?[0,4,2,3,5].map(k=>FO[k]):FO;
 const ic={next:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',prev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',pause:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',play:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>'};
 const panel=(id,fs,line)=>{const s=BY[id];return `<a class="pan${s.img?' sh':' po'}" href="#story-${id}" style="${vars(s)};--fs:${fs}vw">${s.img?`<img class="im" src="img/${s.img}.jpg" alt="" style="object-position:${s.pos}" loading="lazy">`:`<span class="poster f-${s.f}">${esc(s.line)}</span>`}<span class="tx"><h2 class="f-${s.f}${/[gpqy]/.test(s.n)&&s.f!=='a'?' dsc':''}">${esc(s.n)}</h2><span class="row"><p>${esc(line)}</p><span class="box" style="--ink:${s.ink};--bg:${s.bg}">Read the story</span></span></span></a>`};
 const home=()=>{theme('#0b0b0a','#f4f1ea');const lead=BY['astronomer-gwyneth-paltrow-2025'];
@@ -45,13 +47,13 @@ const home=()=>{theme('#0b0b0a','#f4f1ea');const lead=BY['astronomer-gwyneth-pal
   let i=0,run=!still,t,cur=null;const reel=$('#reel'),HOLD=13000,CLEAR=3400;
   const cmd=(c,f,...a)=>{try{c.v.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a}),'*')}catch(e){}};
   const make=k=>{const f=F[k],own=k===0&&early&&early.v&&early.v.isConnected,c={k,ready:false,v:own?early.v:CLIP(f[0],f[4]),im:own?early.im:new Image()};if(own)early.v=null;else{c.im.alt='';c.im.src=YT(f[0],f[1]);if(f[5])c.im.style.setProperty('--t',f[5]);reel.append(c.v)}
-    if(window.PHONE&&f[6]){c.v.style.setProperty('--x',f[6]+'%');c.im.style.setProperty('--x',(f[7]??f[6])+'%')};
+    place(c.v,f,f[6]);place(c.im,f,f[7]);
     /* keep asking until the player answers, so no time is lost once it starts */
     const ask=setInterval(()=>{if(c.seen||!c.v.isConnected)return clearInterval(ask);try{c.v.contentWindow.postMessage(JSON.stringify({event:'listening',id:f[0],channel:'widget'}),'*')}catch(e){}},200);later(()=>clearInterval(ask));return c};
   let nxt=null;const drop=c=>{if(c){c.v.remove();c.im.remove()}};
   const reveal=c=>{c.v.classList.add('on');clearTimeout(t);if(run)t=setTimeout(step,HOLD);if(!nxt&&run)setTimeout(()=>{if(cur===c&&!nxt&&run&&reel.isConnected)nxt=make((c.k+1)%F.length)},1500)};
   const show=()=>{clearTimeout(t);const f=F[i],old=cur;$('#who').innerHTML=`<b>${f[2]}</b><span>${f[3]}</span>`;
-    if(!run){drop(old);cur=null;reel.innerHTML=`<img src="${YT(f[0],f[1])}" alt="" style="${f[5]?`--t:${f[5]};`:''}${window.PHONE&&f[6]?`--x:${f[7]??f[6]}%`:''}">`;return}
+    if(!run){drop(old);cur=null;const im=new Image();im.alt='';im.src=YT(f[0],f[1]);if(f[5])im.style.setProperty('--t',f[5]);place(im,f,f[7]);reel.replaceChildren(im);return}
     if(nxt&&nxt.k===i){cur=nxt;nxt=null}else{drop(nxt);nxt=null;cur=make(i)}
     if(!cur.im.isConnected)reel.prepend(cur.im);if(cur.ready)reveal(cur);setTimeout(()=>drop(old),cur.ready?950:0);if(!cur.ready&&old)drop(old);
     if(!cur.ready)t=setTimeout(step,HOLD+9000)};

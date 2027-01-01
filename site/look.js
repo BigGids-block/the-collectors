@@ -20,7 +20,7 @@ let stop=[];const later=f=>stop.push(f);
 const listen=(t,e,f,o)=>{t.addEventListener(e,f,o);later(()=>t.removeEventListener(e,f,o))};
 const theme=(bg,ink,ac)=>{const r=document.documentElement.style;r.setProperty('--bg',bg);r.setProperty('--ink',ink);r.setProperty('--ac',ac||ink);r.setProperty('--tile',bg==='#0b0b0a'||bg==='#ffffff'?'#ff4b1f':ink)};
 let tt;const toast=t=>{$('#toast').textContent=t;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2600)};
-const foot=`<footer><div class="lk">${[['strategist','AI Strategist'],['templates','Fill-in templates'],['sources','Sources'],['proof','How we grade proof'],['connect','Use it in Claude or ChatGPT'],['saved','Saved stories'],['submit','Submit a story'],['about','About'],['join','Get one story a week']].map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('')}</div><p class="w" aria-hidden="true">The <span class="lc">C</span>ollectors</p></footer>`;
+const foot=`<footer><div class="lk">${[['strategist','AI Strategist'],['templates','Fill-in templates'],['sources','Sources'],['proof','How we grade proof'],['connect','Use it in Claude or ChatGPT'],['pass','Founding pass'],['saved','Saved stories'],['submit','Submit a story'],['about','About'],['join','Get one story a week']].map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('')}</div><p class="w" aria-hidden="true">The <span class="lc">C</span>ollectors</p></footer>`;
 
 /* ---------- home ---------- */
 /* clip, still (a frame YouTube itself serves, so it is sharp and matches the clip), name, company, start second, still position */
@@ -216,7 +216,7 @@ new MutationObserver(dressAll).observe(main,{childList:true,subtree:true});
 
 /* ---------- routes ---------- */
 /* links from the previous site, and the one-idea links the MCP server hands out, still land somewhere sensible */
-const OLD=h=>{if(/^(browse|sectors|eras)$|^(sector|era|type)-/.test(h))return 'stories';if(h==='steal')return 'templates';if(h==='join'||h==='pass')return 'home';const m=h.match(/^move-(.+)-\d+$/);return m?'story-'+m[1]:h};
+const OLD=h=>{if(/^(browse|sectors|eras)$|^(sector|era|type)-/.test(h))return 'stories';if(h==='steal')return 'templates';if(h==='join')return 'home';const m=h.match(/^move-(.+)-\d+$/);return m?'story-'+m[1]:h};
 const route=()=>{let h=decodeURIComponent(location.hash.slice(1))||'home';const to=OLD(h);if(to!==h){history.replaceState(null,'','#'+to);h=to}stop.forEach(f=>f());stop=[];if(ddOpen)ddOpen();
   document.body.className='';let ok=true;const v=h.split('-')[0];
   if(h==='explore')wall();else if(h==='stories')list();else if(h==='cards')cards();else if(h==='research')research();

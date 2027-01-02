@@ -1,0 +1,34 @@
+# picture file | title in the Smithsonian collection | record page | file in the open access archive | licence
+stanton|Elizabeth Cady Stanton|https://npg.si.edu/object/npg_NPG.71.30|NPG-NPG_71_30Stanton_d1|CC0
+jefferson|Thomas Jefferson|https://npg.si.edu/object/npg_NPG.99.66|NPG-NPG_99_66Jefferson_d1|CC0
+lafayette|Marquis De Lafayette|https://npg.si.edu/object/npg_NPG.82.150|NPG-NPG_82_150Lafayette-000001|CC0
+lincoln|Abraham Lincoln|https://npg.si.edu/object/npg_NPG.77.265|NPG-NPG_77_265_inex|CC0
+newburgh|George Washington, Patriae Pater|https://npg.si.edu/object/npg_S_NPG.97.27|NPG-S_NPG_97_27_ext|CC0
+washington|George Washington (Lansdowne Portrait)|https://npg.si.edu/object/npg_NPG.2001.13|NPG-NPG_2001_13_ext|CC0
+douglass|Frederick Douglass|https://npg.si.edu/object/npg_NPG.74.75|NPG-NPG_74_75_ext|CC0
+dickinson|John Dickinson|https://npg.si.edu/object/npg_NPG.79.79|NPG-NPG_79_79_a|CC0
+truman|Harry S. Truman|https://npg.si.edu/object/npg_NPG.84.254|NPG-8400594C_1|CC0
+elizabeth|Elizabeth I, Queen of England|https://npg.si.edu/object/npg_NPG.77.43.25|NPG-NPG_77_43_25|CC0
+wilson|Thomas Woodrow Wilson|https://npg.si.edu/object/npg_NPG.90.117.t|NPG-NPG_90_117_t_ext|CC0
+parks|Dress sewn by Rosa Parks|https://nmaahc.si.edu/object/nmaahc_2007.3.1ab|NMAAHC-2007_3_1ab_007|CC0
+sugar|George III sterling silver sugar bowl with interior gold wash|https://nmaahc.si.edu/object/nmaahc_2020.32.5.4|NMAAHC-2020_32_5_4_001|CC0
+gojong|King of Korea|https://americanart.si.edu/collections/search/artwork/?id=22315|SAAM-1985.66.165719_1|CC0
+franklin|Benjamin Franklin|https://americanart.si.edu/collections/search/artwork/?id=24704|SAAM-1968.155.16_1|CC0
+gladstone|British Prime Minister Gladstone|https://collection.cooperhewitt.org/view/objects/asitem/id/158477|CHSDM-9544DE4593912-000001|CC0
+luther|Portrait of Martin Luther|https://collection.cooperhewitt.org/view/objects/asitem/id/24667|CHSDM-1A5717A1041F2-000001|CC0
+btw|Booker T. Washington|https://nmaahc.si.edu/object/nmaahc_2009.37.2|NMAAHC-2009_37_2|CC0
+marx|Karl Marx|https://npg.si.edu/object/npg_NPG.78.TC565|NPG-NPG_78_TC565Marx-000001|CC0
+kennedy|Kennedy for President|https://npg.si.edu/object/npg_S_NPG.2001.4|NPG-A1000008B_1|CC0
+apartheid|Pinback button with "Stop Apartheid" slogan|https://nmaahc.si.edu/object/nmaahc_2013.68.81|NMAAHC-2013_68_81_001|CC0
+token|Token with "Am I Not a Woman and Sister"|https://nmaahc.si.edu/object/nmaahc_2018.52|NMAAHC-2018_52_001|CC0
+north|The North Star, Vol. I No. 37|https://nmaahc.si.edu/object/nmaahc_2014.151.3|NMAAHC-0BE16121AC4F2_1001|CC0
+equiano|The Interesting Narrative of the Life of Olaudah Equiano, or Gustavus Vassa, the African|https://nmaahc.si.edu/object/nmaahc_2014.44|NMAAHC-2014_44_003|CC0
+haiti|Flag of the First Republic of Haiti|https://nmaahc.si.edu/object/nmaahc_2020.46|NMAAHC-2020_46_001|CC0
+churchill|5c Winston Churchill plate proof|https://postalmuseum.si.edu/object/npm_0.270665.43|NPM-0_270665_43|CC0
+gandhi|4c Mahatma Gandhi plate proof|https://postalmuseum.si.edu/object/npm_0.258777.53|NPM-0_258777_53|CC0
+scouts|4c Boy Scout Jubilee plate proof|https://postalmuseum.si.edu/object/npm_0.242263.16296|NPM-0_242263_16296|CC0
+salvation|5c Salvation Army plate proof|https://postalmuseum.si.edu/object/npm_0.270665.51|NPM-0_270665_51|CC0
+kodak|Original Kodak Camera, Serial No. 540|https://www.si.edu/search/collection-images?edan_q=NMAH-2006-7472|NMAH-2006-7472|CC0
+redcross|Red Cross|https://www.si.edu/search/collection-images?edan_q=NMAH-AHB550298|NMAH-AHB550298|CC0
+garden|World War II Victory Garden poster|https://www.si.edu/search/collection-images?edan_q=NMAH-AHB538127|NMAH-AHB538127|CC0
+ford|1926 Ford Model T roadster|https://www.si.edu/search/collection-images?edan_q=NMAH-2003-32650|NMAH-2003-32650|CC0

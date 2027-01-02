@@ -1,0 +1,96 @@
+california-milk-processor-board-1993|2|The milk board|The milk board reports sales up 1 to 3% and 90% of Californians aware of the ads.|That it sent milk sales soaring. The gains were small.|$|
+twende-na-wakati-1993|4|A field experiment|Researchers compared regions: family planning rose 10 points where the show aired and fell 11 where it didn't.|That everyone agrees on the exact figures. Broadcast details vary by source.|b|n
+aung-san-suu-kyi-s-shwedagon-pagoda-speech-1988|3|Press reports|The Los Angeles Times reported a crowd of hundreds of thousands.|That it changed the government. The army kept power.|b|ewp
+chile-s-no-campaign-plebiscite-television-campaign-1988|4|The vote count|The No side won with about 55% of the vote.|That the adverts alone won it.|b|en
+gorbachev-s-address-to-the-united-nations-general-assembly-1988|3|Press reports|The hall erupted in applause, and President Reagan backed the cuts in public.|That one speech ended the Cold War.|b|a
+mile-sur-mera-tumhara-1988|1|Press and its makers|It is still played on national days, decades later.|That it changed attitudes. Nobody measured it.|0|n
+australia-s-grim-reaper-aids-television-advertisement-1987|4|A medical journal|The Medical Journal of Australia recorded AIDS hotline calls up 327% in the month after.|That it was all good. The same study found needless fear, and gay men were blamed.|b|
+roh-tae-woo-s-june-29-declaration-1987|4|Press and the vote|The government gave way, and South Korea voted for its president that December.|That one man gave democracy away. Weeks of protest forced it.|b|a
+sarney-s-cruzado-plan-address-1986|3|Press and an early poll|Shoppers began policing prices at once, and a poll two weeks later showed 90% approval.|That it fixed inflation. The plan collapsed within the year.|b|epa
+corazon-aquino-s-1986-snap-election-campaign-1986|3|Time magazine|Time reported one of the largest rallies in Philippine history.|That she won the official count. That was disputed.|b|ewp
+nus-anti-apartheid-movement-boycott-barclays-student-campaign-1985|4|The bank's own leaked memo|A leaked Barclays memo said its share of the student market fell from 27% to 17%.|That students alone made Barclays leave. Barclays denied it.|$|epr
+hum-log-1984|4|University research|Researchers recorded an average audience of about 50 million and at least 200,000 letters.|That it changed attitudes a lot. The measured effect was small.|b|p
+king-juan-carlos-s-televised-message-during-the-23-f-coup-attempt-1981|4|Press reports|The coup collapsed by the next day, and millions marched for democracy.|That the broadcast alone ended it.|b|a
+absolut-vodka-1979|3|Trade press|A 1994 trade report puts US sales at about 3 million cases, up from 125,000 in 1980.|That the sales data was audited.|$|w
+the-21-demands-of-gdansk-1980|4|UNESCO|The government signed the demands, and Solidarity grew past 10 million members.|That the fight ended there. Martial law followed.|b|eap
+pope-john-paul-ii-s-victory-square-homily-in-warsaw-1979|3|An eyewitness report|The crowd stopped the sermon for nearly ten minutes of applause and chanting.|That the visit created Solidarity. Historians link them, but nobody measured it.|b|p
+mothers-of-the-plaza-de-mayo-1977|3|A university database|The group grew from 14 women to about 150 within the year.|That the marches brought down the junta.|b|eacp
+sadat-s-address-to-the-israeli-knesset-1977|4|An independent poll|He made the trip, and a peace treaty followed. An early poll still found most Israelis against full withdrawal.|That the speech changed minds on the terms overnight.|b|aw
+nixon-s-great-silent-majority-vietnam-address-1969|4|A Gallup poll|A quick Gallup poll found 77% of listeners approved.|That it ended the protests or the war.|b|e
+sesame-street-children-s-television-workshop-1969|4|Independent studies|Independent studies found that children who watched did better on school readiness.|That it closed the gap between rich and poor children.|b|
+two-thousand-words-1968|3|A historical study|Resolutions of support came in from factories within a day, one signed by 1,267 workers.|That it worked in the end. Tanks came that August.|b|ep
+arusha-declaration-1967|1|Nobody|The text is on record, and the government acted on it within weeks.|That it worked as an economic plan. Its author admitted mistakes.|0|e
+amul-1946|1|The campaign's creator|The same character has commented on the news since the 1960s.|That the hoardings sold the butter. No figures link them.|0|
+nelson-mandela-s-rivonia-trial-statement-from-the-dock-1964|3|The UN and Nobel archives|The Nobel archive says it had considerable international publicity.|That the speech is what spared his life.|b|ew
+harambee-1963|4|A US government report|A 1970 US report counted 247 Harambee schools built by communities.|That it stayed clean. Politicians later used it to buy favour.|b|pc
+kennedy-s-cuban-missile-crisis-address-1962|4|A Gallup poll|Gallup's one-night poll found 84% of those who heard it approved of the blockade.|That the speech ended the crisis. A secret deal helped.|b|e
+lumumba-s-congo-independence-day-speech-1960|3|The transcript and world press|The transcript records nine rounds of applause, and the press called it a shock.|That it kept him safe or in power.|b|er
+s-kou-tour-s-speech-to-de-gaulle-1958|4|The vote count|Guinea was the only French territory in Africa to vote No, by about 95%.|That independence came cheap. France pulled out its staff and aid.|b|er
+kwame-nkrumah-s-ghana-independence-speech-1957|1|Nobody|The speech is still published as the nation's founding text.|The size of the crowd. 'Millions' was his own word.|0|p
+nasser-s-suez-canal-nationalisation-speech-1956|3|Time and eyewitnesses|Even Time, which disliked him, reported a crowd of over 150,000 cheering.|That it went unpunished. Three countries invaded.|b|ea
+marlboro-1954|3|A Stanford archive|Marlboro went on to become the world's best-selling cigarette.|The exact early sales jump. No primary source backs it.|$|
+montgomery-bus-boycott-leaflet-don-t-ride-the-bus-1955|4|The bus company|The bus company's own manager said 80 to 85% of Black riders stayed off on day one.|The 'almost 100%' figure as an independent count. It is King's own.|b|ecp
+the-freedom-charter-1955|3|A history archive|About 2,844 delegates attended, according to a documentary history.|That it was welcomed at the time. Police raided it.|b|ep
+history-will-absolve-me-1954|2|Cuban state press and PBS|PBS says 20,000 copies were spread in secret.|That these were his exact words in court. He rewrote them in prison.|b|ecw
+convention-people-s-party-1949|4|Election results|The party won 34 of 38 elected seats two years later.|That three words did it alone. Strikes and organising mattered too.|b|ep
+o-petr-leo-nosso-1948|3|Newspaper archives|After five years of debate, the state oil company was created by law.|That the slogan alone wrote the law.|b|epc
+truman-doctrine-speech-1947|4|A Gallup poll|Polls found about 84% had heard of the speech, and his approval rose to 60% or more.|That the public was sold. Only 49% backed aid to Greece.|b|e
+ho-chi-minh-s-declaration-of-independence-1945|2|State-linked press|Photographs show large crowds raising their hands.|The size or mood of the crowd as an independent count.|b|e
+the-beveridge-report-britain-1942|4|A Gallup poll|Gallup found 95% had heard of it and 88% were in favour.|That people trusted it would happen. Only 52% did.|b|e
+churchill-s-first-speech-as-prime-minister-to-the-house-of-commons-1940|4|The parliamentary record|The Commons backed the new government by 381 votes to none.|That everyone cheered. Reporters called the mood grave.|b|ew
+dig-for-victory-1939|3|A museum and a study|Allotments almost doubled to about 1.4 million.|The exact starting figure. Sources differ.|b|pc
+haile-selassie-s-appeal-to-the-league-of-nations-1936|3|Historical accounts|The speech won wide sympathy.|That it worked. The League dropped its sanctions within weeks.|0|ew
+mahatma-gandhi-indian-national-congress-1930|3|Historical accounts|Salt-making spread across India, and a 1931 pact allowed people to make it at home.|That the salt laws were repealed. They weren't.|b|eacp
+guinness-1929|1|A museum|The slogans became everyday phrases, says the London Museum.|Any sales effect. No figures from 1929 survive in our sources.|0|p
+sumpah-pemuda-1928|3|A university study|The language they chose is the national language today, known by nearly everyone.|That most people speak it at home. Under 20% do.|b|p
+listerine-halitosis-campaign-1925|3|A science history institute|Yearly earnings went from about $115,000 in 1922 to over $8 million in 1929.|The exact figures. Two sources give different ones.|$|
+mexican-muralism-1922|1|Nobody|The manifesto was printed, and murals followed across Mexico.|How the public received it. We found no record.|0|a
+march-first-movement-1919|3|Press and archives|It set off a nationwide movement, and the full text ran in the Los Angeles Times.|How many people marched. We couldn't verify a count.|b|ep
+the-may-fourth-manifesto-of-the-peking-students-1919|4|Government archives|Police records show every Chinese shop in Shanghai shut by that afternoon.|That the manifesto alone did it. Arrests of students set it off.|b|epc
+woodrow-wilson-s-fourteen-points-address-1918|3|Diplomatic cables|US diplomats reported warm support from British papers and unions, and jeers in Germany.|That it shaped a just peace. The treaty fell short.|b|
+chen-duxiu-s-call-to-youth-1915|2|Second-hand quotes|Readers are quoted as rushing to buy each issue.|That the essay started the movement. Historians dispute it.|b|e
+kitchener-s-call-for-volunteers-1914|4|The Imperial War Museums|Nearly 750,000 men enlisted in eight weeks.|That the poster did it. It came a month after the rush began.|b|
+ford-motor-company-1914|3|The Henry Ford museum|Thousands rushed to Detroit for jobs, and other carmakers raised pay too.|How far staff turnover fell. We found no reliable figure.|b|a
+plan-de-ayala-1911|3|A government archive|A newspaper printed it in full, and versions spread through the Revolution.|That it reached eleven states. That is Zapata's own claim.|b|e
+baden-powell-s-scouting-for-boys-1908|3|Scout history and a research summary|More than 11,000 Scouts turned up to a rally the next year.|That he planned a movement. He was as surprised as anyone.|b|pc
+tolstoy-s-i-cannot-be-silent-on-russian-executions-1908|3|A journal article|His secretary counted about 60 letters of support and 21 of abuse.|That it stopped the executions.|b|ec
+korea-s-national-debt-redemption-movement-1907|3|Korean archives and UNESCO|Women formed their own giving societies, and the movement spread to most regions.|That it paid the debt, or that 400,000 is a count. It is an estimate.|b|pec
+chinese-anti-american-boycott-1905|3|A newspaper and diplomats|The US minister himself reported the boycott spreading from port to port.|That it changed the US law. That took until 1943.|b|epcr
+qasim-amin-s-tahrir-al-mar-a-1899|3|A scholarly article|It set off a furious public debate, with replies in the press.|That most readers agreed with him.|b|e
+emile-zola-s-j-accuse-1898|4|France's national library|300,000 copies sold in Paris that day, ten times the usual run.|That it freed Dreyfus at once. He was cleared in 1906.|b|er
+theodor-herzl-s-der-judenstaat-1896|3|Historical accounts|About 200 delegates met at the first congress the next year.|That readers all welcomed it. Many in the West were hostile.|b|
+tongnip-sinmun-korea-1896|2|The founder's memory|Its founder recalled sales growing from 300 copies to about 3,000.|That the number was recorded at the time.|b|c
+booker-t-washington-s-atlanta-exposition-address-1895|3|Newspapers of the day|Papers in North and South praised it, and one reported thunders of applause.|That it aged well. His critics later called it a surrender.|b|
+swami-vivekananda-at-the-world-s-parliament-of-religions-1893|3|Newspapers of the day|Three Chicago papers reported applause lasting several minutes.|How many people were in the hall.|b|c
+the-salvation-army-in-darkest-england-and-the-way-out-1890|3|A history site and its own report|The book sold about 115,000 copies in a few months.|That the 103,000 pounds raised was checked. The Army reported it.|$|e
+kodak-1888|3|The Eastman Museum|The museum credits it with starting snapshot photography.|How well the 1888 launch sold. No figures survive in our sources.|b|
+bankim-chandra-chattopadhyay-s-vande-mataram-1882|3|Newspapers and historians|The book went through five editions before 1900, and crowds took up the song.|That everyone embraced it. Its later verses are still argued over.|b|p
+parnell-s-ennis-speech-on-shunning-1880|4|Newspapers of the day|Weeks later, workers left Captain Boycott to run his farm alone. His name became a verb.|That it was always peaceful. Some of it was intimidation.|b|epc
+irishtown-meeting-county-mayo-1879|3|Newspapers of the day|Similar meetings spread across Ireland within six months.|The size of the crowd. Estimates run from 4,000 to 15,000.|b|epc
+gladstone-s-bulgarian-horrors-pamphlet-1876|3|The Spectator, 1876|The Spectator called the public response the deepest in living memory.|That the pamphlet started the outrage. It gave it words.|b|e
+jotirao-phule-s-gulamgiri-1873|3|Historians|About 700 families were reported to be refusing Brahmin priests that October.|That it was popular. Newspapers refused to print it.|b|e
+japan-s-charter-oath-of-1868-1868|1|Nobody|The text is on record, and Japan went on to modernise fast.|How people received it. We found no record from the time.|0|
+henry-dunant-red-cross-1862|3|The Red Cross|A committee formed around the book, and 12 states signed the first Geneva Convention.|That this account is neutral. He founded the organisation telling it.|b|p
+abraham-lincoln-s-cooper-union-address-1860|3|Newspapers and the college|Papers reprinted the speech in full, and he won the nomination that May.|That the glowing reviews were neutral. The Tribune was on his side.|b|r
+multatuli-s-novel-max-havelaar-1860|4|The parliamentary record|The Dutch parliament debated the book on 25 September 1860.|That it ended the system quickly.|b|ec
+frederick-douglass-s-fourth-of-july-oration-at-corinthian-hall-rochester|3|Douglass's newspaper|The crowd subscribed for 700 printed copies on the spot.|That the report is neutral. It comes from his own paper.|b|e
+seneca-falls-declaration-of-sentiments-1848|3|US government archives|The signed list of names survives.|That it won the vote soon. That took 72 years.|b|ep
+the-communist-manifesto-1848|2|Its authors|Its authors counted at least twelve German editions by 1872.|That it caused the 1848 revolutions. It had little effect then.|b|ec
+the-north-star-1847|1|Its first issue|The first issue lists agents in nine states.|How many people read it. No circulation was verified.|0|e
+anti-corn-law-association-league-1838|3|A supporter and Parliament|By 1841 an MP was describing the two loaves used in an election.|That the lecture reports are neutral. A supporter wrote them.|b|e
+the-people-s-charter-1838|4|Parliament|Parliament's record shows 1.28 million signatures in 1839 and about 3.3 million in 1842.|That it won at the time. MPs rejected both.|b|ep
+rowland-hill-s-post-office-reform-pamphlet-1837|4|The parliamentary record|Petitions for the penny post arrived by the hundreds, and Parliament passed it.|That the pamphlet did it without a campaign behind it.|b|ep
+haitian-declaration-of-independence-1804|3|A contemporary translation|The generals took the oath, and Haiti became the first nation to ban slavery for good.|That the world accepted it. The US waited until 1862.|b|e
+thomas-jefferson-s-first-inaugural-address-1801|3|Letters of the time|Even his rivals praised its tone in private letters.|That it won everyone over.|b|
+george-washington-s-farewell-address-1796|3|State records|Maryland voted unanimously to print it with its laws.|That everyone agreed. Virginia split 74 to 69 over praising him.|b|w
+mary-wollstonecraft-s-vindication-of-the-rights-of-woman-1792|3|Scholars|The first edition sold out, and a second followed within weeks.|That readers took in its radical parts. Most reviewers skipped them.|b|e
+william-fox-s-sugar-abstention-pamphlet-1791|3|Historians|Sales of sugar fell by a third to a half, historians report.|That 300,000 people is a count. A campaigner estimated it.|$|epc
+olaudah-equiano-s-interesting-narrative-1789|3|Slate and early reviews|It ran to nine editions in his lifetime, and he sold 1,900 copies in Ireland alone.|That every detail of his birth is settled. Scholars disagree.|$|ep
+declaration-of-the-rights-of-man-and-of-the-citizen-1789|4|The French presidency|The king was forced to sign it, and it still sits in France's constitution.|That it covered everyone. Women were left out.|b|e
+wedgwood-1787|3|The V&A museum|Thousands were given out, and wearing one became a fashion.|The exact number. The records are incomplete.|b|ap
+washington-s-newburgh-address-to-the-officers-of-the-army-1783|4|The minutes of the meeting|The officers thanked him unanimously and dropped the threat.|That the famous spectacles moment is in the minutes.|b|w
+john-dickinson-s-letters-from-a-farmer-in-pennsylvania-1767|3|A governor's papers|Boston's town meeting voted its thanks, and even the British governor feared its effect.|That it ended the taxes by itself.|b|e
+join-or-die-1754|3|The Library of Congress|The image came back in 1765 and 1774 and became a symbol of the Revolution.|That it worked at first. The colonies rejected the plan.|b|c
+the-drapier-s-letters-1724|3|City records|Two grand juries refused to prosecute the printer.|That Swift started the resistance. The bankers had already sworn off the coin.|b|epc
+elizabeth-i-at-tilbury-1588|1|A museum|It is one of the most famous speeches in English history.|That these were her exact words, or that it won the battle.|0|w
+martin-luther-and-the-german-reformation-printers-1520|1|Nobody|The letter survives, and his Bible became widely read.|How many copies sold. We verified no figure.|0|

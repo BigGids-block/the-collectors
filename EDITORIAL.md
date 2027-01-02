@@ -52,6 +52,21 @@ Other fields:
 
 Paragraphs inside a field are separated by `\n`. In `steal`, each lesson is its own line and starts with a short bold-free lead phrase followed by a colon, e.g. `Find the hidden ritual: ...`.
 
+## The visual summary
+
+Every story opens with a visual summary, so a reader who only skims still gets the story. It lives in `site/visuals.json`, one line per story, keyed by the story's `id`:
+
+- `from` / `to`: the belief before, and the belief the story sold. Under 46 characters each, in words a person would say.
+- `beats`: exactly three short sentences: the problem, the move, the result. Be honest when the result was mixed or a failure.
+- `x`: one or two exhibits. Pick the one that fits the evidence:
+  - `bars`: values on the same scale, `[label, number, text shown]`. The last bar is highlighted, so put the one the story is about last.
+  - `up`: one percentage change, `v`. `share`: one percentage of a whole, `v`.
+  - `time`: dated events, `[date, event]`. `nums`: standalone figures, `[figure, what it is]`.
+  - `quote`: words from the story, exactly as written there.
+- `by`: who the figure comes from. Say "Company figure" or "Agency figure" when it is one.
+
+Every number must already be in the story's text. No figures worth showing? Use a quote or a timeline. Run `npm run check` inside `site/` before publishing: it fails on any number or quote the story doesn't contain. A story with no entry yet shows only the belief it sold.
+
 ## Checklist before a story goes live
 
 - [ ] Could a stranger to this brand, country and industry follow every sentence?
@@ -61,3 +76,24 @@ Paragraphs inside a field are separated by `\n`. In `steal`, each lesson is its 
 - [ ] No invented quotes, figures or details; unverifiable points are in `flags`?
 - [ ] "Why it worked" explains the thinking, not just the events?
 - [ ] At least two practical lessons in "What you can steal"?
+- [ ] Visual summary added to `site/visuals.json`, and `npm run check` passes?
+
+## Adding new stories
+
+Write each one as a complete JSON object, one per line, in `editorial/new-stories/<date>.jsonl`, then run `python3 scripts/editorial/add.py`. It puts new stories first within their year. The site treats the newest year in the archive and the year before it as "Fresh", so nothing else needs changing.
+
+## The proof grade
+
+Every story needs one line in `editorial/proof/grades-*.txt`, then `python3 scripts/editorial/proof.py` (it checks
+the lines and writes `site/proof.json`). The map, the cards, the story page, Research and the MCP server all read it.
+
+`id|grade|who recorded it|safe to say|don't claim|outcome|tags`
+
+- Grade: 4 on the record (public records, elections, independent studies), 3 seen from outside (press, researchers,
+  outside data), 2 their own numbers (brand, agency, award entry), 1 no measured result.
+- Safe to say: one sentence a reader can repeat, with whose number it is. Don't claim: the tempting overstatement.
+- Outcome: `$` sales, users or money; `b` behaviour or opinion; `v` attention only; `0` nothing measured.
+- Tags: `c` next to no paid media, `e` names an enemy, `w` says something unflattering about itself, `p` the public
+  takes part, `a` an act or object rather than an advert, `n` product barely mentioned, `r` takes on a rival by name.
+
+Each line in a story's `steal` field becomes a card in Explore, so write it as `Short name: the lesson.`

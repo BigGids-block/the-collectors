@@ -116,7 +116,7 @@ open(D+'data.js','w').write('window.LOOK='+js(light)+';\nwindow.WALL='+js(wall)+
 moves=[]
 for o in out:
     s=S[o['id']];v=V.get(o['id'],{});p=P[o['id']];st=[move(l) for l in s['steal'].split('\n') if l.strip()]
-    body=dict(brand=s['brandIntro'],fr=v.get('from',''),to=v.get('to',''),ctx=s['context'],story=s['story'],ev=s.get('ev',''),why=s['why'],steal=st,by=p.get('by',''),say=p['say'],no=p['not'],src=s['src'])
+    body=dict(brand=s['brandIntro'],fr=v.get('from',''),to=v.get('to',''),ctx=s['context'],story=s['story'],ev=s.get('ev',''),why=s['why'],steal=st,ai=s.get('cryptoAi',''),by=p.get('by',''),say=p['say'],no=p['not'],src=s['src'])
     open(D+'s/'+o['id']+'.json','w').write(js(q(body)))
     moves+=[[o['id'],k]+q(m) for k,m in enumerate(st)]
 moves.sort(key=lambda m:m[1])

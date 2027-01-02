@@ -4,6 +4,13 @@ const D=window.LOOK,GRID=window.WALL,R=window.REPORTS,BY=Object.fromEntries(D.ma
 const $=s=>document.querySelector(s),main=$('#main'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=u=>/^https?:\/\//.test(u)?esc(u):'#';
+// the results: who says so sits above each one, and anything past the first two folds away
+const LAB=/^((?:Confirmed|Reported|Company|Agency|Independent|Interpretation|Our|What|Reaction|Criticism|Worth|For scale)[^:.]{0,90}):\s+/;
+const results=t=>{const L=(t||'').split('\n').filter(Boolean);if(!L.length)return'';const n=2;
+  const li=x=>{const m=x.match(LAB),y=m?x.slice(m[0].length):x;return`<li>${m?`<small>${esc(m[1])}</small>`:''}<p>${esc(y.charAt(0).toUpperCase()+y.slice(1))}</p></li>`},ul=a=>`<ul class="res">${a.map(li).join('')}</ul>`;
+  return`<section class="sec"><h2>The results</h2><div>${ul(L.slice(0,n))}${n<L.length?`<details class="more"><summary>More on the results</summary>${ul(L.slice(n))}</details>`:''}</div></section>`};
+// these lines are written in lower case; on the page they read as sentences
+const caps=t=>t.replace(/(^|[.?!]\s+)(['‘"“]?)([a-z])/g,(m,a,q,c)=>a+q+c.toUpperCase()).replace(/\bai\b/g,'AI').replace(/\bi\b(?=[\s'’])/g,'I').replace(/\bbitcoin\b/g,'Bitcoin');
 const pr=t=>t.split('\n').filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('');
 const vars=s=>`--b:${s.bg};--i:${s.ink};--a:${s.ac}`;
 const logo=s=>s.ic?`<svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="${s.ic}"/></svg>`:'';
@@ -144,8 +151,9 @@ const story=id=>{const s=BY[id];if(!s)return false;theme(s.bg,s.ink,s.ac);const 
   const sv=$('.sv'),ds=()=>{const on=kept().includes(id);sv.textContent=on?'Saved':'Save this story';sv.setAttribute('aria-pressed',on)};ds();sv.onclick=()=>{const a=kept(),on=a.includes(id);mem('tc-saved',JSON.stringify(on?a.filter(x=>x!==id):[id,...a]));ds();toast(on?'Taken off your saved stories.':'Saved in this browser. Find it in the footer, under Saved stories.')};
   const box=$('#body');get(`s/${id}.json`).then(b=>{if(!box.isConnected)return;box.removeAttribute('aria-busy');box.innerHTML=`
   <section class="flip"><div><small>What people believed before</small><p class="f-${s.f}">${esc(b.fr)}</p></div><div><small>What the story made them believe</small><p class="f-${s.f}">${esc(b.to)}</p></div></section>
-  <section class="sec"><h2>Who they are</h2><div class="pr">${pr(b.brand)}</div></section><section class="sec"><h2>Before</h2><div class="pr">${pr(b.ctx)}</div></section><section class="sec"><h2>The story</h2><div class="pr">${pr(b.story)}</div></section><section class="sec"><h2>Why it worked</h2><div class="pr">${pr(b.why)}</div></section>
-  <section class="sec"><h2>What to steal</h2><ul class="mv">${b.steal.map(m=>`<li><h3 class="f-${hf}">${esc(m[0])}</h3>${m[1]?`<p>${esc(m[1])}</p>`:''}</li>`).join('')}</ul></section>
+  <section class="sec"><h2>Who they are</h2><div class="pr">${pr(b.brand)}</div></section><section class="sec"><h2>Before</h2><div class="pr">${pr(b.ctx)}</div></section><section class="sec"><h2>The story</h2><div class="pr">${pr(b.story)}</div></section>${results(b.ev)}<section class="sec"><h2>Why it worked</h2><div class="pr">${pr(b.why)}</div></section>
+  <section class="sec"><h2>What to steal</h2><ul class="mv">${b.steal.map(m=>`<li><h3 class="f-${hf}">${esc(m[0])}</h3>${m[1]?`<p>${esc(m[1])}</p>`:''}</li>`).join('')}</ul></section>${b.ai?`
+  <section class="sec cai"><h2>How a crypto or AI project could steal this</h2><p class="f-${hf}">${esc(caps(b.ai))}</p></section>`:''}
   <section class="use"><h2 class="f-${hf}">Now do it for your product.</h2><form><label for="up">What are you building?</label><input id="up" type="text" autocomplete="off" placeholder="An AI note-taker for doctors" value="${esc(mem('tc-product'))}"><div><button class="box" type="submit">Copy as a prompt</button><a class="box" id="uc" target="_blank" rel="noopener">Open in Claude</a></div></form></section>
   <section class="sec"><h2>What you can say, and what you can’t</h2><div class="pr"><p>${esc(b.say)}</p><p>Don’t claim: ${esc(b.no.charAt(0).toLowerCase()+b.no.slice(1))}</p></div></section>
   <section class="sec"><h2>Sources</h2><div class="srcs">${b.src.map(x=>`<a href="${url(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join('')}</div></section>`;

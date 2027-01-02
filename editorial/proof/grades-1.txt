@@ -89,7 +89,7 @@ bitcoin-pizza-day-2010|4|The original forum thread|The trade is on the record: 1
 bitcoin-2009|3|The original forum thread|You can read the original post and the replies it got the next day.|That the post alone made Bitcoin what it became.|b|ce
 brewdog-2008|3|Company and press|More than 1,300 fans invested in 2009, and 5,000 more in 2011.|That it ended well. Small investors ranked behind a private-equity firm.|$|ep
 ushahidi-2008|3|A Harvard study|A Harvard analysis found its map caught more than mainstream media did, above all in rural areas.|That it reduced the violence.|b|cp
-barack-obama-campaign-2008|3|Election records|The speech is on record, he won the election, and a fan-made song spread it further.|That one speech won the election.|b|p
+barack-obama-campaign-2008|4|Election records, Gallup and exit polls|He told the same personal story from 2004 to 2008 and won the presidency with 52.9% of the vote.|That one speech, or the story alone, won the election.|b|wp
 cadbury-dairy-milk-fallon-london-2007|2|The IPA case and press|The case study reports sales up 5% in the month it ran, after a 7% fall earlier in the year.|That the higher 9% figure was checked. It comes second-hand.|$|n
 tata-tea-2007|3|Trade press|About 600,000 people registered to vote through the site, reported afaqs!|The later 2.8 million figure. It is the company's own.|b|ep
 think-different-think-different|3|Apple results|Apple returned to profit within a year and credited the campaign.|That an advert saved Apple. New products and cost cuts did too.|$|enw

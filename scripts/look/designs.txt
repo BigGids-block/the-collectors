@@ -75,7 +75,7 @@ snickers-mars-2010|Snickers|You’re not you when you’re hungry|#3b1c0c|#fffff
 bitcoin-pizza-day-2010|Bitcoin Pizza Day|Pizza for bitcoins?|#f7c948|#3a1303|#9b1c0a|s|bitcoin
 brewdog-2008|BrewDog|Equity for Punks|#00a4d3|#03141a|#03141a|a|
 ushahidi-2008|Ushahidi|You saw it. Report it.|#1d1d1b|#ffb400|#ffb400|a|
-barack-obama-campaign-2008|Barack Obama|Yes, we can|#0b2a5b|#ffffff|#ff8a80|s|
+barack-obama-campaign-2008|Barack Obama|A skinny kid with a funny name|#0b2a5b|#ffffff|#ff8a80|s|
 cadbury-dairy-milk-fallon-london-2007|Cadbury Gorilla|Make them feel the joy|#5b2a91|#ffffff|#e3c9ff|g|
 tata-tea-2007|Tata Tea|Jaago Re|#1e6b34|#ffe27a|#ffe27a|a|tata
 jacques-chirac-s-v-l-d-hiv-speech|Chirac at Vél’ d’Hiv|The French state did this|#20242b|#e9e7e1|#b9c4d6|e|

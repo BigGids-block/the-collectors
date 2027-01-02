@@ -16,7 +16,10 @@ const vars=s=>`--b:${s.bg};--i:${s.ink};--a:${s.ac}`;
 const logo=s=>s.ic?`<svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="${s.ic}"/></svg>`:'';
 /* the longest word and the total length both decide how large a poster line can be */
 const fit=(t,f)=>{const w=Math.max(...t.split(/\s+/).map(x=>x.length)),k=f==='a'?1.32:1;return Math.min(25,Math.max(8.5,Math.min(150*k/w,62*k/Math.sqrt(t.length))))};
-const art=(s,tag='span',cls='',big)=>`<${tag} class="art ${cls}" style="${vars(s)}">${s.img?`<img src="img/${big?'':'t/'}${s.img}.jpg" alt="" draggable="false" style="object-position:${s.pos}" loading="lazy" decoding="async">`:`<span class="ps f-${s.f}" style="--z:${fit(s.line,s.f).toFixed(1)}cqw">${esc(s.line)}</span>`}</${tag}>`;
+/* every picture comes in up to four sizes (made by scripts/look/images.py). The browser takes the one that fits: w and h are how large
+   the box is on the page, and the picture is wider than its box when it is cropped. Phones have very dense screens, so they ask for a little less */
+const W4=[['s/',440],['m/',660],['l/',1080]],img=(s,w,h,x='')=>{const[a,b]=s.wh,sm=Math.min(a,b),set=[...W4.filter(z=>z[1]<sm).map(z=>`img/${z[0]}${s.img}.webp ${Math.round(a*z[1]/sm)}w`),`img/${s.img}.webp ${a}w`],n=`max(${w},${h}*${(a/b).toFixed(3)})`;return `<img src="${set[0].split(' ')[0]}" srcset="${set.join(',')}" sizes="(max-width:820px) calc(.65*${n}),${n}" alt="" draggable="false" style="object-position:${s.pos}" decoding="async" ${x}>`};
+const art=(s,tag='span',cls='',w='20vw',h=w)=>`<${tag} class="art ${cls}" style="${vars(s)}">${s.img?img(s,w,h,'loading="lazy"'):`<span class="ps f-${s.f}" style="--z:${fit(s.line,s.f).toFixed(1)}cqw">${esc(s.line)}</span>`}</${tag}>`;
 /* library files too big to load up front */
 const files={},get=f=>files[f]||(files[f]=fetch(f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete files[f];throw e}));
 const copy=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('Your browser blocked copying.'));
@@ -33,19 +36,20 @@ const foot=`<footer><div class="lk">${[['strategist','AI Strategist'],['template
 
 /* ---------- home ---------- */
 /* clip, still (a frame YouTube itself serves, so it is sharp and matches the clip), name, company, start second, still position */
-const YT=(id,n)=>`https://i.ytimg.com/vi/${id}/${n}.jpg`;
+/* the still shown before each clip plays: a sharpened copy of the clip's own frame, in img/hero */
+const YT=id=>`img/hero/${id}.webp`;
 const FO=[['V6h_EDcj12k','maxres3','Brian Chesky','Airbnb',240,'',-16.8,-5.5,6],['3hCtukSt_e0','maxres2','Sara Blakely','Spanx',2,'',0,0,13],['kYfNvmF0Bqw','sd2','Steve Jobs','Apple',20,'',-5,-8.4,11,1.3],['mFZLAEyoDEU','maxres1','Jeff Bezos','Amazon',25,'',5.5,5.5,13],['GUjt0iRJ3eo','maxres1','Melanie Perkins','Canva',310,'',8,12,13,0,4500,5.2],['lXLBTBBil2U','maxresdefault','Jensen Huang','NVIDIA',240,'scale(1.32) translate(-7%,5%)',2.8,-10.5,6]];
 /* the ninth number moves the clip right on a desktop screen (in vw, 14 at most), so the founder's face is clear of the headline. The tenth zooms a clip that has black bars at its sides. The eleventh is how long the clip may run before it cuts to someone else. The twelfth is how many seconds in the founder appears */
 const place=(e,f,x)=>{if(window.PHONE){if(x)e.style.setProperty('--x',x+'%')}else{e.style.setProperty('--dx',f[8]+'vw');if(f[9])e.style.setProperty('--z',f[9])}};
 /* a phone only shows a narrow slice of each clip: the last numbers slide the clip, and the still where it differs, so the founder is in that slice. Sara Blakely's clip cuts to a wide shot, so phones leave it out */
 const F=window.PHONE?[0,4,2,3,5].map(k=>FO[k]):FO;
 const ic={next:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',prev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',pause:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',play:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>'};
-const panel=(id,fs,line)=>{const s=BY[id];return `<a class="pan${s.img?' sh':' po'}" href="#story-${id}" style="${vars(s)};--fs:${fs}vw">${s.img?`<img class="im" src="img/${s.img}.jpg" alt="" style="object-position:${s.pos}" loading="lazy">`:`<span class="poster f-${s.f}">${esc(s.line)}</span>`}<span class="tx"><h2 class="f-${s.f}${/[gpqy]/.test(s.n)&&s.f!=='a'?' dsc':''}">${esc(s.n)}</h2><span class="row"><p>${esc(line)}</p><span class="box" style="--ink:${s.ink};--bg:${s.bg}">Read the story</span></span></span></a>`};
+const panel=(id,fs,line)=>{const s=BY[id];return `<a class="pan${s.img?' sh':' po'}" href="#story-${id}" style="${vars(s)};--fs:${fs}vw">${s.img?img(s,'100vw','100svh','class="im" loading="lazy"'):`<span class="poster f-${s.f}">${esc(s.line)}</span>`}<span class="tx"><h2 class="f-${s.f}${/[gpqy]/.test(s.n)&&s.f!=='a'?' dsc':''}">${esc(s.n)}</h2><span class="row"><p>${esc(line)}</p><span class="box" style="--ink:${s.ink};--bg:${s.bg}">Read the story</span></span></span></a>`};
 const home=()=>{theme('#0b0b0a','#f4f1ea');const lead=BY['astronomer-gwyneth-paltrow-2025'];
-  const pic=D.filter(s=>s.img),nu=pic.filter(s=>s.y>=2024),old=pic.filter(s=>s.y<2024),half=Array.from({length:24},(_,i)=>(i%2?old:nu)[i>>1]),rw=a=>`<div class="rw">${(a.concat(a)).map(s=>art(s)).join('')}</div>`;
+  const pic=D.filter(s=>s.img),nu=pic.filter(s=>s.y>=2024),old=pic.filter(s=>s.y<2024),half=Array.from({length:24},(_,i)=>(i%2?old:nu)[i>>1]),rw=a=>`<div class="rw">${(a.concat(a)).map(s=>art(s,'span','','max(180px,min(21vw,330px))')).join('')}</div>`;
   const early=window.EARLY;window.EARLY=null;if(!early)main.innerHTML='<section class="hero"><div class="reel" id="reel"></div></section>';
   const hero=main.firstElementChild;hero.insertAdjacentHTML('beforeend',`<div class="hbar"><div class="who"><button class="rb" id="pz" type="button" aria-label="Pause the videos">${ic.pause}</button><button class="rb" id="nx" type="button" aria-label="Next founder">${ic.next}</button><span id="who"></span></div><div class="go"><a class="box ai" href="#strategist">Ask the AI Strategist</a><a class="box" href="#explore">Explore the stories</a></div></div><h1 class="f-s"><span>Art is theft.</span><span>So is storytelling.</span></h1><p class="hs">Great products don’t sell themselves. Stories do. Here are ${D.length} that worked, taken apart so you can steal them.</p>`);
-  hero.insertAdjacentHTML('afterend',`  <section class="say"><div><h2>After its boss became a global joke on a concert camera, a small data company hired the singer’s ex-wife to talk about data.</h2><dl><div><dt>The story</dt><dd>${lead.n}, ${lead.y}</dd></div><div><dt>How it made people feel</dt><dd>They know that we know, and they’re handling it better than anyone I’ve seen.</dd></div></dl><div class="bt"><a class="box" href="#story-${lead.id}">Read the story</a><a class="box" href="#stories">See all ${D.length}</a></div></div><a class="film" href="#story-${lead.id}" tabindex="-1" aria-hidden="true"><img src="img/${lead.img}.jpg" alt="" style="object-position:${lead.pos}" loading="lazy"></a></section>
+  hero.insertAdjacentHTML('afterend',`  <section class="say"><div><h2>After its boss became a global joke on a concert camera, a small data company hired the singer’s ex-wife to talk about data.</h2><dl><div><dt>The story</dt><dd>${lead.n}, ${lead.y}</dd></div><div><dt>How it made people feel</dt><dd>They know that we know, and they’re handling it better than anyone I’ve seen.</dd></div></dl><div class="bt"><a class="box" href="#story-${lead.id}">Read the story</a><a class="box" href="#stories">See all ${D.length}</a></div></div><a class="film" href="#story-${lead.id}" tabindex="-1" aria-hidden="true">${img(lead,innerWidth>820?'45vw':'100vw',innerWidth>820?'100svh':'80vw','loading="lazy"')}</a></section>
   ${panel('claude-super-bowl-2026',22,'ChatGPT was about to show ads. Claude went to the Super Bowl to promise it never would.')}
   ${panel('duolingo-dead-duo-2025',19,'Duolingo killed its own owl, then told millions of people that only their lessons could bring him back.')}
   ${panel('vaseline-kenya-2026',13.6,'A parent holds your face and rubs on the Vaseline, whether you like it or not. This film is about the love in that.')}
@@ -56,14 +60,14 @@ const home=()=>{theme('#0b0b0a','#f4f1ea');const lead=BY['astronomer-gwyneth-pal
   /* each clip starts hidden, one ahead of time, so YouTube's own buttons and loading ring are gone before anyone sees it */
   let i=0,run=!still,t,cur=null;const reel=$('#reel'),HOLD=13000,CLEAR=3400;
   const cmd=(c,f,...a)=>{try{c.v.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a}),'*')}catch(e){}};
-  const make=k=>{const f=F[k],own=k===0&&early&&early.v&&early.v.isConnected,c={k,ready:false,v:own?early.v:CLIP(f[0],f[4]),im:own?early.im:new Image()};if(own)early.v=null;else{c.im.alt='';c.im.src=YT(f[0],f[1]);if(f[5]&&!window.PHONE)c.im.style.setProperty('--t',f[5]);reel.append(c.v)}
+  const make=k=>{const f=F[k],own=k===0&&early&&early.v&&early.v.isConnected,c={k,ready:false,v:own?early.v:CLIP(f[0],f[4]),im:own?early.im:new Image()};if(own)early.v=null;else{c.im.alt='';c.im.src=YT(f[0]);if(f[5]&&!window.PHONE)c.im.style.setProperty('--t',f[5]);reel.append(c.v)}
     place(c.v,f,f[6]);place(c.im,f,f[7]);
     /* keep asking until the player answers, so no time is lost once it starts */
     const ask=setInterval(()=>{if(c.seen||!c.v.isConnected)return clearInterval(ask);try{c.v.contentWindow.postMessage(JSON.stringify({event:'listening',id:f[0],channel:'widget'}),'*')}catch(e){}},200);later(()=>clearInterval(ask));return c};
   let nxt=null;const drop=c=>{if(c){c.v.remove();c.im.remove()}};
   const reveal=c=>{c.v.classList.add('on');clearTimeout(t);if(run)t=setTimeout(step,F[c.k][10]||HOLD);if(!nxt&&run)setTimeout(()=>{if(cur===c&&!nxt&&run&&reel.isConnected)nxt=make((c.k+1)%F.length)},/* a waiting clip keeps running, so start it late enough to show the part that was chosen */Math.max(1500,(F[c.k][10]||HOLD)-6500))};
   const show=()=>{clearTimeout(t);const f=F[i],old=cur;$('#who').innerHTML=`<b>${f[2]}</b><span>${f[3]}</span>`;
-    if(!run){drop(old);cur=null;const im=new Image();im.alt='';im.src=YT(f[0],f[1]);if(f[5]&&!window.PHONE)im.style.setProperty('--t',f[5]);place(im,f,f[7]);reel.replaceChildren(im);return}
+    if(!run){drop(old);cur=null;const im=new Image();im.alt='';im.src=YT(f[0]);if(f[5]&&!window.PHONE)im.style.setProperty('--t',f[5]);place(im,f,f[7]);reel.replaceChildren(im);return}
     if(nxt&&nxt.k===i){cur=nxt;nxt=null}else{drop(nxt);nxt=null;cur=make(i)}
     if(!cur.im.isConnected)reel.prepend(cur.im);if(cur.ready)reveal(cur);setTimeout(()=>drop(old),cur.ready?950:0);if(!cur.ready&&old)drop(old);
     if(!cur.ready)t=setTimeout(step,HOLD+9000)};
@@ -87,7 +91,7 @@ const pill=w=>`<div class="pill"><a href="#explore"${w?' aria-current="page"':''
 
 /* ---------- explore: a wall you drag, bent like the inside of a drum ---------- */
 const wall=()=>{theme('#000000','#ffffff');fl.q='';const G2=GRID.map(k=>D[k]);
-  main.innerHTML=`<h1 class="skip">Explore the stories</h1><div id="wall">${G2.map((s,i)=>`<a class="cell" href="#story-${s.id}" data-i="${i}" draggable="false"><span class="a"><b>${esc(s.n)}</b>${logo(s)}</span>${art(s)}<span class="z"><span>${esc(s.sec)}</span><span>${s.y}</span></span></a>`).join('')}</div><div class="vig"></div><div class="dock">${pill(true)}<div class="sen">${sentence()}<output>${count()}</output></div></div>`;
+  main.innerHTML=`<h1 class="skip">Explore the stories</h1><div id="wall">${G2.map((s,i)=>`<a class="cell" href="#story-${s.id}" data-i="${i}" draggable="false"><span class="a"><b>${esc(s.n)}</b>${logo(s)}</span>${art(s,'span','','max(300px,19vw)')}<span class="z"><span>${esc(s.sec)}</span><span>${s.y}</span></span></a>`).join('')}</div><div class="vig"></div><div class="dock">${pill(true)}<div class="sen">${sentence()}<output>${count()}</output></div></div>`;
   const W=$('#wall'),cs=[...W.children],COL=15,ROW=13;let cw,ch,vw,vh,x=0,y=0,tx=0,ty=0,vx=0,vy=0,down=null,moved=0,idle=performance.now(),raf;
     const size=()=>{vw=innerWidth;vh=innerHeight;cw=Math.max(Math.min(300,vw*.62),vw/5.2,(vw*1.3)/(COL-1));ch=Math.max(cw+72,(vh*1.35)/(ROW-1));cs.forEach(c=>{c.style.width=cw+'px';c.style.height=ch+'px'})};
   const mod=(a,n)=>((a%n)+n)%n;
@@ -117,7 +121,7 @@ const wall=()=>{theme('#000000','#ffffff');fl.q='';const G2=GRID.map(k=>D[k]);
 /* ---------- list ---------- */
 const list=()=>{theme('#0b0b0a','#f4f1ea');
   main.innerHTML=`<section class="ls"><h1 class="fil">${sentence()}</h1><div class="n"><output></output><input class="find" type="search" placeholder="Find a brand or a word" aria-label="Find a brand or a word" autocomplete="off">${pill(false)}</div><div id="rows"></div></section>${foot}`;
-  const d=()=>{$('.ls output').textContent=count();$('#rows').innerHTML=D.filter(hit).sort((a,b)=>b.y-a.y).map(s=>`<a class="rowl" style="${vars(s)}" href="#story-${s.id}">${art(s)}<b>${esc(s.n)}</b><span class="q">${esc(s.t)}</span><span class="h">${esc(s.sec)}</span><span>${s.y}</span></a>`).join('')||'<p>No story matches that yet.</p>'};d();$('.find').value=fl.q;listen($('.find'),'input',e=>{fl.q=e.target.value.trim().toLowerCase();d()});
+  const d=()=>{$('.ls output').textContent=count();$('#rows').innerHTML=D.filter(hit).sort((a,b)=>b.y-a.y).map(s=>`<a class="rowl" style="${vars(s)}" href="#story-${s.id}">${art(s,'span','','90px')}<b>${esc(s.n)}</b><span class="q">${esc(s.t)}</span><span class="h">${esc(s.sec)}</span><span>${s.y}</span></a>`).join('')||'<p>No story matches that yet.</p>'};d();$('.find').value=fl.q;listen($('.find'),'input',e=>{fl.q=e.target.value.trim().toLowerCase();d()});
   listen($('.fil'),'change',e=>{fl[e.target.dataset.k]=e.target.value;d()})};
 
 /* ---------- story ---------- */
@@ -146,7 +150,7 @@ Don't invent facts about my product. If you need a detail, ask me first.`;
 const kept=()=>{try{const a=JSON.parse(mem('tc-saved')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
 const story=id=>{const s=BY[id];if(!s)return false;theme(s.bg,s.ink,s.ac);const i=D.indexOf(s),at=k=>D[(i+k+D.length)%D.length],n=at(1),hf=s.f==='a'?'s':s.f,nb=(o,c)=>`<a class="f-${o.f} ${c}" href="#story-${o.id}">${esc(o.n)}</a>`;
   main.innerHTML=`<article class="st"><div class="strip">${nb(at(-2),'')}${nb(at(-1),'')}<h1 class="f-${s.f}">${esc(s.n)}</h1>${nb(n,'nx')}${nb(at(2),'')}</div>
-  ${art(s,'div',s.tall?'stage tall':'stage',1).replace('<img ','<img class="kb" ').replace('loading="lazy" ','')}
+  ${art(s,'div',s.tall?'stage tall':'stage','100vw','76svh').replace('<img ','<img class="kb" ').replace('loading="lazy" ','')}
   <div class="cred"><span>${esc(s.cr||'Words from the campaign or the story')}</span><span>${logo(s)}</span></div>
   <section class="lead"><h2 class="f-${hf}">${esc(s.t)}</h2><div><dl><div><dt>Year</dt><dd>${s.y}</dd></div><div><dt>Field</dt><dd>${esc(s.sec)}</dd></div><div><dt>It’s about</dt><dd>${esc(ABOUT[s.ty]||s.ty)}</dd></div><div><dt>Proof</dt><dd><a href="#proof">${G[s.g]}</a></dd></div></dl><button class="box sv" type="button"></button></div></section>
   <div id="body" aria-busy="true"></div></article>
@@ -184,7 +188,7 @@ const cards=()=>{theme('#0b0b0a','#f4f1ea');
   const pile=$('#pile');get('moves.json').then(a=>{if(pile.isConnected)deal(a)}).catch(()=>{if(pile.isConnected)pile.innerHTML='<p>The cards didn’t load. Check your connection and refresh the page.</p>'})};
 const deal=ALL=>{let M=[];const pick=()=>M=ALL.map(m=>({s:BY[m[0]],h:m[1],p:m[2]})).filter(m=>!ct||m.s.ty===ct);pick();
   const P=$('#pile'),at=k=>M[(k%M.length+M.length)%M.length];
-  const mk=k=>{const m=at(k),s=m.s,e=document.createElement('div');e.className='card'+(s.img?'':' flat');e.style.cssText=vars(s);e.innerHTML=`${art(s)}<div class="bd"><div><h2 class="f-${s.f==='a'?'s':s.f}">${esc(m.h)}</h2><p>${esc(m.p)}</p></div><div class="ft"><a href="#story-${s.id}">${esc(s.n)}<br>${s.y}</a><button class="box" type="button">Copy as a prompt</button></div></div>`;e.querySelector('button').onclick=()=>{const t=`Use this idea from The Collectors on my product.\n\nThe idea: ${m.h}. ${m.p}\nWhere it comes from: ${s.n}, ${s.y}. ${s.t}\n\nMy product: [what you sell, and to whom]\n\nGive me three ideas built only on this idea.`;navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into Claude or ChatGPT.'),()=>toast('Your browser blocked copying.'))};return e};
+  const mk=k=>{const m=at(k),s=m.s,e=document.createElement('div');e.className='card'+(s.img?'':' flat');e.style.cssText=vars(s);e.innerHTML=`${art(s,'span','',innerWidth>820?'40vw':'94vw',innerWidth>820?'540px':'40vw')}<div class="bd"><div><h2 class="f-${s.f==='a'?'s':s.f}">${esc(m.h)}</h2><p>${esc(m.p)}</p></div><div class="ft"><a href="#story-${s.id}">${esc(s.n)}<br>${s.y}</a><button class="box" type="button">Copy as a prompt</button></div></div>`;e.querySelector('button').onclick=()=>{const t=`Use this idea from The Collectors on my product.\n\nThe idea: ${m.h}. ${m.p}\nWhere it comes from: ${s.n}, ${s.y}. ${s.t}\n\nMy product: [what you sell, and to whom]\n\nGive me three ideas built only on this idea.`;navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into Claude or ChatGPT.'),()=>toast('Your browser blocked copying.'))};return e};
   let q=[];const place=()=>{q.forEach((e,p)=>{e.dataset.p=p;e.inert=p>0;e.style.transform=''});$('#cn').textContent=`${(ci%M.length+M.length)%M.length+1} of ${M.length} ideas`};
   const fill=()=>{P.innerHTML='';q=[];for(let k=0;k<5;k++){const e=mk(ci+k);q.push(e);P.append(e)}place()};fill();$('.dq select').onchange=e=>{ct=e.target.value;ci=0;pick();fill()};
   const step=d=>{if(d>0){const o=q.shift();o.style.transform='';o.classList.add('out');o.inert=true;setTimeout(()=>o.remove(),650);ci++;const e=mk(ci+4);e.dataset.p=4;P.append(e);q.push(e)}else{ci--;const e=mk(ci);e.classList.add('outr');P.append(e);e.getBoundingClientRect();q.unshift(e);q.pop().remove();requestAnimationFrame(()=>e.classList.remove('outr'))}place()};
@@ -196,11 +200,11 @@ const deal=ALL=>{let M=[];const pick=()=>M=ALL.map(m=>({s:BY[m[0]],h:m[1],p:m[2]
 /* ---------- research ---------- */
 const RK={'who-says-it-worked':'btw','five-rules-checked':'elizabeth','ai-and-crypto':''};
 let PG={};
-const cover=k=>`<div class="cv">${RK[k]?`<img src="img/${RK[k]}.jpg" alt="" style="object-position:50% 15%">`:`<span class="co">12</span>`}</div>`;
+const cover=k=>`<div class="cv">${RK[k]?`<img src="img/l/${RK[k]}.webp" alt="" style="object-position:50% 15%">`:`<span class="co">12</span>`}</div>`;
 const paper=()=>theme('#ffffff','#0b0b0a','#c0261c');
 const research=()=>{paper();const c=(k,l)=>`<a class="${l?'ld':''}" href="#research-${k}">${cover(k)}<h2>${esc(R[k].h)}</h2><p>${esc(R[k].d)}</p></a>`;
   main.innerHTML=`<section class="rs"><h1 class="mast">Research</h1><div class="sub"><span>Three reports</span><span>Counted from 195 stories</span><a href="#proof">How we grade proof</a></div><div class="mag">${c('five-rules-checked')}${c('who-says-it-worked',1)}${c('ai-and-crypto')}</div></section>${foot}`};
-const report=k=>{if(!R[k])return false;paper();main.innerHTML=`<article class="rep"><header><h1>${esc(R[k].h)}</h1><p>${esc(R[k].d)}</p></header>${RK[k]?`<figure><img src="img/${RK[k]}.jpg" alt=""></figure>`:''}<div class="art-b">${R[k].a}</div></article>${foot}`;return true};
+const report=k=>{if(!R[k])return false;paper();main.innerHTML=`<article class="rep"><header><h1>${esc(R[k].h)}</h1><p>${esc(R[k].d)}</p></header>${RK[k]?`<figure><img src="img/${RK[k]}.webp" alt=""></figure>`:''}<div class="art-b">${R[k].a}</div></article>${foot}`;return true};
 
 /* ---------- our own dropdown ----------
    every <select> stays in the page as the source of truth; this draws the button and the list in the site's type */

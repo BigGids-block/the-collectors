@@ -33,7 +33,7 @@ v.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=
 window.PHONE=matchMedia('(max-width:820px)').matches;
 if(location.hash&&location.hash!=='#home')return;
 var id='V6h_EDcj12k',s=240,m=document.getElementById('main'),x=document.createElement('section'),r=document.createElement('div'),i=new Image();
-x.className='hero';r.className='reel';r.id='reel';i.alt='';i.fetchPriority='high';i.src='https://i.ytimg.com/vi/'+id+'/maxres3.jpg';i.style.setProperty(PHONE?'--x':'--dx',PHONE?'-5.5%':'6vw');r.append(i);x.append(r);m.append(x);window.EARLY={im:i};
+x.className='hero';r.className='reel';r.id='reel';i.alt='';i.fetchPriority='high';i.src='img/hero/'+id+'.webp';i.style.setProperty(PHONE?'--x':'--dx',PHONE?'-5.5%':'6vw');r.append(i);x.append(r);m.append(x);window.EARLY={im:i};
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 r.append(EARLY.v=CLIP(id,s))})();
 </script>

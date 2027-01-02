@@ -18,7 +18,7 @@ const logo=s=>s.ic?`<svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path
 const fit=(t,f)=>{const w=Math.max(...t.split(/\s+/).map(x=>x.length)),k=f==='a'?1.32:1;return Math.min(25,Math.max(8.5,Math.min(150*k/w,62*k/Math.sqrt(t.length))))};
 /* every picture comes in up to four sizes (made by scripts/look/images.py). The browser takes the one that fits: w and h are how large
    the box is on the page, and the picture is wider than its box when it is cropped. Phones have very dense screens, so they ask for a little less */
-const W4=[['s/',440],['m/',660],['l/',1080]],img=(s,w,h,x='')=>{const[a,b]=s.wh,sm=Math.min(a,b),set=[...W4.filter(z=>z[1]<sm).map(z=>`img/${z[0]}${s.img}.webp ${Math.round(a*z[1]/sm)}w`),`img/${s.img}.webp ${a}w`],n=`max(${w},${h}*${(a/b).toFixed(3)})`;return `<img src="${set[0].split(' ')[0]}" srcset="${set.join(',')}" sizes="(max-width:820px) calc(.65*${n}),${n}" alt="" draggable="false" style="object-position:${s.pos}" decoding="async" ${x}>`};
+const W4=[['s/',440],['m/',800],['l/',1080]],img=(s,w,h,x='')=>{const[a,b]=s.wh,sm=Math.min(a,b),set=[...W4.filter(z=>z[1]<sm).map(z=>`img/${z[0]}${s.img}.webp ${Math.round(a*z[1]/sm)}w`),`img/${s.img}.webp ${a}w`],n=`max(${w},${h}*${(a/b).toFixed(3)})`;return `<img src="${set[0].split(' ')[0]}" srcset="${set.join(',')}" sizes="(max-width:820px) calc(.65*${n}),${n}" alt="" draggable="false" style="object-position:${s.pos}" decoding="async" ${x}>`};
 const art=(s,tag='span',cls='',w='20vw',h=w)=>`<${tag} class="art ${cls}" style="${vars(s)}">${s.img?img(s,w,h,'loading="lazy"'):`<span class="ps f-${s.f}" style="--z:${fit(s.line,s.f).toFixed(1)}cqw">${esc(s.line)}</span>`}</${tag}>`;
 /* library files too big to load up front */
 const files={},get=f=>files[f]||(files[f]=fetch(f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete files[f];throw e}));
@@ -36,13 +36,11 @@ const foot=`<footer><div class="lk">${[['strategist','AI Strategist'],['template
 
 /* ---------- home ---------- */
 /* clip, still (a frame YouTube itself serves, so it is sharp and matches the clip), name, company, start second, still position */
-/* the still shown before each clip plays: a sharpened copy of the clip's own frame, in img/hero */
+/* the still shown before each clip plays: a frame of the clip itself in full HD, enlarged, in img/hero. It sits exactly where the clip will be */
 const YT=id=>`img/hero/${id}.webp`;
-const FO=[['V6h_EDcj12k','maxres3','Brian Chesky','Airbnb',240,'',-16.8,-5.5,6],['3hCtukSt_e0','maxres2','Sara Blakely','Spanx',2,'',0,0,13],['kYfNvmF0Bqw','sd2','Steve Jobs','Apple',20,'',-5,-8.4,11,1.3],['mFZLAEyoDEU','maxres1','Jeff Bezos','Amazon',25,'',5.5,5.5,13],['GUjt0iRJ3eo','maxres1','Melanie Perkins','Canva',310,'',8,12,13,0,4500,5.2],['lXLBTBBil2U','maxresdefault','Jensen Huang','NVIDIA',240,'scale(1.32) translate(-7%,5%)',2.8,-10.5,6]];
-/* the ninth number moves the clip right on a desktop screen (in vw, 14 at most), so the founder's face is clear of the headline. The tenth zooms a clip that has black bars at its sides. The eleventh is how long the clip may run before it cuts to someone else. The twelfth is how many seconds in the founder appears */
-const place=(e,f,x)=>{if(window.PHONE){if(x)e.style.setProperty('--x',x+'%')}else{e.style.setProperty('--dx',f[8]+'vw');if(f[9])e.style.setProperty('--z',f[9])}};
-/* a phone only shows a narrow slice of each clip: the last numbers slide the clip, and the still where it differs, so the founder is in that slice. Sara Blakely's clip cuts to a wide shot, so phones leave it out */
-const F=window.PHONE?[0,4,2,3,5].map(k=>FO[k]):FO;
+/* video, name, company, second to start at, then: how far to slide it on a phone (in %, so the face is in the narrow slice a phone shows), how far to slide it right on a desktop screen (in vw, 14 at most, so the face is clear of the headline), how long it may run before it cuts to someone else, how many seconds in the founder appears, and where the top sits on a phone when the face is low in the picture (in svh), so the headline is not over the eyes */
+const F=[['AKxPIWTQYys','Brian Chesky','Airbnb',196,-7,6,5500,4.6,-27],['BnvoO32JwP8','Sara Blakely','Spanx',180,-3,10],['DcWqzZ3I2cY','Jeff Bezos','Amazon',3945,-18,1],['GUjt0iRJ3eo','Melanie Perkins','Canva',310,-4,13,4500,5.2,-26],['lXLBTBBil2U','Jensen Huang','NVIDIA',240,-1,12],['9m68auPIPRk','Steve Jobs','Apple',2990,-11,4,0,0,-22]];
+const place=(e,f)=>e.style.setProperty(window.PHONE?'--x':'--dx',window.PHONE?f[4]+'%':f[5]+'vw')||window.PHONE&&f[8]&&e.style.setProperty('--y',f[8]+'svh');
 const ic={next:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',prev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',pause:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',play:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>'};
 const panel=(id,fs,line)=>{const s=BY[id];return `<a class="pan${s.img?' sh':' po'}" href="#story-${id}" style="${vars(s)};--fs:${fs}vw">${s.img?img(s,'100vw','100svh','class="im" loading="lazy"'):`<span class="poster f-${s.f}">${esc(s.line)}</span>`}<span class="tx"><h2 class="f-${s.f}${/[gpqy]/.test(s.n)&&s.f!=='a'?' dsc':''}">${esc(s.n)}</h2><span class="row"><p>${esc(line)}</p><span class="box" style="--ink:${s.ink};--bg:${s.bg}">Read the story</span></span></span></a>`};
 const home=()=>{theme('#0b0b0a','#f4f1ea');const lead=BY['astronomer-gwyneth-paltrow-2025'];
@@ -60,21 +58,21 @@ const home=()=>{theme('#0b0b0a','#f4f1ea');const lead=BY['astronomer-gwyneth-pal
   /* each clip starts hidden, one ahead of time, so YouTube's own buttons and loading ring are gone before anyone sees it */
   let i=0,run=!still,t,cur=null;const reel=$('#reel'),HOLD=13000,CLEAR=3400;
   const cmd=(c,f,...a)=>{try{c.v.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a}),'*')}catch(e){}};
-  const make=k=>{const f=F[k],own=k===0&&early&&early.v&&early.v.isConnected,c={k,ready:false,v:own?early.v:CLIP(f[0],f[4]),im:own?early.im:new Image()};if(own)early.v=null;else{c.im.alt='';c.im.src=YT(f[0]);if(f[5]&&!window.PHONE)c.im.style.setProperty('--t',f[5]);reel.append(c.v)}
-    place(c.v,f,f[6]);place(c.im,f,f[7]);
+  const make=k=>{const f=F[k],own=k===0&&early&&early.v&&early.v.isConnected,c={k,ready:false,v:own?early.v:CLIP(f[0],f[3]),im:own?early.im:new Image()};if(own)early.v=null;else{c.im.alt='';c.im.src=YT(f[0]);reel.append(c.v)}
+    place(c.v,f);place(c.im,f);
     /* keep asking until the player answers, so no time is lost once it starts */
     const ask=setInterval(()=>{if(c.seen||!c.v.isConnected)return clearInterval(ask);try{c.v.contentWindow.postMessage(JSON.stringify({event:'listening',id:f[0],channel:'widget'}),'*')}catch(e){}},200);later(()=>clearInterval(ask));return c};
   let nxt=null;const drop=c=>{if(c){c.v.remove();c.im.remove()}};
-  const reveal=c=>{c.v.classList.add('on');clearTimeout(t);if(run)t=setTimeout(step,F[c.k][10]||HOLD);if(!nxt&&run)setTimeout(()=>{if(cur===c&&!nxt&&run&&reel.isConnected)nxt=make((c.k+1)%F.length)},/* a waiting clip keeps running, so start it late enough to show the part that was chosen */Math.max(1500,(F[c.k][10]||HOLD)-6500))};
-  const show=()=>{clearTimeout(t);const f=F[i],old=cur;$('#who').innerHTML=`<b>${f[2]}</b><span>${f[3]}</span>`;
-    if(!run){drop(old);cur=null;const im=new Image();im.alt='';im.src=YT(f[0]);if(f[5]&&!window.PHONE)im.style.setProperty('--t',f[5]);place(im,f,f[7]);reel.replaceChildren(im);return}
+  const reveal=c=>{c.v.classList.add('on');clearTimeout(t);if(run)t=setTimeout(step,F[c.k][6]||HOLD);if(!nxt&&run)setTimeout(()=>{if(cur===c&&!nxt&&run&&reel.isConnected)nxt=make((c.k+1)%F.length)},/* a waiting clip keeps running, so start it late enough to show the part that was chosen */Math.max(1500,(F[c.k][6]||HOLD)-6500))};
+  const show=()=>{clearTimeout(t);const f=F[i],old=cur;$('#who').innerHTML=`<b>${f[1]}</b><span>${f[2]}</span>`;
+    if(!run){drop(old);cur=null;const im=new Image();im.alt='';im.src=YT(f[0]);place(im,f);reel.replaceChildren(im);return}
     if(nxt&&nxt.k===i){cur=nxt;nxt=null}else{drop(nxt);nxt=null;cur=make(i)}
     if(!cur.im.isConnected)reel.prepend(cur.im);if(cur.ready)reveal(cur);setTimeout(()=>drop(old),cur.ready?950:0);if(!cur.ready&&old)drop(old);
     if(!cur.ready)t=setTimeout(step,HOLD+9000)};
   const step=()=>{i=(i+1)%F.length;show()};
   listen(window,'message',e=>{let h='';try{h=new URL(e.origin).hostname}catch(x){}if(!/(^|\.)youtube(-nocookie)?\.com$/.test(h))return;const c=[cur,nxt].find(c=>c&&c.v.contentWindow===e.source);if(!c)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
-    const st=d.event==='onStateChange'?d.info:d.info&&d.info.playerState;if(st!==undefined)c.st=st;if(d.info&&d.info.currentTime!==undefined)c.at=d.info.currentTime;if(d.info&&d.info.duration)c.dur=d.info.duration;if(d.info&&d.info.videoLoadedFraction!==undefined)c.got=d.info.videoLoadedFraction;if(st===1)cmd(c,'unloadModule','captions');if(c.seen){/* if the clip stalls, show the still again until it plays */if(c.ready&&c===cur&&run){if(st===2||st===3){c.v.classList.remove('on');clearTimeout(c.bk);if(st===2)cmd(c,'playVideo')}else if(st===1){clearTimeout(c.bk);c.bk=setTimeout(()=>c===cur&&c.v.classList.add('on'),CLEAR)}}return}
-    if(st===1){c.seen=true;/* only show a clip that is moving and has a few more seconds loaded: one that stops to load is a black screen with a ring */let was=-1;const up=()=>{if(!c.v.isConnected)return;const ran=c.at-F[c.k][4],more=c.dur&&c.got?c.got*c.dur-c.at:9;if(c.st===1&&was>=0&&c.at>was&&(more>3||ran>8)&&ran>=(F[c.k][11]||0)){c.ready=true;if(c===cur)reveal(c)}else{was=c.at||0;setTimeout(up,500)}};setTimeout(up,CLEAR-Math.min(500,1000*Math.max(0,(c.at||0)-F[c.k][4])))}});
+    const st=d.event==='onStateChange'?d.info:d.info&&d.info.playerState;if(st!==undefined)c.st=st;if(d.info&&d.info.currentTime!==undefined)c.at=d.info.currentTime;if(d.info&&d.info.playbackQuality)c.q=d.info.playbackQuality;if(d.info&&d.info.duration)c.dur=d.info.duration;if(d.info&&d.info.videoLoadedFraction!==undefined)c.got=d.info.videoLoadedFraction;if(st===1)cmd(c,'unloadModule','captions');if(c.seen){/* if the clip stalls, show the still again until it plays */if(c.ready&&c===cur&&run){if(st===2||st===3){c.v.classList.remove('on');clearTimeout(c.bk);if(st===2)cmd(c,'playVideo')}else if(st===1){clearTimeout(c.bk);c.bk=setTimeout(()=>c===cur&&c.v.classList.add('on'),CLEAR)}}return}
+    if(st===1){c.seen=true;/* only show a clip that is moving and has a few more seconds loaded: one that stops to load is a black screen with a ring */let was=-1;const up=()=>{if(!c.v.isConnected)return;const ran=c.at-F[c.k][3],more=c.dur&&c.got?c.got*c.dur-c.at:9;if(c.st===1&&was>=0&&c.at>was&&(more>3||ran>8)&&/* YouTube starts soft and sharpens as it goes: wait for HD, but not for ever */(/^h/.test(c.q)||ran>7)&&ran>=(F[c.k][7]||0)){c.ready=true;if(c===cur)reveal(c)}else{was=c.at||0;setTimeout(up,500)}};setTimeout(up,CLEAR-Math.min(500,1000*Math.max(0,(c.at||0)-F[c.k][3])))}});
   $('#nx').onclick=step;
   $('#pz').onclick=()=>{run=!run;$('#pz').innerHTML=run?ic.pause:ic.play;$('#pz').setAttribute('aria-label',run?'Pause the videos':'Play the videos');clearTimeout(t);if(run){if(cur){cmd(cur,'playVideo');t=setTimeout(step,HOLD)}else{reel.innerHTML='';show()}}else{if(cur)cmd(cur,'pauseVideo');drop(nxt);nxt=null}};
   if(!run)$('#pz').innerHTML=ic.play;
@@ -91,9 +89,9 @@ const pill=w=>`<div class="pill"><a href="#explore"${w?' aria-current="page"':''
 
 /* ---------- explore: a wall you drag, bent like the inside of a drum ---------- */
 const wall=()=>{theme('#000000','#ffffff');fl.q='';const G2=GRID.map(k=>D[k]);
-  main.innerHTML=`<h1 class="skip">Explore the stories</h1><div id="wall">${G2.map((s,i)=>`<a class="cell" href="#story-${s.id}" data-i="${i}" draggable="false"><span class="a"><b>${esc(s.n)}</b>${logo(s)}</span>${art(s,'span','','max(300px,19vw)')}<span class="z"><span>${esc(s.sec)}</span><span>${s.y}</span></span></a>`).join('')}</div><div class="vig"></div><div class="dock">${pill(true)}<div class="sen">${sentence()}<output>${count()}</output></div></div>`;
-  const W=$('#wall'),cs=[...W.children],COL=15,ROW=13;let cw,ch,vw,vh,x=0,y=0,tx=0,ty=0,vx=0,vy=0,down=null,moved=0,idle=performance.now(),raf;
-    const size=()=>{vw=innerWidth;vh=innerHeight;cw=Math.max(Math.min(300,vw*.62),vw/5.2,(vw*1.3)/(COL-1));ch=Math.max(cw+72,(vh*1.35)/(ROW-1));cs.forEach(c=>{c.style.width=cw+'px';c.style.height=ch+'px'})};
+  main.innerHTML=`<h1 class="skip">Explore the stories</h1><div id="wall">${G2.map((s,i)=>`<a class="cell" href="#story-${s.id}" data-i="${i}" draggable="false"><span class="a"><b>${esc(s.n)}</b>${logo(s)}</span>${art(s,'span','','max(345px,22.2vw)').replace(/ src="([^"]*)" srcset="/,' data-src="$1" data-set="').replace('loading="lazy"','')}<span class="z"><span>${esc(s.sec)}</span><span>${s.y}</span></span></a>`).join('')}</div><div class="vig"></div><div class="dock">${pill(true)}<div class="sen">${sentence()}<output>${count()}</output></div></div>`;
+  const W=$('#wall'),cs=[...W.children],COL=15,ROW=13;/* a browser draws a picture once and then stretches it, so a cell is laid out at the largest size it is ever shown and only ever pushed back from there */const M=1.155;let cw,ch,vw,vh,x=0,y=0,tx=0,ty=0,vx=0,vy=0,down=null,moved=0,idle=performance.now(),raf;
+    const size=()=>{vw=innerWidth;vh=innerHeight;cw=Math.max(Math.min(300,vw*.62),vw/5.2,(vw*1.3)/(COL-1));ch=Math.max(cw+72,(vh*1.35)/(ROW-1));cs.forEach(c=>{c.style.width=cw*M+'px';c.style.height=ch*M+'px'})};
   const mod=(a,n)=>((a%n)+n)%n;
   const draw=now=>{raf=requestAnimationFrame(draw);
     if(!down){tx+=vx;ty+=vy;vx*=.94;vy*=.94;if(!still&&now-idle>2500&&!W.querySelector(':focus-visible')){tx-=.28;ty-=.1}}
@@ -103,8 +101,9 @@ const wall=()=>{theme('#000000','#ffffff');fl.q='';const G2=GRID.map(k=>D[k]);
       const nx=(px+cw/2-vw/2)/(vw/2),ny=(py+ch/2-vh/2)/(vh/2);
       if(Math.abs(nx)>1.75||Math.abs(ny)>1.9){if(c.style.visibility!=='hidden')c.style.visibility='hidden';continue}
       if(c.style.visibility)c.style.visibility='';
-      c.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,${(nx*nx*125+ny*ny*45).toFixed(1)}px) rotateY(${(-nx*17).toFixed(2)}deg) rotateX(${(ny*7).toFixed(2)}deg)`}};
-  size();tx=x=vw/2-cw*7.5;ty=y=vh/2-ch*6.5;listen(window,'resize',size);
+      const g=c.im;if(g&&g.dataset.set&&(Math.abs(nx)<1.45&&Math.abs(ny)<1.5)){g.srcset=g.dataset.set;g.src=g.dataset.src;delete g.dataset.set}
+      c.style.transform=`translate3d(${(vw/2+nx*vw/2*M-cw*M/2).toFixed(1)}px,${(vh/2+ny*vh/2*M-ch*M/2).toFixed(1)}px,${(nx*nx*125+ny*ny*45-170).toFixed(1)}px) rotateY(${(-nx*17).toFixed(2)}deg) rotateX(${(ny*7).toFixed(2)}deg)`}};
+  cs.forEach(c=>c.im=c.querySelector('img'));size();tx=x=vw/2-cw*7.5;ty=y=vh/2-ch*6.5;listen(window,'resize',size);
   const wake=()=>idle=performance.now();
   listen(W,'pointerdown',e=>{if(e.button)return;down={x:e.clientX,y:e.clientY,tx,ty,lx:e.clientX,ly:e.clientY};moved=0;vx=vy=0;wake()});
   listen(window,'pointermove',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;moved=Math.max(moved,Math.hypot(dx,dy));if(moved>5)W.classList.add('drag');vx=e.clientX-down.lx;vy=e.clientY-down.ly;down.lx=e.clientX;down.ly=e.clientY;tx=down.tx+dx*1.25;ty=down.ty+dy*1.25;wake()});

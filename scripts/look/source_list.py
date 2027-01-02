@@ -7,7 +7,7 @@ D=json.loads(re.search(r'window\.LOOK=(\[.*?\]);',open(R+'site/data.js').read(),
 P={x[0]:x for x in (l.rstrip('\n').split('|') for l in open(R+'scripts/look/pictures.txt') if l[0]!='#')}
 rd=lambda f:{x[0]:x for x in (l.rstrip('\n').split('|') for l in open(R+'scripts/look/'+f) if l[0]!='#')}
 SI,EN=rd('smithsonian.txt'),rd('enlarged.txt')
-en=lambda k:f'Yes, from {EN[k][1]} to {EN[k][2]} pixels. Nothing was added or removed' if k in EN else 'No'
+en=lambda k:f'Yes, from {EN[k][1]} to {EN[k][2]} pixels. The software redraws fine texture; no person, object or word was added or removed' if k in EN else 'No'
 wb=Workbook();w=wb.active;w.title='Pictures';w.append(['Story','Year','What the picture shows','Is it the campaign or moment itself?','Where it came from','Who published it there','Licence','Picture file','Enlarged and sharpened by software?'])
 w2=wb.create_sheet('Words and colour only');w2.append(['Story','Year'])
 for o in sorted(D,key=lambda o:o['n'].lower()):

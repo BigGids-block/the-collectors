@@ -9,7 +9,7 @@ airbnb-2014|x-airbnb-2014|63% 50%|Still from the launch film, 2014. Video: Airbn
 coca-cola-2013|x-coca-cola-2013|50% 40%|Still from the film of the machines, 2013. Video: Coca-Cola Pakistan|campaign or moment itself|https://www.youtube.com/watch?v=GDFnDUolYJs|Coca-Cola Pakistan|All rights with the owner
 discord-2015|x-discord-2015|50% 40%|Still from Discord: The Movie, 2021. Video: Finn Keenan|subject|https://www.youtube.com/watch?v=W8t-mPA2YCc|Finn Keenan|All rights with the owner
 columbia-expedition-impossible-2025|x-columbia|68% 40%|From the campaign film, 2025. Video: LLLLITL|campaign or moment itself|https://www.youtube.com/watch?v=N0WxAUkBuQA|LLLLITL|All rights with the owner
-ramp-kevin-cfo-2025|x-ramp-kevin|45% 30%|Kevin in the glass box, New York, October 2025. Video: Jamie S|campaign or moment itself|https://www.youtube.com/watch?v=a4js1mpxcb4|Jamie S|All rights with the owner
+ramp-kevin-cfo-2025|x-ramp-kevin|48% 40%|Kevin in the glass box, New York, October 2025. Video: Jamie S|campaign or moment itself|https://www.youtube.com/watch?v=a4js1mpxcb4|Jamie S|All rights with the owner
 genre-ai-kalshi-2025|x-genre-ai|50% 40%|Still from the Kalshi ad, 2025. Video: Whats Happening|campaign or moment itself|https://www.youtube.com/watch?v=7bo56kMU9Mg|Whats Happening|All rights with the owner
 astronomer-gwyneth-paltrow-2025|x-astronomer|50% 40%|Gwyneth Paltrow in the video, 2025. Video: Astronomer|campaign or moment itself|https://www.youtube.com/watch?v=vich2C-Tl7Q|Astronomer|All rights with the owner
 axa-three-words-2025|x-axa-three|20% 30%|From the campaign’s case study film. Video: LLLLITL|campaign or moment itself|https://www.youtube.com/watch?v=L0cTXQkGAOM|LLLLITL|All rights with the owner
@@ -81,7 +81,7 @@ canva-2013|x-canva|55% 40%|Still from the film, 2026. Video: WOLF BKK|campaign o
 deportivo-municipal-2026|x-deportivo|50% 40%|The thousand-sponsor shirt, 2026. Video: MarketingDirecto 2.0|campaign or moment itself|https://www.youtube.com/watch?v=k8Z3lL367EM|MarketingDirecto 2.0|All rights with the owner
 street-bar-kilteely-2026|x-street-bar|50% 40%|Heineken’s film about the pub, 2026. Video: Heineken|campaign or moment itself|https://www.youtube.com/watch?v=U0FNEVBwVi0|Heineken|All rights with the owner
 goel-tmt-2026|x-goel|45% 40%|Still from the film, 2026. Video: World of Advertising|campaign or moment itself|https://www.youtube.com/watch?v=DGj1naBj2iM|World of Advertising|All rights with the owner
-vaseline-kenya-2026|x-vaseline|45% 40%|Still from Love Hurts, 2026. Video: World of Advertising|campaign or moment itself|https://www.youtube.com/watch?v=6Y-YZ-Z1ATo|World of Advertising|All rights with the owner
+vaseline-kenya-2026|x-vaseline|34% 15%|Still from Love Hurts, 2026. Video: World of Advertising|campaign or moment itself|https://www.youtube.com/watch?v=6Y-YZ-Z1ATo|World of Advertising|All rights with the owner
 skf-faroe-space-program-2025|x-skf|60% 50%|The ‘spacecraft’ in the sea, 2025. Video: Minesto|campaign or moment itself|https://www.youtube.com/watch?v=RpnyotHMOyQ|Minesto|All rights with the owner
 milo-chile-nestl-2025|x-milo|60% 40%|The billboard in Santiago, 2025. Video: Las mejores campañas|campaign or moment itself|https://www.youtube.com/watch?v=yyZOXJUAWgw|Las mejores campañas|All rights with the owner
 dorival-bayer-2024|x-dorival|50% 40%|From the campaign, 2024. Video: MullenLowe Global|campaign or moment itself|https://www.youtube.com/watch?v=-2TuiOC0JA4|MullenLowe Global|All rights with the owner

@@ -27,7 +27,9 @@ let stop=[];const later=f=>stop.push(f);
 const listen=(t,e,f,o)=>{t.addEventListener(e,f,o);later(()=>t.removeEventListener(e,f,o))};
 const theme=(bg,ink,ac)=>{const r=document.documentElement.style;r.setProperty('--bg',bg);r.setProperty('--ink',ink);r.setProperty('--ac',ac||ink);r.setProperty('--tile',bg==='#0b0b0a'||bg==='#ffffff'?'#ff4b1f':ink)};
 let tt;const toast=t=>{$('#toast').textContent=t;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2600)};
-const foot=`<footer><div class="lk">${[['strategist','AI Strategist'],['templates','Fill-in templates'],['sources','Sources'],['proof','How we grade proof'],['connect','Use it in Claude or ChatGPT'],['pass','Founding pass'],['saved','Saved stories'],['submit','Submit a story'],['about','About'],['join','Get one story a week']].map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('')}</div><p class="w" aria-hidden="true">The <span class="lc">C</span>ollectors</p></footer>`;
+/* The $29 founding pass is built but hidden. To show it: set PASS to true and put <a href="#pass">Pass $29</a> back in the nav and #menu in index.html. */
+const PASS=false;
+const foot=`<footer><div class="lk">${[['strategist','AI Strategist'],['templates','Fill-in templates'],['sources','Sources'],['proof','How we grade proof'],['connect','Use it in Claude or ChatGPT'],...(PASS?[['pass','Founding pass']]:[]),['saved','Saved stories'],['submit','Submit a story'],['about','About'],['join','Get one story a week']].map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('')}</div><p class="w" aria-hidden="true">The <span class="lc">C</span>ollectors</p></footer>`;
 
 /* ---------- home ---------- */
 /* clip, still (a frame YouTube itself serves, so it is sharp and matches the clip), name, company, start second, still position */
@@ -48,7 +50,7 @@ const home=()=>{theme('#0b0b0a','#f4f1ea');const lead=BY['astronomer-gwyneth-pal
   ${panel('duolingo-dead-duo-2025',19,'Duolingo killed its own owl, then told millions of people that only their lessons could bring him back.')}
   ${panel('vaseline-kenya-2026',13.6,'A parent holds your face and rubs on the Vaseline, whether you like it or not. This film is about the love in that.')}
   <a class="tease" href="#explore"><span class="rows" aria-hidden="true">${rw(half.slice(0,8))}${rw(half.slice(8,16))}${rw(half.slice(16,24))}</span><span class="ov"><span class="big">Wander the wall</span><span class="box">Open Explore</span></span></a>
-  <section class="psb"><div><h2>Take all 782 ideas to work.</h2><p>One spreadsheet. Type your product once, and a prompt for every idea fills itself in.</p></div><div><b>$29</b><span>One payment, yours to keep</span><a class="box" href="#pass">See the founding pass</a></div></section>
+  ${PASS?`<section class="psb"><div><h2>Take all 782 ideas to work.</h2><p>One spreadsheet. Type your product once, and a prompt for every idea fills itself in.</p></div><div><b>$29</b><span>One payment, yours to keep</span><a class="box" href="#pass">See the founding pass</a></div></section>`:''}
   ${panel('ramp-kevin-cfo-2025',26,'Ramp put Kevin from The Office in a glass box in Manhattan and had him do expenses by hand.')}
   ${panel('kodak-1888',29,'In 1888 a camera was a job for experts. Then George Eastman wrote eight words, and anyone could take a picture.')}${foot}`);
   /* each clip starts hidden, one ahead of time, so YouTube's own buttons and loading ring are gone before anyone sees it */
@@ -226,7 +228,7 @@ new MutationObserver(dressAll).observe(main,{childList:true,subtree:true});
 
 /* ---------- routes ---------- */
 /* links from the previous site, and the one-idea links the MCP server hands out, still land somewhere sensible */
-const OLD=h=>{if(/^(browse|sectors|eras)$|^(sector|era|type)-/.test(h))return 'stories';if(h==='steal')return 'templates';if(h==='join')return 'home';const m=h.match(/^move-(.+)-\d+$/);return m?'story-'+m[1]:h};
+const OLD=h=>{if(/^(browse|sectors|eras)$|^(sector|era|type)-/.test(h))return 'stories';if(h==='steal')return 'templates';if(h==='join'||h==='pass'&&!PASS)return 'home';const m=h.match(/^move-(.+)-\d+$/);return m?'story-'+m[1]:h};
 const route=()=>{let h=decodeURIComponent(location.hash.slice(1))||'home';const to=OLD(h);if(to!==h){history.replaceState(null,'','#'+to);h=to}stop.forEach(f=>f());stop=[];if(ddOpen)ddOpen();
   document.body.className='';let ok=true;const v=h.split('-')[0];
   if(h==='explore')wall();else if(h==='stories')list();else if(h==='cards')cards();else if(h==='research')research();

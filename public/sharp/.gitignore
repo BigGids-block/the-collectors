@@ -1,5 +1,0 @@
-dist/
-node_modules/
-lib/library.generated.mjs
-.wrangler/
-lib/stories.generated.mjs

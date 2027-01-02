@@ -1,4 +1,4 @@
-# pictures with no larger original: enlarged and sharpened by software (Real-ESRGAN x2plus; x-haile, x-chile-s-no: the lighter realesr-general-x4v3; x-s-kou: resized only). The software redraws fine texture, so faces and lettering were checked by eye | from | to
+# pictures with no larger original: enlarged and sharpened by software (Real-ESRGAN x2plus; x-haile, x-chile-s-no, x-pope-john: the lighter realesr-general-x4v3; x-s-kou: resized only). The software redraws fine texture, so faces and lettering were checked by eye | from | to
 apartheid|1372 x 1400|2509 x 2560
 churchill|758 x 628|2560 x 2121
 gandhi|633 x 549|2532 x 2196
@@ -31,7 +31,7 @@ x-canva|1280 x 720|2560 x 1440
 x-carling|1138 x 536|2276 x 1072
 x-chen-dux|470 x 596|1880 x 2384
 x-chile-s-no|714 x 720|1856 x 1872
-x-claude-super|1920 x 798|3840 x 1596
+x-claude-super|1920 x 792|3840 x 1584
 x-clinic-plus|1280 x 538|2560 x 1076
 x-coca-cola-2013|1280 x 720|2560 x 1440
 x-coinbase|768 x 619|2560 x 2063
@@ -87,7 +87,7 @@ x-peloton|1280 x 720|2560 x 1440
 x-pepsico|1280 x 720|2560 x 1440
 x-philips|1280 x 462|2560 x 924
 x-piramal|1280 x 536|2560 x 1072
-x-pope-john|1254 x 705|2508 x 1410
+x-pope-john|1254 x 705|2560 x 1439
 x-pudgy|1280 x 720|2560 x 1440
 x-ramp-kevin|1920 x 1080|3840 x 2160
 x-reliance|1137 x 586|2274 x 1172

@@ -15,7 +15,7 @@ const pr=t=>t.split('\n').filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('');
 const vars=s=>`--b:${s.bg};--i:${s.ink};--a:${s.ac}`;
 const logo=s=>s.ic?`<svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="${s.ic}"/></svg>`:'';
 /* the longest word and the total length both decide how large a poster line can be */
-const fit=(t,f)=>{const w=Math.max(...t.split(/\s+/).map(x=>x.length)),k=f==='a'||f==='p'?1.32:1;return Math.min(25,Math.max(8.5,Math.min(150*k/w,62*k/Math.sqrt(t.length))))};
+const fit=(t,f)=>{const w=Math.max(...t.split(/\s+/).map(x=>x.length)),k=f==='a'?1.32:1;return Math.min(25,Math.max(8.5,Math.min(150*k/w,62*k/Math.sqrt(t.length))))};
 const art=(s,tag='span',cls='',big)=>`<${tag} class="art ${cls}" style="${vars(s)}">${s.img?`<img src="img/${big?'':'t/'}${s.img}.jpg" alt="" draggable="false" style="object-position:${s.pos}" loading="lazy" decoding="async">`:`<span class="ps f-${s.f}" style="--z:${fit(s.line,s.f).toFixed(1)}cqw">${esc(s.line)}</span>`}</${tag}>`;
 /* library files too big to load up front */
 const files={},get=f=>files[f]||(files[f]=fetch(f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete files[f];throw e}));
@@ -142,7 +142,7 @@ YOUR JOB
 
 Don't invent facts about my product. If you need a detail, ask me first.`;
 const kept=()=>{try{const a=JSON.parse(mem('tc-saved')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
-const story=id=>{const s=BY[id];if(!s)return false;theme(s.bg,s.ink,s.ac);const i=D.indexOf(s),at=k=>D[(i+k+D.length)%D.length],n=at(1),hf=s.f==='p'||s.f==='a'?'s':s.f,nb=(o,c)=>`<a class="f-${o.f} ${c}" href="#story-${o.id}">${esc(o.n)}</a>`;
+const story=id=>{const s=BY[id];if(!s)return false;theme(s.bg,s.ink,s.ac);const i=D.indexOf(s),at=k=>D[(i+k+D.length)%D.length],n=at(1),hf=s.f==='a'?'s':s.f,nb=(o,c)=>`<a class="f-${o.f} ${c}" href="#story-${o.id}">${esc(o.n)}</a>`;
   main.innerHTML=`<article class="st"><div class="strip">${nb(at(-2),'')}${nb(at(-1),'')}<h1 class="f-${s.f}">${esc(s.n)}</h1>${nb(n,'nx')}${nb(at(2),'')}</div>
   ${art(s,'div',s.tall?'stage tall':'stage',1).replace('<img ','<img class="kb" ').replace('loading="lazy" ','')}
   <div class="cred"><span>${esc(s.cr||'Words from the campaign or the story')}</span><span>${logo(s)}</span></div>
@@ -151,14 +151,13 @@ const story=id=>{const s=BY[id];if(!s)return false;theme(s.bg,s.ink,s.ac);const 
   <a class="nxt" href="#story-${n.id}" style="${vars(n)}"><span>Next story</span><h2 class="f-${n.f}">${esc(n.n)}</h2></a>`;
   const sv=$('.sv'),ds=()=>{const on=kept().includes(id);sv.textContent=on?'Saved':'Save this story';sv.setAttribute('aria-pressed',on)};ds();sv.onclick=()=>{const a=kept(),on=a.includes(id);mem('tc-saved',JSON.stringify(on?a.filter(x=>x!==id):[id,...a]));ds();toast(on?'Taken off your saved stories.':'Saved in this browser. Find it in the footer, under Saved stories.')};
   const box=$('#body');get(`s/${id}.json`).then(b=>{if(!box.isConnected)return;box.removeAttribute('aria-busy');box.innerHTML=`
-  <section class="flip"><div><small>What people believed before</small><p class="f-${s.f}">${esc(b.fr)}</p></div><div><small>What the story made them believe</small><p class="f-${s.f}">${esc(b.to)}</p></div></section>
+  <section class="flip"><div><small>What people believed before</small><p class="f-${hf}">${esc(b.fr)}</p></div><div><small>What the story made them believe</small><p class="f-${hf}">${esc(b.to)}</p></div></section>
   ${b.beats.length?`<section class="beats">${['The problem','The move','The result'].map((h,i)=>`<div><h2>${h}</h2><p>${esc(b.beats[i])}</p></div>`).join('')}</section>`:''}
   ${show(b.x[0],hf)}
   <section class="sec"><h2>Who they are</h2><div class="pr">${pr(b.brand)}</div></section><section class="sec"><h2>Before</h2><div class="pr">${pr(b.ctx)}</div></section><section class="sec"><h2>The story</h2><div class="pr">${pr(b.story)}</div></section>${results(b.ev)}${show(b.x[1],hf)}<section class="sec"><h2>Why it worked</h2><div class="pr">${pr(b.why)}</div></section>
   <section class="sec"><h2>What to steal</h2><ul class="mv">${b.steal.map(m=>`<li><h3 class="f-${hf}">${esc(m[0])}</h3>${m[1]?`<p>${esc(m[1])}</p>`:''}</li>`).join('')}</ul></section>${b.ai?`
   <section class="sec cai"><h2>How a crypto or AI project could steal this</h2><p class="f-${hf}">${esc(caps(b.ai))}</p></section>`:''}
   <section class="use"><h2 class="f-${hf}">Now do it for your product.</h2><form><label for="up">What are you building?</label><input id="up" type="text" autocomplete="off" placeholder="An AI note-taker for doctors" value="${esc(mem('tc-product'))}"><div><button class="box" type="submit">Copy as a prompt</button><a class="box" id="uc" target="_blank" rel="noopener">Open in Claude</a></div></form></section>
-  <section class="sec"><h2>What you can say, and what you can’t</h2><div class="pr"><p>${esc(b.say)}</p><p>Don’t claim: ${esc(b.no.charAt(0).toLowerCase()+b.no.slice(1))}</p></div></section>
   <section class="sec"><h2>Sources</h2><div class="srcs">${b.src.map(x=>`<a href="${url(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join('')}</div></section>`;
     const up=$('#up'),lk=()=>$('#uc').href=claude(prompt(s,b,up.value.trim()));lk();up.oninput=()=>{mem('tc-product',up.value.trim());lk()};up.form.onsubmit=e=>{e.preventDefault();copy(prompt(s,b,up.value.trim()),'Copied. Paste it into Claude or ChatGPT.')}
   }).catch(()=>{if(box.isConnected)box.innerHTML='<section class="sec"><h2>This story didn’t load.</h2><div class="pr"><p>Check your connection and refresh the page.</p></div></section>'});
@@ -183,7 +182,7 @@ const cards=()=>{theme('#0b0b0a','#f4f1ea');
   const pile=$('#pile');get('moves.json').then(a=>{if(pile.isConnected)deal(a)}).catch(()=>{if(pile.isConnected)pile.innerHTML='<p>The cards didn’t load. Check your connection and refresh the page.</p>'})};
 const deal=ALL=>{let M=[];const pick=()=>M=ALL.map(m=>({s:BY[m[0]],h:m[1],p:m[2]})).filter(m=>!ct||m.s.ty===ct);pick();
   const P=$('#pile'),at=k=>M[(k%M.length+M.length)%M.length];
-  const mk=k=>{const m=at(k),s=m.s,e=document.createElement('div');e.className='card'+(s.img?'':' flat');e.style.cssText=vars(s);e.innerHTML=`${art(s)}<div class="bd"><div><h2 class="f-${s.f==='p'||s.f==='a'?'s':s.f}">${esc(m.h)}</h2><p>${esc(m.p)}</p></div><div class="ft"><a href="#story-${s.id}">${esc(s.n)}<br>${s.y}</a><button class="box" type="button">Copy as a prompt</button></div></div>`;e.querySelector('button').onclick=()=>{const t=`Use this idea from The Collectors on my product.\n\nThe idea: ${m.h}. ${m.p}\nWhere it comes from: ${s.n}, ${s.y}. ${s.t}\n\nMy product: [what you sell, and to whom]\n\nGive me three ideas built only on this idea.`;navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into Claude or ChatGPT.'),()=>toast('Your browser blocked copying.'))};return e};
+  const mk=k=>{const m=at(k),s=m.s,e=document.createElement('div');e.className='card'+(s.img?'':' flat');e.style.cssText=vars(s);e.innerHTML=`${art(s)}<div class="bd"><div><h2 class="f-${s.f==='a'?'s':s.f}">${esc(m.h)}</h2><p>${esc(m.p)}</p></div><div class="ft"><a href="#story-${s.id}">${esc(s.n)}<br>${s.y}</a><button class="box" type="button">Copy as a prompt</button></div></div>`;e.querySelector('button').onclick=()=>{const t=`Use this idea from The Collectors on my product.\n\nThe idea: ${m.h}. ${m.p}\nWhere it comes from: ${s.n}, ${s.y}. ${s.t}\n\nMy product: [what you sell, and to whom]\n\nGive me three ideas built only on this idea.`;navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into Claude or ChatGPT.'),()=>toast('Your browser blocked copying.'))};return e};
   let q=[];const place=()=>{q.forEach((e,p)=>{e.dataset.p=p;e.inert=p>0;e.style.transform=''});$('#cn').textContent=`${(ci%M.length+M.length)%M.length+1} of ${M.length} ideas`};
   const fill=()=>{P.innerHTML='';q=[];for(let k=0;k<5;k++){const e=mk(ci+k);q.push(e);P.append(e)}place()};fill();$('.dq select').onchange=e=>{ct=e.target.value;ci=0;pick();fill()};
   const step=d=>{if(d>0){const o=q.shift();o.style.transform='';o.classList.add('out');o.inert=true;setTimeout(()=>o.remove(),650);ci++;const e=mk(ci+4);e.dataset.p=4;P.append(e);q.push(e)}else{ci--;const e=mk(ci);e.classList.add('outr');P.append(e);e.getBoundingClientRect();q.unshift(e);q.pop().remove();requestAnimationFrame(()=>e.classList.remove('outr'))}place()};
@@ -246,6 +245,6 @@ $('.sgx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 let ly=0;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)>6){nav.classList.toggle('up',y>ly&&y>140);ly=y}},{passive:true});
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 addEventListener('hashchange',()=>{if(document.startViewTransition&&!still)document.startViewTransition(route);else route()});
-PG=window.PAGES({$,D,BY,G,main,theme,foot,art,vars,esc,url,cut,copy,claude,mem,kept,get,listen,toast,SITE,prompt,hf:s=>s.f==='p'||s.f==='a'?'s':s.f,route:()=>route()});
+PG=window.PAGES({$,D,BY,G,main,theme,foot,art,vars,esc,url,cut,copy,claude,mem,kept,get,listen,toast,SITE,prompt,hf:s=>s.f==='a'?'s':s.f,route:()=>route()});
 history.scrollRestoration='manual';route();
 }

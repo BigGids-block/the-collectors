@@ -22,7 +22,7 @@ deepseek-r1-2025|DeepSeek|A small team can match the giants|#3a55e6|#ffffff|#fff
 article-19-2024|ARTICLE 19|He was killed for his reporting|#0c0c0c|#f3f0ea|#ffd400|a|
 australian-lamb-mla-2024|Australian Lamb|One barbecue fixes it|#f6b221|#3a0d06|#8f1409|a|
 clinic-plus-hul-2024|Clinic Plus|When you come, come as my daughter|#1d5fbf|#ffffff|#ffd9ec|g|
-dorival-bayer-2024|Dorival|Princesses on Periods|#b0134d|#ffe6f0|#ffd1e2|p|
+dorival-bayer-2024|Dorival|Princesses on Periods|#b0134d|#ffe6f0|#ffd1e2|s|
 everyday-pad-taiwan-kang-chuang-2024|Everyday Pad|Real women get through this|#f0ece6|#b3122e|#b3122e|a|
 mobilink-microfinance-bank-2024|Mobilink Bank|Invisible Heirs|#d8d2c6|#26201a|#a0271c|e|
 msd-colombia-liga-colombiana-contra-el-c-ncer-2024|MSD Colombia|It’s a serial killer|#15110f|#e8ddcb|#ff4b3a|a|
@@ -87,7 +87,7 @@ aung-san-suu-kyi-s-shwedagon|Aung San Suu Kyi|Her father’s daughter|#c9851f|#2
 chile-s-no-campaign|Chile’s No campaign|Chile, joy is coming|#ffd21f|#1b1b6b|#a30d13|s|
 gorbachev-s-address|Gorbachev at the UN|We’ll cut our army first|#1c6fb5|#ffffff|#ffffff|s|
 mile-sur-mera-tumhara-1988|Mile Sur Mera Tumhara|Many voices make one song|#f58a1f|#1c2a12|#1c2a12|g|
-australia-s-grim-reaper|The Grim Reaper|It could be any of us|#0a0a0b|#c9d2cf|#c9d2cf|p|
+australia-s-grim-reaper|The Grim Reaper|It could be any of us|#0a0a0b|#c9d2cf|#c9d2cf|s|
 roh-tae-woo-s-june-29|June 29 Declaration|The people decide|#e9e6de|#14285c|#b8202c|g|
 sarney-s-cruzado-plan|The Cruzado Plan|You are the price inspector|#00733a|#fff36b|#fff36b|a|
 corazon-aquino-s-1986|Corazon Aquino|Enough, let’s change|#ffd100|#2a1d00|#2a1d00|s|
@@ -153,4 +153,4 @@ william-fox-s-sugar|The sugar boycott|It’s in your teacup|#8d8683|#120d0a|#120
 declaration-of-the-rights-of-man|The Rights of Man|Free and equal in rights|#3e3a2c|#f3e7cb|#e8b65c|g||lafayette|Lafayette, who presented a first draft in 1789, painted about 1822. National Portrait Gallery
 wedgwood-1787|Wedgwood|Am I Not a Man and a Brother?|#14100e|#e9d2bb|#d38f63|g||token|An American token from 1838 that borrowed Wedgwood’s design. National Museum of African American History and Culture
 john-dickinson-s-letters|Letters from a Farmer|It’s a tax in disguise|#d9c1a6|#26180d|#7a2f12|g||dickinson|John Dickinson as the Farmer, by Paul Revere, 1770s. National Portrait Gallery
-the-drapier-s-letters|The Drapier’s Letters|Refuse it, one and all|#a9743a|#1a0d02|#1a0d02|p|
+the-drapier-s-letters|The Drapier’s Letters|Refuse it, one and all|#a9743a|#1a0d02|#1a0d02|e|

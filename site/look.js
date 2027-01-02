@@ -15,7 +15,7 @@ const pr=t=>t.split('\n').filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('');
 const vars=s=>`--b:${s.bg};--i:${s.ink};--a:${s.ac}`;
 const logo=s=>s.ic?`<svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="${s.ic}"/></svg>`:'';
 /* the longest word and the total length both decide how large a poster line can be */
-const fit=(t,f)=>{const w=Math.max(...t.split(/\s+/).map(x=>x.length)),k=f==='a'||f==='p'?1.32:1;return Math.min(25,Math.max(8.5,Math.min(150*k/w,62*k/Math.sqrt(t.length))))};
+const fit=(t,f)=>{const w=Math.max(...t.split(/\s+/).map(x=>x.length)),k=f==='a'?1.32:1;return Math.min(25,Math.max(8.5,Math.min(150*k/w,62*k/Math.sqrt(t.length))))};
 const art=(s,tag='span',cls='',big)=>`<${tag} class="art ${cls}" style="${vars(s)}">${s.img?`<img src="img/${big?'':'t/'}${s.img}.jpg" alt="" draggable="false" style="object-position:${s.pos}" loading="lazy" decoding="async">`:`<span class="ps f-${s.f}" style="--z:${fit(s.line,s.f).toFixed(1)}cqw">${esc(s.line)}</span>`}</${tag}>`;
 /* library files too big to load up front */
 const files={},get=f=>files[f]||(files[f]=fetch(f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete files[f];throw e}));
@@ -27,51 +27,54 @@ let stop=[];const later=f=>stop.push(f);
 const listen=(t,e,f,o)=>{t.addEventListener(e,f,o);later(()=>t.removeEventListener(e,f,o))};
 const theme=(bg,ink,ac)=>{const r=document.documentElement.style;r.setProperty('--bg',bg);r.setProperty('--ink',ink);r.setProperty('--ac',ac||ink);r.setProperty('--tile',bg==='#0b0b0a'||bg==='#ffffff'?'#ff4b1f':ink)};
 let tt;const toast=t=>{$('#toast').textContent=t;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2600)};
-const foot=`<footer><div class="lk">${[['strategist','AI Strategist'],['templates','Fill-in templates'],['sources','Sources'],['proof','How we grade proof'],['connect','Use it in Claude or ChatGPT'],['saved','Saved stories'],['submit','Submit a story'],['about','About'],['join','Get one story a week']].map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('')}</div><p class="w" aria-hidden="true">The <span class="lc">C</span>ollectors</p></footer>`;
+/* The $29 founding pass is built but hidden. To show it: set PASS to true and put <a href="#pass">Pass $29</a> back in the nav and #menu in index.html. */
+const PASS=false;
+const foot=`<footer><div class="lk">${[['strategist','AI Strategist'],['templates','Fill-in templates'],['sources','Sources'],['proof','How we grade proof'],['connect','Use it in Claude or ChatGPT'],...(PASS?[['pass','Founding pass']]:[]),['saved','Saved stories'],['submit','Submit a story'],['about','About'],['join','Get one story a week']].map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('')}</div><p class="w" aria-hidden="true">The <span class="lc">C</span>ollectors</p></footer>`;
 
 /* ---------- home ---------- */
 /* clip, still (a frame YouTube itself serves, so it is sharp and matches the clip), name, company, start second, still position */
 const YT=(id,n)=>`https://i.ytimg.com/vi/${id}/${n}.jpg`;
-const FO=[['3hCtukSt_e0','maxres2','Sara Blakely','Spanx',25],['V6h_EDcj12k','maxres3','Brian Chesky','Airbnb',240,'',-16.8,-5.5],['kYfNvmF0Bqw','sd2','Steve Jobs','Apple',20,'',-12,-8.4],['lXLBTBBil2U','maxresdefault','Jensen Huang','NVIDIA',240,'scale(1.32) translate(-7%,5%)',2.8],['mFZLAEyoDEU','maxres1','Jeff Bezos','Amazon',25,'',5.5],['GUjt0iRJ3eo','maxres1','Melanie Perkins','Canva',240,'',13]];
-/* a phone only shows a narrow slice of each clip: the last numbers slide the clip, and the still where it differs, so the founder is in that slice. Sara Blakely's clip cuts to a wide shot, so phones start with Jensen Huang instead */
-const F=window.PHONE?[3,1,2,4,5].map(k=>FO[k]):FO;
+const FO=[['V6h_EDcj12k','maxres3','Brian Chesky','Airbnb',240,'',-16.8,-5.5,6],['3hCtukSt_e0','maxres2','Sara Blakely','Spanx',2,'',0,0,13],['kYfNvmF0Bqw','sd2','Steve Jobs','Apple',20,'',-5,-8.4,11,1.3],['mFZLAEyoDEU','maxres1','Jeff Bezos','Amazon',25,'',5.5,5.5,13],['GUjt0iRJ3eo','maxres1','Melanie Perkins','Canva',310,'',8,12,13,0,4500,5.2],['lXLBTBBil2U','maxresdefault','Jensen Huang','NVIDIA',240,'scale(1.32) translate(-7%,5%)',2.8,-10.5,6]];
+/* the ninth number moves the clip right on a desktop screen (in vw, 14 at most), so the founder's face is clear of the headline. The tenth zooms a clip that has black bars at its sides. The eleventh is how long the clip may run before it cuts to someone else. The twelfth is how many seconds in the founder appears */
+const place=(e,f,x)=>{if(window.PHONE){if(x)e.style.setProperty('--x',x+'%')}else{e.style.setProperty('--dx',f[8]+'vw');if(f[9])e.style.setProperty('--z',f[9])}};
+/* a phone only shows a narrow slice of each clip: the last numbers slide the clip, and the still where it differs, so the founder is in that slice. Sara Blakely's clip cuts to a wide shot, so phones leave it out */
+const F=window.PHONE?[0,4,2,3,5].map(k=>FO[k]):FO;
 const ic={next:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',prev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',pause:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',play:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>'};
-const panel=(id,fs,line)=>{const s=BY[id];return `<a class="pan${s.img?' sh':' po'}" href="#story-${id}" style="${vars(s)};--fs:${fs}vw">${s.img?`<img class="im" src="img/${s.img}.jpg" alt="" style="object-position:${s.pos}" loading="lazy">`:`<span class="poster f-${s.f}">${esc(s.line)}</span>`}<span class="tx"><h2 class="f-${s.f}">${esc(s.n)}</h2><span class="row"><p>${esc(line)}</p><span class="box" style="--ink:${s.ink};--bg:${s.bg}">Read the story</span></span></span></a>`};
-const home=()=>{theme('#0b0b0a','#f4f1ea');
-  const half=D.slice(0,24),rw=a=>`<div class="rw">${(a.concat(a)).map(s=>art(s)).join('')}</div>`;
+const panel=(id,fs,line)=>{const s=BY[id];return `<a class="pan${s.img?' sh':' po'}" href="#story-${id}" style="${vars(s)};--fs:${fs}vw">${s.img?`<img class="im" src="img/${s.img}.jpg" alt="" style="object-position:${s.pos}" loading="lazy">`:`<span class="poster f-${s.f}">${esc(s.line)}</span>`}<span class="tx"><h2 class="f-${s.f}${/[gpqy]/.test(s.n)&&s.f!=='a'?' dsc':''}">${esc(s.n)}</h2><span class="row"><p>${esc(line)}</p><span class="box" style="--ink:${s.ink};--bg:${s.bg}">Read the story</span></span></span></a>`};
+const home=()=>{theme('#0b0b0a','#f4f1ea');const lead=BY['astronomer-gwyneth-paltrow-2025'];
+  const pic=D.filter(s=>s.img),nu=pic.filter(s=>s.y>=2024),old=pic.filter(s=>s.y<2024),half=Array.from({length:24},(_,i)=>(i%2?old:nu)[i>>1]),rw=a=>`<div class="rw">${(a.concat(a)).map(s=>art(s)).join('')}</div>`;
   const early=window.EARLY;window.EARLY=null;if(!early)main.innerHTML='<section class="hero"><div class="reel" id="reel"></div></section>';
-  const hero=main.firstElementChild;hero.insertAdjacentHTML('beforeend',`<div class="hbar"><div class="who"><button class="rb" id="pz" type="button" aria-label="Pause the videos">${ic.pause}</button><button class="rb" id="nx" type="button" aria-label="Next founder">${ic.next}</button><span id="who"></span></div><div class="go"><a class="box ai" href="#strategist">Ask the AI Strategist</a><a class="box" href="#explore">Explore the stories</a></div></div><h1 class="f-s"><span>Art is theft.</span><span>So is storytelling.</span></h1>`);
-  hero.insertAdjacentHTML('afterend',`  <section class="say"><div><p>Great products don’t sell themselves. Stories do. Here are ${D.length} that worked, taken apart so you can steal them.</p><a class="box" href="#stories">See all ${D.length}</a></div><a class="film" id="film" href="#stories"></a></section>
-  ${panel('kodak-1888',29,'In 1888 a camera was a job for experts. Then George Eastman wrote eight words, and anyone could take a picture.')}
-  ${panel('frederick-douglass-s-fourth-of-july-oration-at-corinthian-hall-rochester',11.4,'They invited him to give a Fourth of July speech. He asked them whose holiday it was.')}
-  ${panel('liquid-death-2018',19,'Plain water in a beer can. Five years later investors valued it at $1.4 billion.')}
+  const hero=main.firstElementChild;hero.insertAdjacentHTML('beforeend',`<div class="hbar"><div class="who"><button class="rb" id="pz" type="button" aria-label="Pause the videos">${ic.pause}</button><button class="rb" id="nx" type="button" aria-label="Next founder">${ic.next}</button><span id="who"></span></div><div class="go"><a class="box ai" href="#strategist">Ask the AI Strategist</a><a class="box" href="#explore">Explore the stories</a></div></div><h1 class="f-s"><span>Art is theft.</span><span>So is storytelling.</span></h1><p class="hs">Great products don’t sell themselves. Stories do. Here are ${D.length} that worked, taken apart so you can steal them.</p>`);
+  hero.insertAdjacentHTML('afterend',`  <section class="say"><div><h2>After its boss became a global joke on a concert camera, a small data company hired the singer’s ex-wife to talk about data.</h2><dl><div><dt>The story</dt><dd>${lead.n}, ${lead.y}</dd></div><div><dt>How it made people feel</dt><dd>They know that we know, and they’re handling it better than anyone I’ve seen.</dd></div></dl><div class="bt"><a class="box" href="#story-${lead.id}">Read the story</a><a class="box" href="#stories">See all ${D.length}</a></div></div><a class="film" href="#story-${lead.id}" tabindex="-1" aria-hidden="true"><img src="img/${lead.img}.jpg" alt="" style="object-position:${lead.pos}" loading="lazy"></a></section>
+  ${panel('claude-super-bowl-2026',22,'ChatGPT was about to show ads. Claude went to the Super Bowl to promise it never would.')}
+  ${panel('duolingo-dead-duo-2025',19,'Duolingo killed its own owl, then told millions of people that only their lessons could bring him back.')}
+  ${panel('vaseline-kenya-2026',13.6,'A parent holds your face and rubs on the Vaseline, whether you like it or not. This film is about the love in that.')}
   <a class="tease" href="#explore"><span class="rows" aria-hidden="true">${rw(half.slice(0,8))}${rw(half.slice(8,16))}${rw(half.slice(16,24))}</span><span class="ov"><span class="big">Wander the wall</span><span class="box">Open Explore</span></span></a>
-  ${panel('henry-dunant-red-cross-1862',14.2,'He saw thousands of wounded soldiers left to die after one battle, and wrote a book about it. That book started the Red Cross.')}${foot}`);
+  ${PASS?`<section class="psb"><div><h2>Take all 782 ideas to work.</h2><p>One spreadsheet. Type your product once, and a prompt for every idea fills itself in.</p></div><div><b>$29</b><span>One payment, yours to keep</span><a class="box" href="#pass">See the founding pass</a></div></section>`:''}
+  ${panel('ramp-kevin-cfo-2025',26,'Ramp put Kevin from The Office in a glass box in Manhattan and had him do expenses by hand.')}
+  ${panel('kodak-1888',29,'In 1888 a camera was a job for experts. Then George Eastman wrote eight words, and anyone could take a picture.')}${foot}`);
   /* each clip starts hidden, one ahead of time, so YouTube's own buttons and loading ring are gone before anyone sees it */
   let i=0,run=!still,t,cur=null;const reel=$('#reel'),HOLD=13000,CLEAR=3400;
   const cmd=(c,f,...a)=>{try{c.v.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a}),'*')}catch(e){}};
-  const make=k=>{const f=F[k],own=k===0&&early&&early.v&&early.v.isConnected,c={k,ready:false,v:own?early.v:CLIP(f[0],f[4]),im:own?early.im:new Image()};if(own)early.v=null;else{c.im.alt='';c.im.src=YT(f[0],f[1]);if(f[5])c.im.style.setProperty('--t',f[5]);reel.append(c.v)}
-    if(window.PHONE&&f[6]){c.v.style.setProperty('--x',f[6]+'%');c.im.style.setProperty('--x',(f[7]??f[6])+'%')};
+  const make=k=>{const f=F[k],own=k===0&&early&&early.v&&early.v.isConnected,c={k,ready:false,v:own?early.v:CLIP(f[0],f[4]),im:own?early.im:new Image()};if(own)early.v=null;else{c.im.alt='';c.im.src=YT(f[0],f[1]);if(f[5]&&!window.PHONE)c.im.style.setProperty('--t',f[5]);reel.append(c.v)}
+    place(c.v,f,f[6]);place(c.im,f,f[7]);
     /* keep asking until the player answers, so no time is lost once it starts */
     const ask=setInterval(()=>{if(c.seen||!c.v.isConnected)return clearInterval(ask);try{c.v.contentWindow.postMessage(JSON.stringify({event:'listening',id:f[0],channel:'widget'}),'*')}catch(e){}},200);later(()=>clearInterval(ask));return c};
   let nxt=null;const drop=c=>{if(c){c.v.remove();c.im.remove()}};
-  const reveal=c=>{c.v.classList.add('on');clearTimeout(t);if(run)t=setTimeout(step,HOLD);if(!nxt&&run)setTimeout(()=>{if(cur===c&&!nxt&&run&&reel.isConnected)nxt=make((c.k+1)%F.length)},1500)};
+  const reveal=c=>{c.v.classList.add('on');clearTimeout(t);if(run)t=setTimeout(step,F[c.k][10]||HOLD);if(!nxt&&run)setTimeout(()=>{if(cur===c&&!nxt&&run&&reel.isConnected)nxt=make((c.k+1)%F.length)},/* a waiting clip keeps running, so start it late enough to show the part that was chosen */Math.max(1500,(F[c.k][10]||HOLD)-6500))};
   const show=()=>{clearTimeout(t);const f=F[i],old=cur;$('#who').innerHTML=`<b>${f[2]}</b><span>${f[3]}</span>`;
-    if(!run){drop(old);cur=null;reel.innerHTML=`<img src="${YT(f[0],f[1])}" alt="" style="${f[5]?`--t:${f[5]};`:''}${window.PHONE&&f[6]?`--x:${f[7]??f[6]}%`:''}">`;return}
+    if(!run){drop(old);cur=null;const im=new Image();im.alt='';im.src=YT(f[0],f[1]);if(f[5]&&!window.PHONE)im.style.setProperty('--t',f[5]);place(im,f,f[7]);reel.replaceChildren(im);return}
     if(nxt&&nxt.k===i){cur=nxt;nxt=null}else{drop(nxt);nxt=null;cur=make(i)}
     if(!cur.im.isConnected)reel.prepend(cur.im);if(cur.ready)reveal(cur);setTimeout(()=>drop(old),cur.ready?950:0);if(!cur.ready&&old)drop(old);
     if(!cur.ready)t=setTimeout(step,HOLD+9000)};
   const step=()=>{i=(i+1)%F.length;show()};
   listen(window,'message',e=>{let h='';try{h=new URL(e.origin).hostname}catch(x){}if(!/(^|\.)youtube(-nocookie)?\.com$/.test(h))return;const c=[cur,nxt].find(c=>c&&c.v.contentWindow===e.source);if(!c)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
-    const st=d.event==='onStateChange'?d.info:d.info&&d.info.playerState;if(c.seen){/* if the clip stalls, show the still again until it plays */if(c.ready&&c===cur&&run){if(st===2||st===3){c.v.classList.remove('on');clearTimeout(c.bk);if(st===2)cmd(c,'playVideo')}else if(st===1){clearTimeout(c.bk);c.bk=setTimeout(()=>c===cur&&c.v.classList.add('on'),CLEAR)}}return}
-    if(d.info&&d.info.currentTime!==undefined)c.at=d.info.currentTime;if(st===1){c.seen=true;cmd(c,'unloadModule','captions');setTimeout(()=>{c.ready=true;if(c===cur)reveal(c)},CLEAR-Math.min(500,1000*Math.max(0,(c.at||0)-F[c.k][4])))}});
+    const st=d.event==='onStateChange'?d.info:d.info&&d.info.playerState;if(st!==undefined)c.st=st;if(d.info&&d.info.currentTime!==undefined)c.at=d.info.currentTime;if(d.info&&d.info.duration)c.dur=d.info.duration;if(d.info&&d.info.videoLoadedFraction!==undefined)c.got=d.info.videoLoadedFraction;if(st===1)cmd(c,'unloadModule','captions');if(c.seen){/* if the clip stalls, show the still again until it plays */if(c.ready&&c===cur&&run){if(st===2||st===3){c.v.classList.remove('on');clearTimeout(c.bk);if(st===2)cmd(c,'playVideo')}else if(st===1){clearTimeout(c.bk);c.bk=setTimeout(()=>c===cur&&c.v.classList.add('on'),CLEAR)}}return}
+    if(st===1){c.seen=true;/* only show a clip that is moving and has a few more seconds loaded: one that stops to load is a black screen with a ring */let was=-1;const up=()=>{if(!c.v.isConnected)return;const ran=c.at-F[c.k][4],more=c.dur&&c.got?c.got*c.dur-c.at:9;if(c.st===1&&was>=0&&c.at>was&&(more>3||ran>8)&&ran>=(F[c.k][11]||0)){c.ready=true;if(c===cur)reveal(c)}else{was=c.at||0;setTimeout(up,500)}};setTimeout(up,CLEAR-Math.min(500,1000*Math.max(0,(c.at||0)-F[c.k][4])))}});
   $('#nx').onclick=step;
   $('#pz').onclick=()=>{run=!run;$('#pz').innerHTML=run?ic.pause:ic.play;$('#pz').setAttribute('aria-label',run?'Pause the videos':'Play the videos');clearTimeout(t);if(run){if(cur){cmd(cur,'playVideo');t=setTimeout(step,HOLD)}else{reel.innerHTML='';show()}}else{if(cur)cmd(cur,'pauseVideo');drop(nxt);nxt=null}};
   if(!run)$('#pz').innerHTML=ic.play;
-  show();later(()=>clearTimeout(t));
-  /* the picture beside the text: one real picture at a time */
-  const film=$('#film'),P=['cadbury-dairy-milk-fallon-london-2007','montgomery-bus-boycott-leaflet-don-t-ride-the-bus-1955','nike-2018','the-north-star-1847','oatly-2014','state-street-global-advisors-2017','marlboro-1954'].map(k=>BY[k]);let fi=0,ft;
-  if(getComputedStyle(film).display!=='none'){const next=()=>{const s=P[fi++%P.length],o=[...film.children],im=new Image();im.alt='';im.src=`img/${s.img}.jpg`;im.style.objectPosition=s.pos;const put=()=>{if(!film.isConnected)return;const w=document.createElement('span');w.className='fr';w.append(im);const c=document.createElement('span');c.className='cap';c.innerHTML=`<b>${esc(s.n)}</b><span>${s.y}</span>`;w.append(c);film.append(w);film.href='#story-'+s.id;film.setAttribute('aria-label',`${s.n}, ${s.y}. Read the story`);requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('on')));setTimeout(()=>o.forEach(x=>x.remove()),1100);if(!still)ft=setTimeout(next,4200)};im.decode().then(put,put)};next();later(()=>clearTimeout(ft))}};
+  show();later(()=>clearTimeout(t));};
 
 /* ---------- the sentence filter ---------- */
 const ABOUT={'Identity':'who people become','Rebellion/enemy':'picking a fight','Belonging/tribe':'belonging','Community lore':'legends people retell','Underdog':'underdogs','Demystify the complex':'making hard things easy','Before and after':'before and after','Curiosity gap':'curiosity','Hope/optimism':'hope','Fear/protection':'fear','Vision/mission':'a mission'};
@@ -141,7 +144,7 @@ YOUR JOB
 
 Don't invent facts about my product. If you need a detail, ask me first.`;
 const kept=()=>{try{const a=JSON.parse(mem('tc-saved')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
-const story=id=>{const s=BY[id];if(!s)return false;theme(s.bg,s.ink,s.ac);const i=D.indexOf(s),at=k=>D[(i+k+D.length)%D.length],n=at(1),hf=s.f==='p'||s.f==='a'?'s':s.f,nb=(o,c)=>`<a class="f-${o.f} ${c}" href="#story-${o.id}">${esc(o.n)}</a>`;
+const story=id=>{const s=BY[id];if(!s)return false;theme(s.bg,s.ink,s.ac);const i=D.indexOf(s),at=k=>D[(i+k+D.length)%D.length],n=at(1),hf=s.f==='a'?'s':s.f,nb=(o,c)=>`<a class="f-${o.f} ${c}" href="#story-${o.id}">${esc(o.n)}</a>`;
   main.innerHTML=`<article class="st"><div class="strip">${nb(at(-2),'')}${nb(at(-1),'')}<h1 class="f-${s.f}">${esc(s.n)}</h1>${nb(n,'nx')}${nb(at(2),'')}</div>
   ${art(s,'div',s.tall?'stage tall':'stage',1).replace('<img ','<img class="kb" ').replace('loading="lazy" ','')}
   <div class="cred"><span>${esc(s.cr||'Words from the campaign or the story')}</span><span>${logo(s)}</span></div>
@@ -150,16 +153,29 @@ const story=id=>{const s=BY[id];if(!s)return false;theme(s.bg,s.ink,s.ac);const 
   <a class="nxt" href="#story-${n.id}" style="${vars(n)}"><span>Next story</span><h2 class="f-${n.f}">${esc(n.n)}</h2></a>`;
   const sv=$('.sv'),ds=()=>{const on=kept().includes(id);sv.textContent=on?'Saved':'Save this story';sv.setAttribute('aria-pressed',on)};ds();sv.onclick=()=>{const a=kept(),on=a.includes(id);mem('tc-saved',JSON.stringify(on?a.filter(x=>x!==id):[id,...a]));ds();toast(on?'Taken off your saved stories.':'Saved in this browser. Find it in the footer, under Saved stories.')};
   const box=$('#body');get(`s/${id}.json`).then(b=>{if(!box.isConnected)return;box.removeAttribute('aria-busy');box.innerHTML=`
-  <section class="flip"><div><small>What people believed before</small><p class="f-${s.f}">${esc(b.fr)}</p></div><div><small>What the story made them believe</small><p class="f-${s.f}">${esc(b.to)}</p></div></section>
-  <section class="sec"><h2>Who they are</h2><div class="pr">${pr(b.brand)}</div></section><section class="sec"><h2>Before</h2><div class="pr">${pr(b.ctx)}</div></section><section class="sec"><h2>The story</h2><div class="pr">${pr(b.story)}</div></section>${results(b.ev)}<section class="sec"><h2>Why it worked</h2><div class="pr">${pr(b.why)}</div></section>
+  <section class="flip"><div><small>What people believed before</small><p class="f-${hf}">${esc(b.fr)}</p></div><div><small>What the story made them believe</small><p class="f-${hf}">${esc(b.to)}</p></div></section>
+  ${b.beats.length?`<section class="beats">${['The problem','The move','The result'].map((h,i)=>`<div><h2>${h}</h2><p>${esc(b.beats[i])}</p></div>`).join('')}</section>`:''}
+  ${show(b.x[0],hf)}
+  <section class="sec"><h2>Who they are</h2><div class="pr">${pr(b.brand)}</div></section><section class="sec"><h2>Before</h2><div class="pr">${pr(b.ctx)}</div></section><section class="sec"><h2>The story</h2><div class="pr">${pr(b.story)}</div></section>${results(b.ev)}${show(b.x[1],hf)}<section class="sec"><h2>Why it worked</h2><div class="pr">${pr(b.why)}</div></section>
   <section class="sec"><h2>What to steal</h2><ul class="mv">${b.steal.map(m=>`<li><h3 class="f-${hf}">${esc(m[0])}</h3>${m[1]?`<p>${esc(m[1])}</p>`:''}</li>`).join('')}</ul></section>${b.ai?`
   <section class="sec cai"><h2>How a crypto or AI project could steal this</h2><p class="f-${hf}">${esc(caps(b.ai))}</p></section>`:''}
   <section class="use"><h2 class="f-${hf}">Now do it for your product.</h2><form><label for="up">What are you building?</label><input id="up" type="text" autocomplete="off" placeholder="An AI note-taker for doctors" value="${esc(mem('tc-product'))}"><div><button class="box" type="submit">Copy as a prompt</button><a class="box" id="uc" target="_blank" rel="noopener">Open in Claude</a></div></form></section>
-  <section class="sec"><h2>What you can say, and what you can’t</h2><div class="pr"><p>${esc(b.say)}</p><p>Don’t claim: ${esc(b.no.charAt(0).toLowerCase()+b.no.slice(1))}</p></div></section>
   <section class="sec"><h2>Sources</h2><div class="srcs">${b.src.map(x=>`<a href="${url(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join('')}</div></section>`;
     const up=$('#up'),lk=()=>$('#uc').href=claude(prompt(s,b,up.value.trim()));lk();up.oninput=()=>{mem('tc-product',up.value.trim());lk()};up.form.onsubmit=e=>{e.preventDefault();copy(prompt(s,b,up.value.trim()),'Copied. Paste it into Claude or ChatGPT.')}
   }).catch(()=>{if(box.isConnected)box.innerHTML='<section class="sec"><h2>This story didn’t load.</h2><div class="pr"><p>Check your connection and refresh the page.</p></div></section>'});
   const mid=()=>{const b=$('.strip'),h=b.querySelector('h1');b.scrollLeft=innerWidth>820?h.offsetLeft+h.offsetWidth/2-b.clientWidth/2:0};mid();document.fonts.ready.then(()=>$('.strip')&&mid());listen(window,'resize',mid);return true};
+
+/* ---------- visual summaries: every figure comes from visuals.json, checked against the story's own text ---------- */
+const by=e=>e.by?`<small>${esc(e.by)}</small>`:'';
+const size=t=>{const n=String(t).length;return n>12?' xs':n>7?' sm':''};
+const DRAW={
+  bars:(e,f)=>{const mx=Math.max(...e.d.map(x=>x[1]));return `<figcaption>${esc(e.t)}</figcaption><div class="bars" style="--ch:${Math.max(...e.d.map(x=>String(x[2]).length))}">${e.d.map(x=>`<div style="--p:${Math.max(.004,x[1]/mx).toFixed(3)}"><span>${esc(x[0])}</span><i></i><b class="f-${f}">${esc(x[2])}</b></div>`).join('')}</div>${by(e)}`},
+  up:(e,f)=>{const a=100,z=100+e.v,mx=Math.max(a,z);return `<div class="upx"><div><b class="hugen f-${f}">${e.v>0?'+':'−'}${Math.abs(e.v)}%</b><figcaption>${esc(e.t)}</figcaption>${by(e)}</div><div class="cols" aria-hidden="true"><div><i style="--h:${(a/mx*100).toFixed(1)}%"></i><span>Before</span></div><div><i style="--h:${(z/mx*100).toFixed(1)}%"></i><span>After</span></div></div></div>`},
+  share:(e,f)=>`<b class="hugen f-${f}">${e.v}%</b><div class="shr" aria-hidden="true"><i style="--w:${e.v}%"></i></div><figcaption>${esc(e.t)}</figcaption>${by(e)}`,
+  time:(e,f)=>`<ol class="tim" style="--n:${e.d.length}">${e.d.map(x=>`<li><b class="f-${f}">${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ol>${by(e)}`,
+  nums:(e,f)=>`<div class="nums" style="--n:${e.d.length}">${e.d.map(x=>`<div><b class="hugen f-${f}${size(x[0])}">${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>${by(e)}`,
+  quote:(e,f)=>`<blockquote class="f-${f}">“${esc(e.q)}”</blockquote>${by(e)}`};
+const show=(e,f)=>e&&DRAW[e.k]?`<figure class="viz v-${e.k}">${DRAW[e.k](e,f)}</figure>`:'';
 
 /* ---------- cards ---------- */
 let ci=0,ct='';
@@ -168,7 +184,7 @@ const cards=()=>{theme('#0b0b0a','#f4f1ea');
   const pile=$('#pile');get('moves.json').then(a=>{if(pile.isConnected)deal(a)}).catch(()=>{if(pile.isConnected)pile.innerHTML='<p>The cards didn’t load. Check your connection and refresh the page.</p>'})};
 const deal=ALL=>{let M=[];const pick=()=>M=ALL.map(m=>({s:BY[m[0]],h:m[1],p:m[2]})).filter(m=>!ct||m.s.ty===ct);pick();
   const P=$('#pile'),at=k=>M[(k%M.length+M.length)%M.length];
-  const mk=k=>{const m=at(k),s=m.s,e=document.createElement('div');e.className='card'+(s.img?'':' flat');e.style.cssText=vars(s);e.innerHTML=`${art(s)}<div class="bd"><div><h2 class="f-${s.f==='p'||s.f==='a'?'s':s.f}">${esc(m.h)}</h2><p>${esc(m.p)}</p></div><div class="ft"><a href="#story-${s.id}">${esc(s.n)}<br>${s.y}</a><button class="box" type="button">Copy as a prompt</button></div></div>`;e.querySelector('button').onclick=()=>{const t=`Use this idea from The Collectors on my product.\n\nThe idea: ${m.h}. ${m.p}\nWhere it comes from: ${s.n}, ${s.y}. ${s.t}\n\nMy product: [what you sell, and to whom]\n\nGive me three ideas built only on this idea.`;navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into Claude or ChatGPT.'),()=>toast('Your browser blocked copying.'))};return e};
+  const mk=k=>{const m=at(k),s=m.s,e=document.createElement('div');e.className='card'+(s.img?'':' flat');e.style.cssText=vars(s);e.innerHTML=`${art(s)}<div class="bd"><div><h2 class="f-${s.f==='a'?'s':s.f}">${esc(m.h)}</h2><p>${esc(m.p)}</p></div><div class="ft"><a href="#story-${s.id}">${esc(s.n)}<br>${s.y}</a><button class="box" type="button">Copy as a prompt</button></div></div>`;e.querySelector('button').onclick=()=>{const t=`Use this idea from The Collectors on my product.\n\nThe idea: ${m.h}. ${m.p}\nWhere it comes from: ${s.n}, ${s.y}. ${s.t}\n\nMy product: [what you sell, and to whom]\n\nGive me three ideas built only on this idea.`;navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into Claude or ChatGPT.'),()=>toast('Your browser blocked copying.'))};return e};
   let q=[];const place=()=>{q.forEach((e,p)=>{e.dataset.p=p;e.inert=p>0;e.style.transform=''});$('#cn').textContent=`${(ci%M.length+M.length)%M.length+1} of ${M.length} ideas`};
   const fill=()=>{P.innerHTML='';q=[];for(let k=0;k<5;k++){const e=mk(ci+k);q.push(e);P.append(e)}place()};fill();$('.dq select').onchange=e=>{ct=e.target.value;ci=0;pick();fill()};
   const step=d=>{if(d>0){const o=q.shift();o.style.transform='';o.classList.add('out');o.inert=true;setTimeout(()=>o.remove(),650);ci++;const e=mk(ci+4);e.dataset.p=4;P.append(e);q.push(e)}else{ci--;const e=mk(ci);e.classList.add('outr');P.append(e);e.getBoundingClientRect();q.unshift(e);q.pop().remove();requestAnimationFrame(()=>e.classList.remove('outr'))}place()};
@@ -212,7 +228,7 @@ new MutationObserver(dressAll).observe(main,{childList:true,subtree:true});
 
 /* ---------- routes ---------- */
 /* links from the previous site, and the one-idea links the MCP server hands out, still land somewhere sensible */
-const OLD=h=>{if(/^(browse|sectors|eras)$|^(sector|era|type)-/.test(h))return 'stories';if(h==='steal')return 'templates';if(h==='join'||h==='pass')return 'home';const m=h.match(/^move-(.+)-\d+$/);return m?'story-'+m[1]:h};
+const OLD=h=>{if(/^(browse|sectors|eras)$|^(sector|era|type)-/.test(h))return 'stories';if(h==='steal')return 'templates';if(h==='join'||h==='pass'&&!PASS)return 'home';const m=h.match(/^move-(.+)-\d+$/);return m?'story-'+m[1]:h};
 const route=()=>{let h=decodeURIComponent(location.hash.slice(1))||'home';const to=OLD(h);if(to!==h){history.replaceState(null,'','#'+to);h=to}stop.forEach(f=>f());stop=[];if(ddOpen)ddOpen();
   document.body.className='';let ok=true;const v=h.split('-')[0];
   if(h==='explore')wall();else if(h==='stories')list();else if(h==='cards')cards();else if(h==='research')research();
@@ -231,6 +247,6 @@ $('.sgx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 let ly=0;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)>6){nav.classList.toggle('up',y>ly&&y>140);ly=y}},{passive:true});
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 addEventListener('hashchange',()=>{if(document.startViewTransition&&!still)document.startViewTransition(route);else route()});
-PG=window.PAGES({$,D,BY,G,main,theme,foot,art,vars,esc,url,cut,copy,claude,mem,kept,get,listen,toast,SITE,prompt,hf:s=>s.f==='p'||s.f==='a'?'s':s.f,route:()=>route()});
+PG=window.PAGES({$,D,BY,G,main,theme,foot,art,vars,esc,url,cut,copy,claude,mem,kept,get,listen,toast,SITE,prompt,hf:s=>s.f==='a'?'s':s.f,route:()=>route()});
 history.scrollRestoration='manual';route();
 }

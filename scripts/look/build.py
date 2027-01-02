@@ -23,13 +23,13 @@ PHOTO=[
 ('elizabeth-i-at-tilbury-1588','Elizabeth I at Tilbury','elizabeth','Elizabeth I, engraving, 1610s. National Portrait Gallery','#e3d6bb','#231c12','#8b2f1f','g','50% 20%',''),
 ('woodrow-wilson-s-fourteen-points-address-1918','The Fourteen Points','wilson','Woodrow Wilson, caricature, 1910s. National Portrait Gallery','#efdcb4','#14110b','#14110b','a','50% 30%',''),
 ('thomas-jefferson-s-first-inaugural-address-1801','Thomas Jefferson','jefferson','Thomas Jefferson, by Mather Brown, 1786. National Portrait Gallery','#5c1410','#f9e3cd','#f0a35c','g','40% 20%',''),
-('martin-luther-and-the-german-reformation-printers-1520','Martin Luther','luther','Portrait of Martin Luther, 1750s. Cooper Hewitt','#1c1e19','#dfe2d2','#9fb08a','p','50% 25%',''),
+('martin-luther-and-the-german-reformation-printers-1520','Martin Luther','luther','Portrait of Martin Luther, 1750s. Cooper Hewitt','#1c1e19','#dfe2d2','#9fb08a','e','50% 25%',''),
 ('join-or-die-1754','Join, or Die','franklin','Benjamin Franklin, who made it. Smithsonian American Art Museum','#26282c','#ece4d8','#cfae84','g','50% 20%',''),
 ('kennedy-s-cuban-missile-crisis-address-1962','Kennedy on Cuba','kennedy','Kennedy campaign poster, 1960, two years before the speech. National Portrait Gallery','#143c86','#ffffff','#ff5a4f','a','50% 60%',''),
 ('dig-for-victory-1939','Dig for Victory','garden','An American poster from the same war. National Museum of American History','#1f2f26','#e3d74e','#e3d74e','a','50% 30%',''),
 ]
 TYPE=[
-('liquid-death-2018','Liquid Death','Murder Your Thirst','#e8e1cf','#0d0d0d','#a3151a','p',''),
+('liquid-death-2018','Liquid Death','Murder Your Thirst','#e8e1cf','#0d0d0d','#a3151a','a',''),
 ('nike-2018','Nike','Just Do It','#111111','#ffffff','#ff5310','a','nike'),
 ('think-different-think-different','Apple','Here’s to the crazy ones','#eeeae2','#151515','#151515','e','apple'),
 ('patagonia-2011','Patagonia','Don’t Buy This Jacket','#1d3f72','#ffffff','#f2a33a','s',''),
@@ -116,7 +116,7 @@ open(D+'data.js','w').write('window.LOOK='+js(light)+';\nwindow.WALL='+js(wall)+
 moves=[]
 for o in out:
     s=S[o['id']];v=V.get(o['id'],{});p=P[o['id']];st=[move(l) for l in s['steal'].split('\n') if l.strip()]
-    body=dict(brand=s['brandIntro'],fr=v.get('from',''),to=v.get('to',''),ctx=s['context'],story=s['story'],ev=s.get('ev',''),why=s['why'],steal=st,ai=s.get('cryptoAi',''),by=p.get('by',''),say=p['say'],no=p['not'],src=s['src'])
+    body=dict(brand=s['brandIntro'],fr=v.get('from',''),to=v.get('to',''),beats=v.get('beats',[]),x=v.get('x',[]),ctx=s['context'],story=s['story'],ev=s.get('ev',''),why=s['why'],steal=st,ai=s.get('cryptoAi',''),by=p.get('by',''),say=p['say'],no=p['not'],src=s['src'])
     open(D+'s/'+o['id']+'.json','w').write(js(q(body)))
     moves+=[[o['id'],k]+q(m) for k,m in enumerate(st)]
 moves.sort(key=lambda m:m[1])

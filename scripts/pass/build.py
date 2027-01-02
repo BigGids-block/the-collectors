@@ -71,11 +71,11 @@ sheet(wb, 'Stories', [('Story', 30), ('Year', 8), ('What happened', 46), ('Why i
     sorted([[s['brand'], year(s), s['title'], lines(s['why']), s['sector'], s['type'], GRADE[P[s['id']]['g']], P[s['id']]['say'], P[s['id']]['not'], SITE + s['id'], '\n'.join(f"{x['t']}: {x['u']}" for x in s['src'])] for s in S], key=lambda r: -r[1]), link=[9])
 sheet(wb, 'Templates', [('Shape', 26), ('When to use it', 50), ('Fill in the brackets', 72), ('Your version', 60)], [[*t, None] for t in T])
 for x in wb: x.page_setup.orientation = 'landscape'; x.page_setup.fitToWidth = 1; x.page_setup.fitToHeight = 0; x.sheet_properties.pageSetUpPr.fitToPage = True
-f = out / 'the-collectors-781-ideas.xlsx'; tmp = out / 'raw'; tmp.mkdir(exist_ok=True); wb.save(tmp / f.name)
+f = out / 'the-collectors-782-ideas.xlsx'; tmp = out / 'raw'; tmp.mkdir(exist_ok=True); wb.save(tmp / f.name)
 # LibreOffice works out every prompt once, so they show even in previewers that don't run formulas
 subprocess.run(['soffice', '--headless', '--convert-to', 'xlsx', '--outdir', str(out), str(tmp / f.name)], check=True, capture_output=True)
 (tmp / f.name).unlink(); tmp.rmdir()
-with open(out / 'the-collectors-781-ideas.csv', 'w', newline='', encoding='utf-8-sig') as g:
+with open(out / 'the-collectors-782-ideas.csv', 'w', newline='', encoding='utf-8-sig') as g:
     c = csv.writer(g); c.writerow(['Idea', 'How to use it', 'Story', 'Year', 'Field', 'Story type', 'Proof', 'Read the story'])
     for r in rows: c.writerow([safe(v) for v in r[:7] + [r[8]]])
 print(len(rows), 'ideas,', len(S), 'stories,', len(T), 'templates')

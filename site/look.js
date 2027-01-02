@@ -41,7 +41,7 @@ const home=()=>{theme('#0b0b0a','#f4f1ea');const lead=BY['astronomer-gwyneth-pal
   ${panel('duolingo-dead-duo-2025',19,'Duolingo killed its own owl, then told millions of people that only their lessons could bring him back.')}
   ${panel('vaseline-kenya-2026',13.6,'A parent holds your face and rubs on the Vaseline, whether you like it or not. This film is about the love in that.')}
   <a class="tease" href="#explore"><span class="rows" aria-hidden="true">${rw(half.slice(0,8))}${rw(half.slice(8,16))}${rw(half.slice(16,24))}</span><span class="ov"><span class="big">Wander the wall</span><span class="box">Open Explore</span></span></a>
-  <section class="psb"><div><h2>Take all 781 ideas to work.</h2><p>One spreadsheet. Type your product once, and a prompt for every idea fills itself in.</p></div><div><b>$29</b><span>One payment, yours to keep</span><a class="box" href="#pass">See the founding pass</a></div></section>
+  <section class="psb"><div><h2>Take all 782 ideas to work.</h2><p>One spreadsheet. Type your product once, and a prompt for every idea fills itself in.</p></div><div><b>$29</b><span>One payment, yours to keep</span><a class="box" href="#pass">See the founding pass</a></div></section>
   ${panel('ramp-kevin-cfo-2025',26,'Ramp put Kevin from The Office in a glass box in Manhattan and had him do expenses by hand.')}
   ${panel('kodak-1888',29,'In 1888 a camera was a job for experts. Then George Eastman wrote eight words, and anyone could take a picture.')}${foot}`);
   /* each clip starts hidden, one ahead of time, so YouTube's own buttons and loading ring are gone before anyone sees it */

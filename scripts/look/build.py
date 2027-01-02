@@ -81,12 +81,14 @@ O={o['id']:o for o in out};PICS=[]
 for l in open(R+'/scripts/look/pictures.txt'):
     if l[0]=='#' or '|' not in l: continue
     x=l.rstrip('\n').split('|');PICS.append(x);O[x[0]].update(img=x[1],pos=x[2],cr=x[3])
-    w,h=Image.open(R+f'/site/img/{x[1]}.jpg').size
+    w,h=Image.open(R+f'/site/img/{x[1]}.webp').size
     if h>w*1.05: O[x[0]]['tall']=1 # upright pictures are shown whole on wide screens
+for o in out:
+    if o['img']: o['wh']=list(Image.open(R+f"/site/img/{o['img']}.webp").size) # look.js uses it to ask for the right size
 keep={o['img'] for o in out if o['img']}
-for d in('/site/img/','/site/img/t/'):
+for d in('/site/img/','/site/img/s/','/site/img/m/','/site/img/l/'):
     for f in os.listdir(R+d):
-        if f.startswith('x-') and f[:-4] not in keep: os.remove(R+d+f)
+        if f.startswith('x-') and f.rsplit('.',1)[0] not in keep: os.remove(R+d+f)
 def q(o):
     if isinstance(o,str): return re.sub(r"(^|[\s(\[—/])'",lambda m:m.group(1)+'‘',o,flags=re.M).replace("'",'’') if not o.startswith('http') else o
     if isinstance(o,list): return [q(x) for x in o]
